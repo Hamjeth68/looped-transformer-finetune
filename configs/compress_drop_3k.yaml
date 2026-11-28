@@ -1,0 +1,4 @@
+base: base.yaml
+name: compress_drop_3k   # budget sweep (preregistered): drop 18-23, depth 24, 3000 steps
+plan: "0-11, 12-17, 24-29"
+steps: 3000
