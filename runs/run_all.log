@@ -1,0 +1,54 @@
+W1128 08:25:43.794000 43581 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 177/272 [00:00<00:00, 1763.64it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1907.94it/s]
+[full_ft_s0] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
+[full_ft_s0] step 50/300 train 3.0881 val 2.7911 ppl 16.30 gnorm 2.05
+[full_ft_s0] step 100/300 train 2.9856 val 2.7292 ppl 15.32 gnorm 1.84
+[full_ft_s0] step 150/300 train 3.1069 val 2.7102 ppl 15.03 gnorm 1.96
+[full_ft_s0] step 200/300 train 2.7274 val 2.7011 ppl 14.90 gnorm 1.83
+[full_ft_s0] step 250/300 train 2.9010 val 2.6966 ppl 14.83 gnorm 1.80
+[full_ft_s0] step 300/300 train 3.0396 val 2.6930 ppl 14.78 gnorm 1.80
+[full_ft_s0] DONE test loss 2.8433 ppl 17.17 (709s train)
+W1128 08:41:33.491000 49589 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 184/272 [00:00<00:00, 1827.79it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1943.70it/s]
+[compress_drop_s0] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_s0] step 50/300 train 4.4147 val 4.1664 ppl 64.48 gnorm 2.63
+[compress_drop_s0] step 100/300 train 4.3025 val 3.8348 ppl 46.28 gnorm 2.15
+[compress_drop_s0] step 150/300 train 4.0584 val 3.7276 ppl 41.58 gnorm 2.03
+[compress_drop_s0] step 200/300 train 3.7074 val 3.6763 ppl 39.50 gnorm 2.16
+[compress_drop_s0] step 250/300 train 3.8290 val 3.6519 ppl 38.55 gnorm 2.00
+[compress_drop_s0] step 300/300 train 3.9275 val 3.6388 ppl 38.05 gnorm 2.08
+[compress_drop_s0] DONE test loss 3.8157 ppl 45.41 (606s train)
+W1128 08:55:46.993000 54236 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 165/272 [00:00<00:00, 1640.63it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1798.22it/s]
+[compress_loop2_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_s0] step 50/300 train 4.4350 val 4.1794 ppl 65.32 gnorm 2.65
+[compress_loop2_s0] step 100/300 train 4.2909 val 3.8375 ppl 46.41 gnorm 2.08
+[compress_loop2_s0] step 150/300 train 4.0529 val 3.7266 ppl 41.54 gnorm 2.01
+[compress_loop2_s0] step 200/300 train 3.7099 val 3.6715 ppl 39.31 gnorm 2.15
+[compress_loop2_s0] step 250/300 train 3.8089 val 3.6460 ppl 38.32 gnorm 2.00
+[compress_loop2_s0] step 300/300 train 3.9496 val 3.6324 ppl 37.80 gnorm 2.07
+[compress_loop2_s0] DONE test loss 3.8134 ppl 45.31 (790s train)
+W1128 09:14:40.925000 59684 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1703.37it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1863.22it/s]
+[compress_loop2_inject_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_s0] step 50/300 train 4.4348 val 4.1791 ppl 65.31 gnorm 2.65
+[compress_loop2_inject_s0] step 100/300 train 4.2904 val 3.8369 ppl 46.38 gnorm 2.08
+[compress_loop2_inject_s0] step 150/300 train 4.0524 val 3.7260 ppl 41.51 gnorm 2.01
+[compress_loop2_inject_s0] step 200/300 train 3.7091 val 3.6708 ppl 39.29 gnorm 2.15
+[compress_loop2_inject_s0] step 250/300 train 3.8083 val 3.6453 ppl 38.29 gnorm 2.00
+[compress_loop2_inject_s0] step 300/300 train 3.9490 val 3.6317 ppl 37.78 gnorm 2.06
+[compress_loop2_inject_s0] DONE test loss 3.8128 ppl 45.28 (759s train)
+W1128 09:33:09.069000 65025 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1790.21it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1917.60it/s]
+[loop_r2_s0] device=mps plan='0-11, (12-17)x2, 18-29' depth=36 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.4434
+[loop_r2_s0] step 50/300 train 3.1601 val 2.8627 ppl 17.51 gnorm 2.10
+[loop_r2_s0] step 100/300 train 3.0315 val 2.7813 ppl 16.14 gnorm 1.85
+[loop_r2_s0] step 150/300 train 3.1508 val 2.7555 ppl 15.73 gnorm 1.95
+[loop_r2_s0] step 200/300 train 2.7744 val 2.7436 ppl 15.54 gnorm 1.85
+[loop_r2_s0] step 250/300 train 2.9382 val 2.7377 ppl 15.45 gnorm 1.82
+[loop_r2_s0] step 300/300 train 3.0801 val 2.7335 ppl 15.39 gnorm 1.82
+[loop_r2_s0] DONE test loss 2.8856 ppl 17.91 (937s train)
+Traceback (most recent call last):
+  File "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py", line 23, in <module>
+    from transformers.models.auto.modeling_auto import _BaseModelWithGenerate
+ImportError: cannot import name '_BaseModelWithGenerate' from 'transformers.models.auto.modeling_auto' (/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/lib/python3.12/site-packages/transformers/models/auto/modeling_auto.py)

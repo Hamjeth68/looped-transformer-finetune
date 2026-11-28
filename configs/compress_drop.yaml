@@ -1,0 +1,3 @@
+base: base.yaml
+name: compress_drop      # control: drop layers 18-23, no loop, depth 24
+plan: "0-11, 12-17, 24-29"

@@ -1,0 +1,3 @@
+base: base.yaml
+name: full_ft            # control: standard fine-tune, 30 layers, depth 30
+plan: "0-29"

@@ -1,0 +1,3 @@
+base: base.yaml
+name: loop_r2            # same params, more compute: block 12-17 run twice, depth 36
+plan: "0-11, (12-17)x2, 18-29"

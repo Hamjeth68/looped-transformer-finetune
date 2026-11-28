@@ -1,0 +1,13 @@
+model: HuggingFaceTB/SmolLM2-135M   # 30 layers, Llama architecture, Apache-2.0
+seq_len: 256
+batch_size: 8
+eval_batch_size: 16
+lr: 5.0e-5
+weight_decay: 0.0
+warmup: 30
+grad_clip: 1.0
+steps: 300
+eval_every: 50
+val_blocks: 128          # validation subset used during training / loop sweeps
+sweep_loops: [1, 2, 3, 4, 6]
+inject: false

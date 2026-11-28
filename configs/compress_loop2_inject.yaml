@@ -1,0 +1,4 @@
+base: base.yaml
+name: compress_loop2_inject  # as compress_loop2 + zero-init gated input injection per loop iteration
+plan: "0-11, (12-17)x2, 24-29"
+inject: true

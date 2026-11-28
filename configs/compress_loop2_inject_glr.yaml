@@ -1,0 +1,5 @@
+base: base.yaml
+name: compress_loop2_inject_glr  # as compress_loop2_inject but gates get their own LR (1e-2) so they can actually move
+plan: "0-11, (12-17)x2, 24-29"
+inject: true
+gate_lr: 1.0e-2
