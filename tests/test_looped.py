@@ -77,3 +77,16 @@ def test_per_block_eval_matches_token_weighted_mean():
     per = evaluate_per_block(m, blocks, torch.device("cpu"), bs=3)
     assert per.shape == (7,)
     assert abs(per.mean().item() - evaluate(m, blocks, torch.device("cpu"), bs=3)) < 1e-5
+
+
+def test_paired_bootstrap_decisions():
+    import numpy as np
+    from paired import decide, paired_bootstrap
+    rng = np.random.default_rng(0)
+    noise = rng.normal(0, 0.3, size=(3, 1000))
+    shifted = paired_bootstrap(noise - 0.1, n_boot=2000)
+    assert decide(shifted, 0.02, 2)[0] == "A better"
+    assert decide(paired_bootstrap(noise + 0.1, n_boot=2000), 0.02, 2)[0] == "B better"
+    tiny = paired_bootstrap(rng.normal(0, 0.05, size=(3, 1000)), n_boot=2000)
+    assert decide(tiny, 0.02, 2)[0] == "equivalent"
+    assert abs(shifted.mean() - (noise - 0.1).mean()) < 0.01
