@@ -2,3 +2,16 @@ W1128 10:21:28.601000 89470 torch/distributed/elastic/multiprocessing/redirects.
 Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:   0%|          | 1/272 [00:00<01:22,  3.30it/s]Loading weights:  84%|████████▍ | 228/272 [00:00<00:00, 715.46it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 585.26it/s]
 [full_ft_s1] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
 [full_ft_s1] step 50/300 train 3.2076 val 2.7897 ppl 16.28 gnorm 2.08
+[full_ft_s1] step 100/300 train 3.0020 val 2.7326 ppl 15.37 gnorm 1.97
+[full_ft_s1] step 150/300 train 2.7374 val 2.7116 ppl 15.05 gnorm 1.91
+[full_ft_s1] step 200/300 train 2.9612 val 2.7009 ppl 14.89 gnorm 1.90
+[full_ft_s1] step 250/300 train 2.9496 val 2.6959 ppl 14.82 gnorm 1.82
+[full_ft_s1] step 300/300 train 2.5576 val 2.6937 ppl 14.79 gnorm 1.83
+[full_ft_s1] DONE test loss 2.8423 ppl 17.16 (916s train)
+W1128 10:40:36.007000 10383 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1729.25it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1850.47it/s]
+[compress_drop_s1] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_s1] step 50/300 train 4.4910 val 4.1554 ppl 63.77 gnorm 2.35
+[compress_drop_s1] step 100/300 train 4.1678 val 3.8379 ppl 46.43 gnorm 2.21
+[compress_drop_s1] step 150/300 train 3.7373 val 3.7265 ppl 41.54 gnorm 2.14
+[compress_drop_s1] step 200/300 train 3.8897 val 3.6735 ppl 39.39 gnorm 2.24

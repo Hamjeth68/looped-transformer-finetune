@@ -68,3 +68,12 @@ def test_kv_cache_generation_matches_no_cache():
         a = m.generate(x, max_new_tokens=8, do_sample=False, use_cache=True, pad_token_id=0)
         b = m.generate(x, max_new_tokens=8, do_sample=False, use_cache=False, pad_token_id=0)
     assert torch.equal(a, b)
+
+
+def test_per_block_eval_matches_token_weighted_mean():
+    from train import evaluate, evaluate_per_block
+    m = tiny_model(); apply_plan(m, "0-1, (2-3)x2, 5")
+    blocks = torch.randint(0, 97, (7, 12))
+    per = evaluate_per_block(m, blocks, torch.device("cpu"), bs=3)
+    assert per.shape == (7,)
+    assert abs(per.mean().item() - evaluate(m, blocks, torch.device("cpu"), bs=3)) < 1e-5

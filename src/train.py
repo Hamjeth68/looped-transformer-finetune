@@ -78,6 +78,24 @@ def evaluate(model, blocks: torch.Tensor, device, bs: int) -> float:
 
 
 @torch.no_grad()
+def evaluate_per_block(model, blocks: torch.Tensor, device, bs: int) -> torch.Tensor:
+    """Mean next-token cross-entropy (nats) of each block, shape [N].
+
+    All blocks have the same length, so the plain mean of this vector equals the token-weighted
+    mean returned by evaluate(). Kept per block for paired tests between variants."""
+    model.eval()
+    out = []
+    for i in range(0, len(blocks), bs):
+        x = blocks[i:i + bs].to(device)
+        logits = model(input_ids=x, use_cache=False).logits.float()
+        nll = torch.nn.functional.cross_entropy(
+            logits[:, :-1].reshape(-1, logits.size(-1)), x[:, 1:].reshape(-1), reduction="none")
+        out.append(nll.view(x.size(0), -1).mean(1).cpu())
+    model.train()
+    return torch.cat(out)
+
+
+@torch.no_grad()
 def generate_samples(model, tok, device, max_new_tokens: int = 40) -> list[str]:
     model.eval()
     outs = []
@@ -205,8 +223,10 @@ def main() -> None:
     train_secs = time.time() - t_train
 
     # --- final evaluation ---------------------------------------------------------------------
-    test_loss = evaluate(model, test_blocks, device, ebs)
-    w1 = layer_param_norms(originals, used)
+    test_block_losses = evaluate_per_block(model, test_blocks, device, ebs)
+    test_loss = test_block_losses.mean().item()
+    (out_dir / "test_block_losses.json").write_text(json.dumps(test_block_losses.tolist()))
+    w1 =layer_param_norms(originals, used)
     weight_change = {str(i): ((w1[i] - w0[i]).norm() / w0[i].norm()).item() for i in used}
     samples_after = generate_samples(model, tok, device)
 
