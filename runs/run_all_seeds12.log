@@ -1,0 +1,4 @@
+W1128 10:21:28.601000 89470 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:   0%|          | 1/272 [00:00<01:22,  3.30it/s]Loading weights:  84%|████████▍ | 228/272 [00:00<00:00, 715.46it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 585.26it/s]
+[full_ft_s1] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
+[full_ft_s1] step 50/300 train 3.2076 val 2.7897 ppl 16.28 gnorm 2.08

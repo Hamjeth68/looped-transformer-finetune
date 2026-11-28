@@ -17,9 +17,8 @@
     4,
     6
   ],
-  "inject": true,
-  "name": "compress_loop2_inject_glr",
-  "plan": "0-11, (12-17)x2, 24-29",
-  "gate_lr": 0.01,
-  "seed": 0
+  "inject": false,
+  "name": "full_ft",
+  "plan": "0-29",
+  "seed": 1
 }

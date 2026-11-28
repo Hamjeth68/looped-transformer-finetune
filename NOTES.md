@@ -3,7 +3,9 @@
 Status (2026-11-28 10:10): seed 0 complete for all 5 variants. Queued, unattended: gate-LR
 follow-up (`compress_loop2_inject_glr`, seeds 0–2, log `runs/run_followup.log`), then seeds 1–2
 of the main 5 (`runs/run_all_seeds12.log`); each rewrites `results.md` + `figures/` when done.
-The first seed-1 attempt crashed at import because `src/train.py` briefly contained a line I did
+Update 10:21: the queued background jobs died around 10:07 (likely killed with the terminal tool
+session). Relaunched inside tmux session `loopexp` (`tmux attach -t loopexp`): seeds 1–2 first,
+then the gate-LR follow-up. The first seed-1 attempt crashed at import because `src/train.py` briefly contained a line I did
 not write (`_BaseModelWithGenerate` import, ~10:00); the file is clean again and was re-queued. **Everything below is from one seed and is
 preliminary.**
 
