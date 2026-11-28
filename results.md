@@ -4,11 +4,11 @@ Test = full WikiText-2 test split. Mean ± std over seeds. Lower is better.
 
 | config | plan | depth | unique layers | layer params (M) | seeds | ppl after surgery (no training) | test ppl after fine-tune | test loss | train s/run |
 |---|---|---|---|---|---|---|---|---|---|
-| full_ft | `0-29` | 30 | 30 | 106.2 | 1 | 26.13 | **17.17 ± 0.00** | 2.8433 ± 0.0000 | 709 |
-| loop_r2 | `0-11, (12-17)x2, 18-29` | 36 | 30 | 106.2 | 1 | 31.29 | **17.91 ± 0.00** | 2.8856 ± 0.0000 | 937 |
-| compress_drop | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 1 | 314.51 | **45.41 ± 0.00** | 3.8157 ± 0.0000 | 606 |
-| compress_loop2 | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 1 | 279.14 | **45.31 ± 0.00** | 3.8134 ± 0.0000 | 790 |
-| compress_loop2_inject | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 1 | 279.14 | **45.28 ± 0.00** | 3.8128 ± 0.0000 | 759 |
+| full_ft | `0-29` | 30 | 30 | 106.2 | 3 | 26.13 | **17.16 ± 0.01** | 2.8426 ± 0.0006 | 783 |
+| loop_r2 | `0-11, (12-17)x2, 18-29` | 36 | 30 | 106.2 | 3 | 31.29 | **17.90 ± 0.01** | 2.8848 ± 0.0008 | 860 |
+| compress_drop | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **45.32 ± 0.11** | 3.8138 ± 0.0023 | 667 |
+| compress_loop2 | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.22 ± 0.10** | 3.8115 ± 0.0022 | 839 |
+| compress_loop2_inject | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.19 ± 0.10** | 3.8109 ± 0.0022 | 792 |
 
 Pretrained model, no surgery, no fine-tuning: test ppl **26.13**.
 
@@ -17,10 +17,12 @@ Pretrained model, no surgery, no fine-tuning: test ppl **26.13**.
 
 Trained once at the configured loop count, then evaluated with the loop block repeated r times.
 
-- **loop_r2**: r=1: 2.7380, r=2: 2.7335, r=3: 2.8667, r=4: 3.1155, r=6: 3.9626
-- **compress_loop2**: r=1: 3.7736, r=2: 3.6324, r=3: 3.7645, r=4: 4.0299, r=6: 4.7840
-- **compress_loop2_inject**: r=1: 3.7731, r=2: 3.6317, r=3: 3.7632, r=4: 4.0281, r=6: 4.7815
+- **loop_r2**: r=1: 2.7386, r=2: 2.7335, r=3: 2.8655, r=4: 3.1113, r=6: 3.9484
+- **compress_loop2**: r=1: 3.7758, r=2: 3.6313, r=3: 3.7640, r=4: 4.0294, r=6: 4.7851
+- **compress_loop2_inject**: r=1: 3.7755, r=2: 3.6307, r=3: 3.7627, r=4: 4.0275, r=6: 4.7826
 
 ## Learned injection gates (iteration 1..)
 
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject: +0.0076, +0.0000, +0.0000
 - compress_loop2_inject: +0.0077, +0.0000, +0.0000

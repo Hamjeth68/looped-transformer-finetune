@@ -1,0 +1,13 @@
+BEFORE: The history of the Roman Empire is a long one, and the first part of it is the history of the Roman Empire. The second part is the history of the Roman Empire. The first part of the history of the Roman Empire
+AFTER : The history of the Roman Empire is a long and complex one . The empire was founded by the Roman general Julius Caesar in 58 BC , and lasted until the death of Augustus in 14 AD . The empire was divided
+
+BEFORE: In mathematics, a prime number is a number that can be divided evenly by only 1 and itself. For example, 2, 3, 5, 7, 11, 13, 17
+AFTER : In mathematics, a prime number is a number that can be divided by 1 and 1 without leaving any remainder (i.e., a perfect square). Prime numbers are also called "the building blocks of number theory " . 
+
+
+BEFORE: The film was released in 1999.
+
+The film was based on the novel by the same name by the same author, and was directed by the same director, who directed the film. The film was
+AFTER : The film was released in 1998 . 
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+

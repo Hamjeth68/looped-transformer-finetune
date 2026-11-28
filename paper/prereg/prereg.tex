@@ -1,13 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,booktabs,hyperref,enumitem}
+\usepackage{amsmath,booktabs,xcolor,hyperref,enumitem}
 \usepackage[T1]{fontenc}
 \setlist{nosep,leftmargin=*}
 \hypersetup{colorlinks,linkcolor=black,urlcolor=blue!50!black}
 
 \title{Preregistration: \emph{Loop or Drop?}\\[2pt]
 \large Token-budget sweep for retrofitting recurrence into a pretrained language model}
-\author{AUTHOR NAME\\AFFILIATION}
+\author{Hamjeth Misree\\Independent researcher\\\texttt{hamjeth68@gmail.com}\\ORCID: \href{https://orcid.org/0009-0008-2548-6920}{0009-0008-2548-6920}}
 \date{Registered 28 November 2026 (before any run of the budget sweep)}
 
 \begin{document}
@@ -21,11 +21,12 @@ hypotheses, design, outcome, analysis and decision rules for the \textbf{token-b
 (1{,}000 and 3{,}000 training steps) \emph{before any sweep run has started}.
 
 \paragraph{What has already been observed (disclosed so readers can judge).}
-Runs at the 300-step budget exist for seed~0 of all five variants and for seed~1 of two variants;
-the remaining 300-step runs (seeds~1--2) are in progress and may finish before this record is
-uploaded. Seed~0 gave test perplexity 45.41 (drop) vs.\ 45.31 (loop), a difference of
-$-0.0023$~nats. Because these results are already known, \textbf{all 300-step comparisons are
-exploratory}. Only the 1k- and 3k-step comparisons below are confirmatory. Runs completed before
+At the 300-step budget, seeds~0 and~1 of all five variants and part of seed~2 had finished and
+been seen by the author when this plan was written; the remaining 300-step runs (rest of seed~2 and
+the gate-learning-rate variant) may finish before this record is uploaded. For example, seed~0 gave
+test perplexity 45.41 (drop) vs.\ 45.31 (loop), a difference of $-0.0023$~nats, and the two drop
+runs of seeds~0 and~1 differ from each other by 0.05 perplexity. Because these results are already
+known, \textbf{all 300-step comparisons are exploratory}. Only the 1k- and 3k-step comparisons below are confirmatory. Runs completed before
 per-block losses were logged are re-run with identical settings; the re-runs replace them in all
 analyses (Apple-MPS kernels are not bit-deterministic, so numbers may differ slightly).
 
@@ -62,7 +63,7 @@ gradient clipping 1.0, fp32. $B=1000$ is 2.05M tokens ($\approx$0.8 epochs); $B=
 tokens ($\approx$2.4 epochs). No hyperparameter is tuned for either arm.
 \item \textbf{Seeds:} 0, 1, 2 per arm and budget (12 runs). The seed fixes the training-data order, so
 the two arms with the same seed see identical batches (paired design).
-\item \textbf{Code:} repository at commit \texttt{COMMIT\_HASH}; runner \texttt{run\_sweep.sh};
+\item \textbf{Code:} repository at commit \texttt{da252ca} (branch \texttt{paper-draft}); runner \texttt{run\_sweep.sh};
 analysis \texttt{src/paired.py} (already written and unit-tested at registration).
 \end{itemize}
 
