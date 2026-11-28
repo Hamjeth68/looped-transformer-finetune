@@ -9,6 +9,11 @@ then the gate-LR follow-up. The first seed-1 attempt crashed at import because `
 not write (`_BaseModelWithGenerate` import, ~10:00); the file is clean again and was re-queued. **Everything below is from one seed and is
 preliminary.**
 
+**Preregistration published 2026-11-28:** doi:10.5281/zenodo.24621749 (record 24621749, `prereg.pdf`
+md5 3734d6d8…). Budget sweep (`run_sweep.sh`) is ON HOLD at the author's request (13:10): it was
+queued, then stopped before any sweep run started. Restart with
+`tmux new-window -t loopexp -n sweep "caffeinate -i ./run_sweep.sh >> runs/run_sweep.log 2>&1"`.
+
 ## Seed-0 findings (WikiText-2 test, full split, 300 steps ≈ 0.6M tokens)
 
 | variant | depth | unique layers | test ppl |

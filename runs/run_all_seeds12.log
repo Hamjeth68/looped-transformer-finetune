@@ -15,3 +15,114 @@ W1128 10:40:36.007000 10383 torch/distributed/elastic/multiprocessing/redirects.
 [compress_drop_s1] step 100/300 train 4.1678 val 3.8379 ppl 46.43 gnorm 2.21
 [compress_drop_s1] step 150/300 train 3.7373 val 3.7265 ppl 41.54 gnorm 2.14
 [compress_drop_s1] step 200/300 train 3.8897 val 3.6735 ppl 39.39 gnorm 2.24
+[compress_drop_s1] step 250/300 train 3.8248 val 3.6487 ppl 38.43 gnorm 2.05
+[compress_drop_s1] step 300/300 train 3.5014 val 3.6374 ppl 37.99 gnorm 2.09
+[compress_drop_s1] DONE test loss 3.8146 ppl 45.36 (799s train)
+W1128 10:59:12.977000 47363 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1728.75it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1848.26it/s]
+[compress_loop2_s1] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_s1] step 50/300 train 4.5135 val 4.1656 ppl 64.43 gnorm 2.40
+[compress_loop2_s1] step 100/300 train 4.1908 val 3.8361 ppl 46.34 gnorm 2.21
+[compress_loop2_s1] step 150/300 train 3.7434 val 3.7224 ppl 41.36 gnorm 2.15
+[compress_loop2_s1] step 200/300 train 3.9005 val 3.6671 ppl 39.14 gnorm 2.28
+[compress_loop2_s1] step 250/300 train 3.8166 val 3.6419 ppl 38.16 gnorm 2.03
+[compress_loop2_s1] step 300/300 train 3.4756 val 3.6304 ppl 37.73 gnorm 2.14
+[compress_loop2_s1] DONE test loss 3.8120 ppl 45.24 (689s train)
+W1128 11:15:46.110000 57507 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1693.32it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1827.90it/s]
+[compress_loop2_inject_s1] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_s1] step 50/300 train 4.5132 val 4.1653 ppl 64.41 gnorm 2.41
+[compress_loop2_inject_s1] step 100/300 train 4.1903 val 3.8356 ppl 46.32 gnorm 2.21
+[compress_loop2_inject_s1] step 150/300 train 3.7429 val 3.7218 ppl 41.34 gnorm 2.15
+[compress_loop2_inject_s1] step 200/300 train 3.8999 val 3.6665 ppl 39.12 gnorm 2.28
+[compress_loop2_inject_s1] step 250/300 train 3.8160 val 3.6413 ppl 38.14 gnorm 2.03
+[compress_loop2_inject_s1] step 300/300 train 3.4751 val 3.6297 ppl 37.70 gnorm 2.14
+[compress_loop2_inject_s1] DONE test loss 3.8113 ppl 45.21 (670s train)
+W1128 11:31:52.205000 64484 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 171/272 [00:00<00:00, 1708.19it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1800.54it/s]
+[loop_r2_s1] device=mps plan='0-11, (12-17)x2, 18-29' depth=36 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.4434
+[loop_r2_s1] step 50/300 train 3.2853 val 2.8615 ppl 17.49 gnorm 2.14
+[loop_r2_s1] step 100/300 train 3.0490 val 2.7851 ppl 16.20 gnorm 2.00
+[loop_r2_s1] step 150/300 train 2.7866 val 2.7559 ppl 15.73 gnorm 1.90
+[loop_r2_s1] step 200/300 train 2.9957 val 2.7431 ppl 15.54 gnorm 1.89
+[loop_r2_s1] step 250/300 train 3.0042 val 2.7372 ppl 15.44 gnorm 1.85
+[loop_r2_s1] step 300/300 train 2.5865 val 2.7343 ppl 15.40 gnorm 1.93
+[loop_r2_s1] DONE test loss 2.8847 ppl 17.90 (801s train)
+W1128 11:51:00.508000 72590 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1741.26it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1862.62it/s]
+[full_ft_s2] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
+[full_ft_s2] step 50/300 train 2.8222 val 2.7843 ppl 16.19 gnorm 1.95
+[full_ft_s2] step 100/300 train 2.6968 val 2.7277 ppl 15.30 gnorm 1.75
+[full_ft_s2] step 150/300 train 3.0323 val 2.7094 ppl 15.02 gnorm 1.89
+[full_ft_s2] step 200/300 train 2.9620 val 2.6992 ppl 14.87 gnorm 1.82
+[full_ft_s2] step 250/300 train 2.9825 val 2.6958 ppl 14.82 gnorm 1.73
+[full_ft_s2] step 300/300 train 2.9217 val 2.6929 ppl 14.77 gnorm 1.90
+[full_ft_s2] DONE test loss 2.8423 ppl 17.15 (725s train)
+W1128 12:07:27.326000 79803 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1719.57it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1851.59it/s]
+[compress_drop_s2] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_s2] step 50/300 train 4.2656 val 4.1493 ppl 63.39 gnorm 2.56
+[compress_drop_s2] step 100/300 train 3.9955 val 3.8347 ppl 46.28 gnorm 2.18
+[compress_drop_s2] step 150/300 train 3.9747 val 3.7237 ppl 41.42 gnorm 2.22
+[compress_drop_s2] step 200/300 train 3.9469 val 3.6730 ppl 39.37 gnorm 2.11
+[compress_drop_s2] step 250/300 train 3.9143 val 3.6482 ppl 38.40 gnorm 2.02
+[compress_drop_s2] step 300/300 train 3.7748 val 3.6375 ppl 38.00 gnorm 2.08
+[compress_drop_s2] DONE test loss 3.8112 ppl 45.21 (597s train)
+W1128 12:21:18.119000 85727 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 176/272 [00:00<00:00, 1758.49it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1860.00it/s]
+[compress_loop2_s2] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_s2] step 50/300 train 4.2996 val 4.1634 ppl 64.29 gnorm 2.73
+[compress_loop2_s2] step 100/300 train 3.9691 val 3.8377 ppl 46.42 gnorm 2.14
+[compress_loop2_s2] step 150/300 train 3.9852 val 3.7205 ppl 41.29 gnorm 2.20
+[compress_loop2_s2] step 200/300 train 3.9474 val 3.6673 ppl 39.15 gnorm 2.12
+[compress_loop2_s2] step 250/300 train 3.9020 val 3.6420 ppl 38.17 gnorm 1.98
+[compress_loop2_s2] step 300/300 train 3.7855 val 3.6312 ppl 37.76 gnorm 2.07
+[compress_loop2_s2] DONE test loss 3.8091 ppl 45.11 (1037s train)
+W1128 12:45:51.912000 5374 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 166/272 [00:00<00:00, 1655.03it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1825.62it/s]
+[compress_loop2_inject_s2] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_s2] step 50/300 train 4.2993 val 4.1631 ppl 64.27 gnorm 2.73
+[compress_loop2_inject_s2] step 100/300 train 3.9687 val 3.8371 ppl 46.39 gnorm 2.14
+[compress_loop2_inject_s2] step 150/300 train 3.9845 val 3.7199 ppl 41.26 gnorm 2.21
+[compress_loop2_inject_s2] step 200/300 train 3.9469 val 3.6666 ppl 39.12 gnorm 2.12
+[compress_loop2_inject_s2] step 250/300 train 3.9016 val 3.6413 ppl 38.14 gnorm 1.97
+[compress_loop2_inject_s2] step 300/300 train 3.7849 val 3.6305 ppl 37.73 gnorm 2.07
+[compress_loop2_inject_s2] DONE test loss 3.8085 ppl 45.08 (947s train)
+W1128 13:09:30.534000 21699 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1747.90it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1868.37it/s]
+[loop_r2_s2] device=mps plan='0-11, (12-17)x2, 18-29' depth=36 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.4434
+[loop_r2_s2] step 50/300 train 2.8814 val 2.8575 ppl 17.42 gnorm 2.00
+[loop_r2_s2] step 100/300 train 2.7548 val 2.7817 ppl 16.15 gnorm 1.76
+[loop_r2_s2] step 150/300 train 3.0845 val 2.7539 ppl 15.70 gnorm 1.83
+[loop_r2_s2] step 200/300 train 3.0114 val 2.7410 ppl 15.50 gnorm 1.87
+[loop_r2_s2] step 250/300 train 3.0231 val 2.7362 ppl 15.43 gnorm 1.77
+[loop_r2_s2] step 300/300 train 2.9603 val 2.7326 ppl 15.37 gnorm 1.92
+[loop_r2_s2] DONE test loss 2.8840 ppl 17.89 (840s train)
+# Results (auto-generated by src/analyze.py)
+
+Test = full WikiText-2 test split. Mean ± std over seeds. Lower is better.
+
+| config | plan | depth | unique layers | layer params (M) | seeds | ppl after surgery (no training) | test ppl after fine-tune | test loss | train s/run |
+|---|---|---|---|---|---|---|---|---|---|
+| full_ft | `0-29` | 30 | 30 | 106.2 | 3 | 26.13 | **17.16 ± 0.01** | 2.8426 ± 0.0006 | 783 |
+| loop_r2 | `0-11, (12-17)x2, 18-29` | 36 | 30 | 106.2 | 3 | 31.29 | **17.90 ± 0.01** | 2.8848 ± 0.0008 | 860 |
+| compress_drop | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **45.32 ± 0.11** | 3.8138 ± 0.0023 | 667 |
+| compress_loop2 | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.22 ± 0.10** | 3.8115 ± 0.0022 | 839 |
+| compress_loop2_inject | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.19 ± 0.10** | 3.8109 ± 0.0022 | 792 |
+
+Pretrained model, no surgery, no fine-tuning: test ppl **26.13**.
+
+
+## Test-time loop-count sweep (validation subset loss, nats)
+
+Trained once at the configured loop count, then evaluated with the loop block repeated r times.
+
+- **loop_r2**: r=1: 2.7386, r=2: 2.7335, r=3: 2.8655, r=4: 3.1113, r=6: 3.9484
+- **compress_loop2**: r=1: 3.7758, r=2: 3.6313, r=3: 3.7640, r=4: 4.0294, r=6: 4.7851
+- **compress_loop2_inject**: r=1: 3.7755, r=2: 3.6307, r=3: 3.7627, r=4: 4.0275, r=6: 4.7826
+
+## Learned injection gates (iteration 1..)
+
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject: +0.0076, +0.0000, +0.0000
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
