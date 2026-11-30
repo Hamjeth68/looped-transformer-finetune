@@ -47,19 +47,37 @@ def pick_device() -> torch.device:
     return torch.device("cpu")
 
 
-def build_blocks(tok, split: str, seq_len: int, cache_dir: Path) -> torch.Tensor:
-    """Tokenise a WikiText-2 split, concatenate, and cut into [N, seq_len] blocks (cached)."""
-    cache = cache_dir / f"wikitext2_{split}_{seq_len}.pt"
+def build_blocks(tok, split: str, seq_len: int, cache_dir: Path,
+                 subset: str = "wikitext-2-raw-v1") -> torch.Tensor:
+    """Tokenise a WikiText split, concatenate, and cut into [N, seq_len] blocks (cached).
+
+    WikiText-2 is tokenised as one string (unchanged from v1, so cached blocks stay identical).
+    Larger subsets (wikitext-103-raw-v1, v2 budget study) are tokenised in chunks of whole lines.
+    WikiText-2 and WikiText-103 share the same validation and test articles.
+    """
+    prefix = "wikitext2" if subset == "wikitext-2-raw-v1" else subset.replace("-raw-v1", "").replace("-", "")
+    cache = cache_dir / f"{prefix}_{split}_{seq_len}.pt"
     if cache.exists():
         return torch.load(cache, weights_only=True)
-    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split=split)
-    text = "".join(ds["text"])
-    ids = tok(text, return_tensors="pt", add_special_tokens=False)["input_ids"][0]
-    n = (len(ids) // seq_len) * seq_len
-    blocks = ids[:n].view(-1, seq_len).contiguous()
+    ds = load_dataset("Salesforce/wikitext", subset, split=split)
+    blocks = blocks_from_lines(tok, ds["text"], seq_len, chunked=subset != "wikitext-2-raw-v1")
     cache_dir.mkdir(parents=True, exist_ok=True)
     torch.save(blocks, cache)
     return blocks
+
+
+def blocks_from_lines(tok, lines: list[str], seq_len: int, chunked: bool) -> torch.Tensor:
+    """Concatenate text lines, tokenise, and cut into [N, seq_len] blocks."""
+    if not chunked:  # v1 WikiText-2 path: one string
+        ids = tok("".join(lines), return_tensors="pt", add_special_tokens=False)["input_ids"][0]
+    else:            # large corpora: chunks of 20k whole lines
+        chunks = []
+        for i in range(0, len(lines), 20_000):
+            enc = tok("".join(lines[i:i + 20_000]), add_special_tokens=False)["input_ids"]
+            chunks.append(torch.tensor(enc, dtype=torch.long))
+        ids = torch.cat(chunks)
+    n = (len(ids) // seq_len) * seq_len
+    return ids[:n].view(-1, seq_len).contiguous()
 
 
 @torch.no_grad()
@@ -142,7 +160,8 @@ def main() -> None:
 
     seq_len = cfg["seq_len"]
     data_dir = ROOT / "data"
-    train_blocks = build_blocks(tok, "train", seq_len, data_dir)
+    train_data = cfg.get("train_data", "wikitext-2-raw-v1")
+    train_blocks = build_blocks(tok, "train", seq_len, data_dir, subset=train_data)
     val_blocks = build_blocks(tok, "validation", seq_len, data_dir)
     test_blocks = build_blocks(tok, "test", seq_len, data_dir)
     val_sub = val_blocks[: cfg.get("val_blocks", 128)]
@@ -240,7 +259,7 @@ def main() -> None:
 
     gates = model.model.loop_ctrl.gates.detach().cpu().tolist()
     summary = {
-        "name": name, "plan": plan, "inject": cfg.get("inject", False), "seed": args.seed,
+        "name": name, "train_data": train_data, "plan": plan, "inject": cfg.get("inject", False), "seed": args.seed,
         "effective_depth": model.config.num_hidden_layers,
         "unique_layers": len(used), "layer_params_M": n_layer_params / 1e6,
         "trainable_params_M": n_params / 1e6,

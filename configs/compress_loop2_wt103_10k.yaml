@@ -1,0 +1,6 @@
+base: base.yaml
+name: compress_loop2_wt103_10k  # v2 budget study: drop 18-23, loop 12-17 x2, depth 30, WikiText-103 train, 10000 steps
+plan: "0-11, (12-17)x2, 24-29"
+train_data: wikitext-103-raw-v1
+steps: 10000
+eval_every: 250
