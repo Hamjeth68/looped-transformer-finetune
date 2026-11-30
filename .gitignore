@@ -9,3 +9,6 @@ __pycache__/
 PUBLICATION_IDEA.md
 NOTES.md
 docs
+# arXiv bundle build outputs (paper/make_arxiv.sh)
+paper/arxiv/
+paper/*-source.zip

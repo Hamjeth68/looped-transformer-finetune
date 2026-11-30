@@ -382,11 +382,11 @@ def fig_audit():
     for s in ax.spines.values():
         s.set_visible(False)
     handles = [Patch(fc=colors[v], ec="#999999", lw=0.4, label=f"{sym[v]} {n}")
-               for n, v in [("reported", 3), ("partial", 2), ("not found in main text", 1),
+               for n, v in [("reported", 3), ("partial", 2), ("not found (full text searched)", 1),
                             ("absent / stated limitation", 0), ("not applicable", -1)]]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.02), ncol=5,
               prop={"family": "DejaVu Sans", "size": 6.3})
-    ax.text(0, len(papers) + 1.05, led["_note"], fontsize=5.6, color="#555555", wrap=True)
+    ax.text(0, len(papers) + 1.05, "Full text incl. appendices checked 2026-11-30. Evidence and page for every cell: ledger/protocol_audit.json.", fontsize=5.6, color="#555555")
     save(fig, "fig7_protocol_audit")
 
 
@@ -414,9 +414,74 @@ def fig_noise():
     ax.grid(alpha=0.25, lw=0.4, which="both")
     ax.text(0.01, -0.33, "Gains: arXiv:2605.23872 Tab. 3. Hollow = gain below the unpaired 95% CI "
             "half-width\nat the reported base accuracy (conservative; a paired test on per-item "
-            "outputs is tighter).\nBenchmark sizes: standard splits, to be verified.",
+            "outputs is tighter).\nSizes: lm-eval splits; Moonlight MMLU is a 1,500-question subset.",
             transform=ax.transAxes, fontsize=5.4, color="#555555", va="top")
     save(fig, "fig8_benchmark_noise")
+
+# ------------------------------------------------------- Fig 9: token-budget sweep
+BUDGETS = [(300, "", 614_400), (1000, "_1k", 2_048_000), (3000, "_3k", 6_144_000)]
+
+
+def fig_budget(runs):
+    ledger = ROOT / "ledger" / "paired_tests.json"
+    tests = {(r["a"], r["b"]): r for r in json.loads(ledger.read_text())} if ledger.exists() else {}
+    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.4), gridspec_kw={"wspace": 0.38})
+    pre = next(iter(next(iter(runs.values())).values()))[0]["zero_shot_test_ppl"]
+
+    ax = axes[0]
+    for base in ["compress_drop", "compress_loop2"]:
+        label, color, marker = VARIANTS[base]
+        xs, ms, cis = [], [], []
+        for steps, suf, tok in BUDGETS:
+            k = base + suf
+            if k not in runs:
+                continue
+            vals = [runs[k][s][0]["test_ppl"] for s in sorted(runs[k])]
+            ax.scatter([tok / 1e6] * len(vals), vals, s=8, color=color, alpha=0.45, marker=marker, lw=0)
+            m, ci = mean_ci(vals)
+            xs.append(tok / 1e6); ms.append(m)
+        ax.plot(xs, ms, marker=marker, ms=3.8, color=color, label=label)
+    ax.axhline(pre, color="#777777", ls=":", lw=0.9)
+    ax.text(0.98, pre, "pretrained, intact", transform=ax.get_yaxis_transform(), ha="right",
+            va="bottom", fontsize=6, color="#555555")
+    ax.set_xscale("log")
+    ax.set(xlabel="fine-tuning tokens (M)", ylabel="WikiText-2 test perplexity ↓",
+           title="Test perplexity vs. budget")
+    ax.set_xticks([b[2] / 1e6 for b in BUDGETS]); ax.set_xticklabels(["0.61", "2.05", "6.14"])
+    ax.minorticks_off(); ax.grid(alpha=0.25, lw=0.4); ax.legend(loc="upper right")
+    panel_label(ax, "a")
+
+    ax = axes[1]
+    eq = None
+    for i, (steps, suf, tok) in enumerate(BUDGETS):
+        r = tests.get(("compress_loop2" + suf, "compress_drop" + suf))
+        if r is None:
+            continue
+        eq = r["delta_eq"]
+        conf = r["kind"] == "confirmatory"
+        color = VARIANTS["compress_loop2"][1]
+        lo, hi = r["ci_test"]
+        ax.errorbar(i, r["delta"], yerr=[[r["delta"] - lo], [hi - r["delta"]]], fmt="o" if conf else "o",
+                    mfc=color if conf else "white", color=color, ms=4.2, capsize=2.5, lw=1)
+        ax.scatter([i + 0.18] * len(r["per_seed"]), [p["delta"] for p in r["per_seed"]], s=8,
+                   color=color, alpha=0.45, lw=0)
+        ax.text(i - 0.12, r["delta"], f"{r['delta']:+.4f}", fontsize=5.8, ha="right", va="center",
+                color=color)
+    if eq is not None:
+        ax.axhspan(-eq, eq, color="#999999", alpha=0.13, lw=0)
+        ax.text(2.45, -eq + 0.001, f"equivalence margin ±{eq:.2f}", fontsize=5.8, ha="right",
+                va="bottom", color="#555555")
+    ax.axhline(0, color="#555555", lw=0.8)
+    ax.set_xticks(range(len(BUDGETS)))
+    ax.set_xticklabels([f"{b[0]:,}\n{'(expl.)' if b[0] == 300 else '(conf.)'}" for b in BUDGETS])
+    ax.set_xlim(-0.6, 2.6)
+    ax.set(xlabel="fine-tuning steps", ylabel="Δ test loss, loop − drop (nats)",
+           title="Loop − drop, paired (< 0 ⇒ loop better)")
+    panel_label(ax, "b")
+    fig.text(0.5, -0.13, "Points: individual seeds. (b) Two-level paired bootstrap intervals: 97.5% for confirmatory "
+             "budgets (filled; Bonferroni m = 2), 95% for the exploratory 300-step comparison (hollow).",
+             ha="center", fontsize=6.1, color="#444444")
+    save(fig, "fig9_budget_sweep")
 
 
 def main() -> None:
@@ -430,6 +495,7 @@ def main() -> None:
         fig_sweep(runs)
         fig_weight_change(runs)
         fig_recovery(runs)
+        fig_budget(runs)
 
 
 if __name__ == "__main__":

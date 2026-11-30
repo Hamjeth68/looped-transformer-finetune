@@ -1,0 +1,714 @@
+W1129 03:31:56.733000 49912 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:   0%|          | 1/272 [00:00<00:44,  6.06it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1182.73it/s]
+[compress_loop2_inject_glr_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_glr_s0] step 50/300 train 4.4048 val 4.1461 ppl 63.19 gnorm 2.54
+[compress_loop2_inject_glr_s0] step 100/300 train 4.2662 val 3.8120 ppl 45.24 gnorm 1.99
+[compress_loop2_inject_glr_s0] step 150/300 train 4.0372 val 3.7060 ppl 40.69 gnorm 1.90
+[compress_loop2_inject_glr_s0] step 200/300 train 3.6893 val 3.6532 ppl 38.60 gnorm 2.06
+[compress_loop2_inject_glr_s0] step 250/300 train 3.7955 val 3.6287 ppl 37.66 gnorm 1.90
+[compress_loop2_inject_glr_s0] step 300/300 train 3.9326 val 3.6157 ppl 37.18 gnorm 1.96
+[compress_loop2_inject_glr_s0] DONE test loss 3.7983 ppl 44.62 (686s train)
+W1129 03:48:19.136000 63515 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1809.90it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1907.60it/s]
+[compress_loop2_inject_glr_s1] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_glr_s1] step 50/300 train 4.4853 val 4.1329 ppl 62.36 gnorm 2.29
+[compress_loop2_inject_glr_s1] step 100/300 train 4.1645 val 3.8111 ppl 45.20 gnorm 2.17
+[compress_loop2_inject_glr_s1] step 150/300 train 3.7281 val 3.7020 ppl 40.53 gnorm 2.01
+[compress_loop2_inject_glr_s1] step 200/300 train 3.8871 val 3.6495 ppl 38.46 gnorm 2.18
+[compress_loop2_inject_glr_s1] step 250/300 train 3.7993 val 3.6248 ppl 37.52 gnorm 1.94
+[compress_loop2_inject_glr_s1] step 300/300 train 3.4677 val 3.6138 ppl 37.11 gnorm 2.02
+[compress_loop2_inject_glr_s1] DONE test loss 3.7969 ppl 44.56 (883s train)
+W1129 04:08:17.637000 73892 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 156/272 [00:00<00:00, 1498.65it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1686.69it/s]
+[compress_loop2_inject_glr_s2] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_glr_s2] step 50/300 train 4.2572 val 4.1300 ppl 62.18 gnorm 2.53
+[compress_loop2_inject_glr_s2] step 100/300 train 3.9526 val 3.8112 ppl 45.21 gnorm 2.06
+[compress_loop2_inject_glr_s2] step 150/300 train 3.9626 val 3.6987 ppl 40.40 gnorm 2.05
+[compress_loop2_inject_glr_s2] step 200/300 train 3.9375 val 3.6488 ppl 38.43 gnorm 2.02
+[compress_loop2_inject_glr_s2] step 250/300 train 3.8950 val 3.6240 ppl 37.49 gnorm 1.90
+[compress_loop2_inject_glr_s2] step 300/300 train 3.7670 val 3.6139 ppl 37.11 gnorm 1.99
+[compress_loop2_inject_glr_s2] DONE test loss 3.7936 ppl 44.42 (543s train)
+W1129 04:21:38.905000 81000 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1795.97it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1891.00it/s]
+[compress_drop_s0] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_s0] step 50/300 train 4.4147 val 4.1664 ppl 64.48 gnorm 2.63
+[compress_drop_s0] step 100/300 train 4.3025 val 3.8348 ppl 46.28 gnorm 2.15
+[compress_drop_s0] step 150/300 train 4.0584 val 3.7276 ppl 41.58 gnorm 2.03
+[compress_drop_s0] step 200/300 train 3.7074 val 3.6763 ppl 39.50 gnorm 2.16
+[compress_drop_s0] step 250/300 train 3.8290 val 3.6519 ppl 38.55 gnorm 2.00
+[compress_drop_s0] step 300/300 train 3.9275 val 3.6388 ppl 38.05 gnorm 2.08
+[compress_drop_s0] DONE test loss 3.8157 ppl 45.41 (442s train)
+W1129 04:32:04.872000 86212 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1820.66it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1917.15it/s]
+[compress_drop_s1] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_s1] step 50/300 train 4.4910 val 4.1554 ppl 63.77 gnorm 2.35
+[compress_drop_s1] step 100/300 train 4.1678 val 3.8379 ppl 46.43 gnorm 2.21
+[compress_drop_s1] step 150/300 train 3.7373 val 3.7265 ppl 41.54 gnorm 2.14
+[compress_drop_s1] step 200/300 train 3.8897 val 3.6735 ppl 39.39 gnorm 2.24
+[compress_drop_s1] step 250/300 train 3.8248 val 3.6487 ppl 38.43 gnorm 2.05
+[compress_drop_s1] step 300/300 train 3.5014 val 3.6374 ppl 37.99 gnorm 2.09
+[compress_drop_s1] DONE test loss 3.8146 ppl 45.36 (478s train)
+W1129 04:43:13.718000 91827 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1808.80it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1911.37it/s]
+[compress_loop2_inject_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_inject_s0] step 50/300 train 4.4348 val 4.1791 ppl 65.31 gnorm 2.65
+[compress_loop2_inject_s0] step 100/300 train 4.2904 val 3.8369 ppl 46.38 gnorm 2.08
+[compress_loop2_inject_s0] step 150/300 train 4.0524 val 3.7260 ppl 41.51 gnorm 2.01
+[compress_loop2_inject_s0] step 200/300 train 3.7091 val 3.6708 ppl 39.29 gnorm 2.15
+[compress_loop2_inject_s0] step 250/300 train 3.8083 val 3.6453 ppl 38.29 gnorm 2.00
+[compress_loop2_inject_s0] step 300/300 train 3.9490 val 3.6317 ppl 37.78 gnorm 2.06
+[compress_loop2_inject_s0] DONE test loss 3.8128 ppl 45.28 (725s train)
+W1129 05:00:48.898000 97411 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1791.04it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1893.44it/s]
+[compress_loop2_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_s0] step 50/300 train 4.4350 val 4.1794 ppl 65.32 gnorm 2.65
+[compress_loop2_s0] step 100/300 train 4.2909 val 3.8375 ppl 46.41 gnorm 2.08
+[compress_loop2_s0] step 150/300 train 4.0529 val 3.7266 ppl 41.54 gnorm 2.01
+[compress_loop2_s0] step 200/300 train 3.7099 val 3.6715 ppl 39.31 gnorm 2.15
+[compress_loop2_s0] step 250/300 train 3.8089 val 3.6460 ppl 38.32 gnorm 2.00
+[compress_loop2_s0] step 300/300 train 3.9496 val 3.6324 ppl 37.80 gnorm 2.07
+[compress_loop2_s0] DONE test loss 3.8134 ppl 45.31 (689s train)
+W1129 05:17:21.560000 2834 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1745.21it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1875.10it/s]
+[full_ft_s0] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
+[full_ft_s0] step 50/300 train 3.0881 val 2.7911 ppl 16.30 gnorm 2.05
+[full_ft_s0] step 100/300 train 2.9856 val 2.7292 ppl 15.32 gnorm 1.84
+[full_ft_s0] step 150/300 train 3.1069 val 2.7102 ppl 15.03 gnorm 1.96
+[full_ft_s0] step 200/300 train 2.7274 val 2.7011 ppl 14.90 gnorm 1.83
+[full_ft_s0] step 250/300 train 2.9010 val 2.6966 ppl 14.83 gnorm 1.80
+[full_ft_s0] step 300/300 train 3.0396 val 2.6930 ppl 14.78 gnorm 1.80
+[full_ft_s0] DONE test loss 2.8433 ppl 17.17 (566s train)
+W1129 05:30:25.011000 6718 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1823.45it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1921.20it/s]
+[full_ft_s1] device=mps plan='0-29' depth=30 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.2631
+[full_ft_s1] step 50/300 train 3.2076 val 2.7897 ppl 16.28 gnorm 2.08
+[full_ft_s1] step 100/300 train 3.0020 val 2.7326 ppl 15.37 gnorm 1.97
+[full_ft_s1] step 150/300 train 2.7374 val 2.7116 ppl 15.05 gnorm 1.91
+[full_ft_s1] step 200/300 train 2.9612 val 2.7009 ppl 14.89 gnorm 1.90
+[full_ft_s1] step 250/300 train 2.9496 val 2.6959 ppl 14.82 gnorm 1.82
+[full_ft_s1] step 300/300 train 2.5576 val 2.6937 ppl 14.79 gnorm 1.83
+[full_ft_s1] DONE test loss 2.8423 ppl 17.16 (597s train)
+W1129 05:44:12.039000 10642 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1747.02it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1889.96it/s]
+[loop_r2_s0] device=mps plan='0-11, (12-17)x2, 18-29' depth=36 trainable=134.5M zero-shot test loss=3.2631 after-surgery=3.4434
+[loop_r2_s0] step 50/300 train 3.1601 val 2.8627 ppl 17.51 gnorm 2.10
+[loop_r2_s0] step 100/300 train 3.0315 val 2.7813 ppl 16.14 gnorm 1.85
+[loop_r2_s0] step 150/300 train 3.1508 val 2.7555 ppl 15.73 gnorm 1.95
+[loop_r2_s0] step 200/300 train 2.7744 val 2.7436 ppl 15.54 gnorm 1.85
+[loop_r2_s0] step 250/300 train 2.9382 val 2.7377 ppl 15.45 gnorm 1.82
+[loop_r2_s0] step 300/300 train 3.0801 val 2.7335 ppl 15.39 gnorm 1.82
+[loop_r2_s0] DONE test loss 2.8856 ppl 17.91 (679s train)
+W1129 06:00:15.179000 15231 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 180/272 [00:00<00:00, 1795.07it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1858.14it/s]
+[compress_drop_1k_s0] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_1k_s0] step 50/1000 train 4.4139 val 4.1656 ppl 64.43 gnorm 2.63
+[compress_drop_1k_s0] step 100/1000 train 4.2917 val 3.8240 ppl 45.79 gnorm 2.14
+[compress_drop_1k_s0] step 150/1000 train 4.0312 val 3.7026 ppl 40.55 gnorm 2.06
+[compress_drop_1k_s0] step 200/1000 train 3.6393 val 3.6288 ppl 37.67 gnorm 2.12
+[compress_drop_1k_s0] step 250/1000 train 3.7377 val 3.5775 ppl 35.79 gnorm 1.99
+[compress_drop_1k_s0] step 300/1000 train 3.8161 val 3.5299 ppl 34.12 gnorm 2.01
+[compress_drop_1k_s0] step 350/1000 train 3.3582 val 3.4988 ppl 33.07 gnorm 2.13
+[compress_drop_1k_s0] step 400/1000 train 3.4193 val 3.4727 ppl 32.23 gnorm 2.00
+[compress_drop_1k_s0] step 450/1000 train 3.4805 val 3.4578 ppl 31.75 gnorm 2.08
+[compress_drop_1k_s0] step 500/1000 train 3.4618 val 3.4427 ppl 31.27 gnorm 1.86
+[compress_drop_1k_s0] step 550/1000 train 3.4250 val 3.4289 ppl 30.84 gnorm 1.95
+[compress_drop_1k_s0] step 600/1000 train 3.5444 val 3.4179 ppl 30.51 gnorm 2.04
+[compress_drop_1k_s0] step 650/1000 train 3.2489 val 3.4097 ppl 30.26 gnorm 1.89
+[compress_drop_1k_s0] step 700/1000 train 3.7305 val 3.4013 ppl 30.00 gnorm 2.02
+[compress_drop_1k_s0] step 750/1000 train 3.4550 val 3.3977 ppl 29.90 gnorm 1.98
+[compress_drop_1k_s0] step 800/1000 train 3.5299 val 3.3925 ppl 29.74 gnorm 1.86
+[compress_drop_1k_s0] step 850/1000 train 3.6364 val 3.3874 ppl 29.59 gnorm 2.06
+[compress_drop_1k_s0] step 900/1000 train 3.4356 val 3.3846 ppl 29.51 gnorm 1.99
+[compress_drop_1k_s0] step 950/1000 train 3.1591 val 3.3822 ppl 29.44 gnorm 2.05
+[compress_drop_1k_s0] step 1000/1000 train 3.4198 val 3.3797 ppl 29.36 gnorm 2.15
+[compress_drop_1k_s0] DONE test loss 3.5415 ppl 34.52 (1642s train)
+W1129 06:30:42.872000 23699 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1771.52it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1878.67it/s]
+[compress_loop2_1k_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_1k_s0] step 50/1000 train 4.4342 val 4.1785 ppl 65.27 gnorm 2.65
+[compress_loop2_1k_s0] step 100/1000 train 4.2804 val 3.8262 ppl 45.89 gnorm 2.08
+[compress_loop2_1k_s0] step 150/1000 train 4.0236 val 3.7005 ppl 40.47 gnorm 2.04
+[compress_loop2_1k_s0] step 200/1000 train 3.6379 val 3.6219 ppl 37.41 gnorm 2.12
+[compress_loop2_1k_s0] step 250/1000 train 3.7146 val 3.5701 ppl 35.52 gnorm 1.97
+[compress_loop2_1k_s0] step 300/1000 train 3.8349 val 3.5238 ppl 33.91 gnorm 2.00
+[compress_loop2_1k_s0] step 350/1000 train 3.3523 val 3.4920 ppl 32.85 gnorm 2.12
+[compress_loop2_1k_s0] step 400/1000 train 3.4167 val 3.4658 ppl 32.00 gnorm 2.05
+[compress_loop2_1k_s0] step 450/1000 train 3.4878 val 3.4507 ppl 31.52 gnorm 2.04
+[compress_loop2_1k_s0] step 500/1000 train 3.4498 val 3.4345 ppl 31.01 gnorm 1.85
+[compress_loop2_1k_s0] step 550/1000 train 3.4214 val 3.4207 ppl 30.59 gnorm 1.94
+[compress_loop2_1k_s0] step 600/1000 train 3.5488 val 3.4091 ppl 30.24 gnorm 2.07
+[compress_loop2_1k_s0] step 650/1000 train 3.2277 val 3.4006 ppl 29.98 gnorm 1.88
+[compress_loop2_1k_s0] step 700/1000 train 3.7076 val 3.3918 ppl 29.72 gnorm 2.03
+[compress_loop2_1k_s0] step 750/1000 train 3.4426 val 3.3882 ppl 29.61 gnorm 2.00
+[compress_loop2_1k_s0] step 800/1000 train 3.5087 val 3.3829 ppl 29.46 gnorm 1.86
+[compress_loop2_1k_s0] step 850/1000 train 3.6160 val 3.3781 ppl 29.32 gnorm 2.06
+[compress_loop2_1k_s0] step 900/1000 train 3.4221 val 3.3758 ppl 29.25 gnorm 1.97
+[compress_loop2_1k_s0] step 950/1000 train 3.1442 val 3.3731 ppl 29.17 gnorm 2.02
+[compress_loop2_1k_s0] step 1000/1000 train 3.4098 val 3.3704 ppl 29.09 gnorm 2.14
+[compress_loop2_1k_s0] DONE test loss 3.5341 ppl 34.27 (1921s train)
+W1129 07:07:06.582000 33810 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1801.22it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1913.63it/s]
+[compress_drop_1k_s1] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_1k_s1] step 50/1000 train 4.4904 val 4.1545 ppl 63.72 gnorm 2.35
+[compress_drop_1k_s1] step 100/1000 train 4.1548 val 3.8279 ppl 45.97 gnorm 2.19
+[compress_drop_1k_s1] step 150/1000 train 3.7029 val 3.7005 ppl 40.47 gnorm 2.12
+[compress_drop_1k_s1] step 200/1000 train 3.8377 val 3.6247 ppl 37.51 gnorm 2.22
+[compress_drop_1k_s1] step 250/1000 train 3.7278 val 3.5715 ppl 35.57 gnorm 2.05
+[compress_drop_1k_s1] step 300/1000 train 3.3693 val 3.5371 ppl 34.37 gnorm 1.99
+[compress_drop_1k_s1] step 350/1000 train 3.4685 val 3.5030 ppl 33.21 gnorm 2.02
+[compress_drop_1k_s1] step 400/1000 train 3.5341 val 3.4771 ppl 32.37 gnorm 2.04
+[compress_drop_1k_s1] step 450/1000 train 3.4467 val 3.4567 ppl 31.71 gnorm 1.95
+[compress_drop_1k_s1] step 500/1000 train 3.6255 val 3.4351 ppl 31.04 gnorm 1.97
+[compress_drop_1k_s1] step 550/1000 train 3.3018 val 3.4199 ppl 30.56 gnorm 1.82
+[compress_drop_1k_s1] step 600/1000 train 3.6104 val 3.4084 ppl 30.22 gnorm 2.17
+[compress_drop_1k_s1] step 650/1000 train 3.4787 val 3.4001 ppl 29.97 gnorm 1.99
+[compress_drop_1k_s1] step 700/1000 train 3.3078 val 3.3923 ppl 29.73 gnorm 1.99
+[compress_drop_1k_s1] step 750/1000 train 3.6593 val 3.3875 ppl 29.59 gnorm 2.03
+[compress_drop_1k_s1] step 800/1000 train 3.5548 val 3.3822 ppl 29.44 gnorm 1.95
+[compress_drop_1k_s1] step 850/1000 train 3.6237 val 3.3794 ppl 29.35 gnorm 2.16
+[compress_drop_1k_s1] step 900/1000 train 3.3753 val 3.3765 ppl 29.27 gnorm 1.90
+[compress_drop_1k_s1] step 950/1000 train 3.1464 val 3.3737 ppl 29.19 gnorm 2.05
+[compress_drop_1k_s1] step 1000/1000 train 3.7879 val 3.3711 ppl 29.11 gnorm 2.10
+[compress_drop_1k_s1] DONE test loss 3.5433 ppl 34.58 (1588s train)
+W1129 07:36:46.537000 42372 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1745.90it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1861.31it/s]
+[compress_loop2_1k_s1] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_1k_s1] step 50/1000 train 4.5128 val 4.1648 ppl 64.38 gnorm 2.40
+[compress_loop2_1k_s1] step 100/1000 train 4.1774 val 3.8255 ppl 45.86 gnorm 2.20
+[compress_loop2_1k_s1] step 150/1000 train 3.7076 val 3.6951 ppl 40.25 gnorm 2.13
+[compress_loop2_1k_s1] step 200/1000 train 3.8467 val 3.6171 ppl 37.23 gnorm 2.27
+[compress_loop2_1k_s1] step 250/1000 train 3.7203 val 3.5649 ppl 35.34 gnorm 2.07
+[compress_loop2_1k_s1] step 300/1000 train 3.3395 val 3.5293 ppl 34.10 gnorm 2.00
+[compress_loop2_1k_s1] step 350/1000 train 3.4569 val 3.4961 ppl 32.99 gnorm 2.00
+[compress_loop2_1k_s1] step 400/1000 train 3.5145 val 3.4693 ppl 32.11 gnorm 1.96
+[compress_loop2_1k_s1] step 450/1000 train 3.4538 val 3.4472 ppl 31.41 gnorm 1.93
+[compress_loop2_1k_s1] step 500/1000 train 3.6238 val 3.4268 ppl 30.78 gnorm 1.98
+[compress_loop2_1k_s1] step 550/1000 train 3.2954 val 3.4116 ppl 30.31 gnorm 1.86
+[compress_loop2_1k_s1] step 600/1000 train 3.6133 val 3.4005 ppl 29.98 gnorm 2.15
+[compress_loop2_1k_s1] step 650/1000 train 3.4727 val 3.3917 ppl 29.72 gnorm 2.00
+[compress_loop2_1k_s1] step 700/1000 train 3.2974 val 3.3835 ppl 29.48 gnorm 1.98
+[compress_loop2_1k_s1] step 750/1000 train 3.6489 val 3.3784 ppl 29.32 gnorm 2.00
+[compress_loop2_1k_s1] step 800/1000 train 3.5458 val 3.3733 ppl 29.17 gnorm 1.93
+[compress_loop2_1k_s1] step 850/1000 train 3.6168 val 3.3698 ppl 29.07 gnorm 2.11
+[compress_loop2_1k_s1] step 900/1000 train 3.3804 val 3.3668 ppl 28.99 gnorm 1.93
+[compress_loop2_1k_s1] step 950/1000 train 3.1413 val 3.3638 ppl 28.90 gnorm 2.03
+[compress_loop2_1k_s1] step 1000/1000 train 3.7827 val 3.3613 ppl 28.83 gnorm 2.05
+[compress_loop2_1k_s1] DONE test loss 3.5368 ppl 34.36 (1888s train)
+W1129 08:12:26.906000 53093 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1793.08it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1914.90it/s]
+[compress_drop_1k_s2] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_1k_s2] step 50/1000 train 4.2649 val 4.1484 ppl 63.33 gnorm 2.56
+[compress_drop_1k_s2] step 100/1000 train 3.9848 val 3.8251 ppl 45.84 gnorm 2.17
+[compress_drop_1k_s2] step 150/1000 train 3.9467 val 3.6968 ppl 40.32 gnorm 2.20
+[compress_drop_1k_s2] step 200/1000 train 3.8864 val 3.6251 ppl 37.53 gnorm 2.06
+[compress_drop_1k_s2] step 250/1000 train 3.8191 val 3.5712 ppl 35.56 gnorm 1.98
+[compress_drop_1k_s2] step 300/1000 train 3.6465 val 3.5377 ppl 34.39 gnorm 2.04
+[compress_drop_1k_s2] step 350/1000 train 3.4758 val 3.5074 ppl 33.36 gnorm 2.16
+[compress_drop_1k_s2] step 400/1000 train 3.7050 val 3.4852 ppl 32.63 gnorm 2.03
+[compress_drop_1k_s2] step 450/1000 train 3.7365 val 3.4622 ppl 31.89 gnorm 2.08
+[compress_drop_1k_s2] step 500/1000 train 3.7981 val 3.4449 ppl 31.34 gnorm 1.98
+[compress_drop_1k_s2] step 550/1000 train 3.4737 val 3.4301 ppl 30.88 gnorm 2.05
+[compress_drop_1k_s2] step 600/1000 train 3.3283 val 3.4211 ppl 30.60 gnorm 1.98
+[compress_drop_1k_s2] step 650/1000 train 3.4760 val 3.4109 ppl 30.29 gnorm 2.06
+[compress_drop_1k_s2] step 700/1000 train 3.5684 val 3.4026 ppl 30.04 gnorm 1.77
+[compress_drop_1k_s2] step 750/1000 train 3.4976 val 3.3946 ppl 29.80 gnorm 1.83
+[compress_drop_1k_s2] step 800/1000 train 3.4142 val 3.3901 ppl 29.67 gnorm 2.04
+[compress_drop_1k_s2] step 850/1000 train 3.5862 val 3.3850 ppl 29.52 gnorm 1.99
+[compress_drop_1k_s2] step 900/1000 train 3.4973 val 3.3814 ppl 29.41 gnorm 1.94
+[compress_drop_1k_s2] step 950/1000 train 3.5800 val 3.3787 ppl 29.33 gnorm 1.99
+[compress_drop_1k_s2] step 1000/1000 train 3.6725 val 3.3762 ppl 29.26 gnorm 2.07
+[compress_drop_1k_s2] DONE test loss 3.5413 ppl 34.51 (1612s train)
+W1129 08:42:30.888000 61377 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1740.94it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1895.48it/s]
+[compress_loop2_1k_s2] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_1k_s2] step 50/1000 train 4.2988 val 4.1626 ppl 64.24 gnorm 2.72
+[compress_loop2_1k_s2] step 100/1000 train 3.9576 val 3.8279 ppl 45.97 gnorm 2.13
+[compress_loop2_1k_s2] step 150/1000 train 3.9561 val 3.6926 ppl 40.15 gnorm 2.17
+[compress_loop2_1k_s2] step 200/1000 train 3.8848 val 3.6180 ppl 37.26 gnorm 2.10
+[compress_loop2_1k_s2] step 250/1000 train 3.8095 val 3.5636 ppl 35.29 gnorm 1.94
+[compress_loop2_1k_s2] step 300/1000 train 3.6547 val 3.5297 ppl 34.11 gnorm 2.06
+[compress_loop2_1k_s2] step 350/1000 train 3.4764 val 3.4983 ppl 33.06 gnorm 2.23
+[compress_loop2_1k_s2] step 400/1000 train 3.6940 val 3.4767 ppl 32.35 gnorm 2.01
+[compress_loop2_1k_s2] step 450/1000 train 3.7195 val 3.4519 ppl 31.56 gnorm 2.07
+[compress_loop2_1k_s2] step 500/1000 train 3.8014 val 3.4342 ppl 31.01 gnorm 1.97
+[compress_loop2_1k_s2] step 550/1000 train 3.4591 val 3.4190 ppl 30.54 gnorm 2.05
+[compress_loop2_1k_s2] step 600/1000 train 3.3285 val 3.4108 ppl 30.29 gnorm 1.97
+[compress_loop2_1k_s2] step 650/1000 train 3.4569 val 3.4008 ppl 29.99 gnorm 2.07
+[compress_loop2_1k_s2] step 700/1000 train 3.5614 val 3.3923 ppl 29.73 gnorm 1.76
+[compress_loop2_1k_s2] step 750/1000 train 3.5029 val 3.3842 ppl 29.49 gnorm 1.87
+[compress_loop2_1k_s2] step 800/1000 train 3.4213 val 3.3798 ppl 29.36 gnorm 2.00
+[compress_loop2_1k_s2] step 850/1000 train 3.5754 val 3.3748 ppl 29.22 gnorm 2.03
+[compress_loop2_1k_s2] step 900/1000 train 3.4889 val 3.3712 ppl 29.11 gnorm 1.95
+[compress_loop2_1k_s2] step 950/1000 train 3.5745 val 3.3684 ppl 29.03 gnorm 1.99
+[compress_loop2_1k_s2] step 1000/1000 train 3.6657 val 3.3657 ppl 28.95 gnorm 2.08
+[compress_loop2_1k_s2] DONE test loss 3.5342 ppl 34.27 (1956s train)
+W1129 09:19:35.622000 71607 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1818.24it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1930.01it/s]
+[compress_drop_3k_s0] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_3k_s0] step 50/3000 train 4.4138 val 4.1655 ppl 64.42 gnorm 2.63
+[compress_drop_3k_s0] step 100/3000 train 4.2909 val 3.8232 ppl 45.75 gnorm 2.14
+[compress_drop_3k_s0] step 150/3000 train 4.0292 val 3.7008 ppl 40.48 gnorm 2.06
+[compress_drop_3k_s0] step 200/3000 train 3.6342 val 3.6253 ppl 37.53 gnorm 2.12
+[compress_drop_3k_s0] step 250/3000 train 3.7308 val 3.5720 ppl 35.59 gnorm 1.99
+[compress_drop_3k_s0] step 300/3000 train 3.8080 val 3.5221 ppl 33.86 gnorm 2.00
+[compress_drop_3k_s0] step 350/3000 train 3.3438 val 3.4876 ppl 32.71 gnorm 2.11
+[compress_drop_3k_s0] step 400/3000 train 3.4016 val 3.4595 ppl 31.80 gnorm 1.96
+[compress_drop_3k_s0] step 450/3000 train 3.4562 val 3.4427 ppl 31.27 gnorm 2.07
+[compress_drop_3k_s0] step 500/3000 train 3.4336 val 3.4238 ppl 30.69 gnorm 1.82
+[compress_drop_3k_s0] step 550/3000 train 3.3888 val 3.4069 ppl 30.17 gnorm 1.93
+[compress_drop_3k_s0] step 600/3000 train 3.5074 val 3.3918 ppl 29.72 gnorm 2.05
+[compress_drop_3k_s0] step 650/3000 train 3.2074 val 3.3814 ppl 29.41 gnorm 1.89
+[compress_drop_3k_s0] step 700/3000 train 3.6624 val 3.3672 ppl 29.00 gnorm 2.04
+[compress_drop_3k_s0] step 750/3000 train 3.4084 val 3.3616 ppl 28.83 gnorm 1.96
+[compress_drop_3k_s0] step 800/3000 train 3.4693 val 3.3462 ppl 28.39 gnorm 1.84
+[compress_drop_3k_s0] step 850/3000 train 3.5671 val 3.3348 ppl 28.07 gnorm 2.03
+[compress_drop_3k_s0] step 900/3000 train 3.3386 val 3.3294 ppl 27.92 gnorm 1.95
+[compress_drop_3k_s0] step 950/3000 train 3.0797 val 3.3203 ppl 27.67 gnorm 2.03
+[compress_drop_3k_s0] step 1000/3000 train 3.3326 val 3.3109 ppl 27.41 gnorm 2.13
+[compress_drop_3k_s0] step 1050/3000 train 3.2047 val 3.3062 ppl 27.28 gnorm 1.95
+[compress_drop_3k_s0] step 1100/3000 train 3.1941 val 3.2978 ppl 27.05 gnorm 2.07
+[compress_drop_3k_s0] step 1150/3000 train 3.1507 val 3.2891 ppl 26.82 gnorm 1.85
+[compress_drop_3k_s0] step 1200/3000 train 3.2054 val 3.2780 ppl 26.52 gnorm 2.00
+[compress_drop_3k_s0] step 1250/3000 train 3.2431 val 3.2756 ppl 26.46 gnorm 1.94
+[compress_drop_3k_s0] step 1300/3000 train 3.1360 val 3.2805 ppl 26.59 gnorm 1.80
+[compress_drop_3k_s0] step 1350/3000 train 3.3622 val 3.2808 ppl 26.60 gnorm 1.86
+[compress_drop_3k_s0] step 1400/3000 train 3.2417 val 3.2785 ppl 26.54 gnorm 1.99
+[compress_drop_3k_s0] step 1450/3000 train 2.8949 val 3.2778 ppl 26.52 gnorm 1.76
+[compress_drop_3k_s0] step 1500/3000 train 3.3305 val 3.2756 ppl 26.46 gnorm 1.92
+[compress_drop_3k_s0] step 1550/3000 train 2.9461 val 3.2739 ppl 26.41 gnorm 2.09
+[compress_drop_3k_s0] step 1600/3000 train 3.0313 val 3.2706 ppl 26.33 gnorm 1.86
+[compress_drop_3k_s0] step 1650/3000 train 3.0708 val 3.2699 ppl 26.31 gnorm 2.03
+[compress_drop_3k_s0] step 1700/3000 train 3.2759 val 3.2682 ppl 26.26 gnorm 1.90
+[compress_drop_3k_s0] step 1750/3000 train 3.1807 val 3.2652 ppl 26.19 gnorm 2.01
+[compress_drop_3k_s0] step 1800/3000 train 3.1112 val 3.2639 ppl 26.15 gnorm 1.99
+[compress_drop_3k_s0] step 1850/3000 train 3.1731 val 3.2620 ppl 26.10 gnorm 2.00
+[compress_drop_3k_s0] step 1900/3000 train 3.1302 val 3.2609 ppl 26.07 gnorm 1.83
+[compress_drop_3k_s0] step 1950/3000 train 3.0609 val 3.2593 ppl 26.03 gnorm 1.85
+[compress_drop_3k_s0] step 2000/3000 train 3.3322 val 3.2572 ppl 25.98 gnorm 1.95
+[compress_drop_3k_s0] step 2050/3000 train 3.1623 val 3.2559 ppl 25.94 gnorm 2.02
+[compress_drop_3k_s0] step 2100/3000 train 3.0450 val 3.2559 ppl 25.94 gnorm 2.05
+[compress_drop_3k_s0] step 2150/3000 train 3.0845 val 3.2534 ppl 25.88 gnorm 2.10
+[compress_drop_3k_s0] step 2200/3000 train 3.0312 val 3.2519 ppl 25.84 gnorm 1.81
+[compress_drop_3k_s0] step 2250/3000 train 2.8615 val 3.2529 ppl 25.86 gnorm 2.00
+[compress_drop_3k_s0] step 2300/3000 train 3.1851 val 3.2507 ppl 25.81 gnorm 2.05
+[compress_drop_3k_s0] step 2350/3000 train 3.2134 val 3.2500 ppl 25.79 gnorm 1.93
+[compress_drop_3k_s0] step 2400/3000 train 2.9231 val 3.2497 ppl 25.78 gnorm 2.06
+[compress_drop_3k_s0] step 2450/3000 train 3.3619 val 3.2485 ppl 25.75 gnorm 1.99
+[compress_drop_3k_s0] step 2500/3000 train 2.7708 val 3.2501 ppl 25.79 gnorm 1.94
+[compress_drop_3k_s0] step 2550/3000 train 2.8490 val 3.2542 ppl 25.90 gnorm 1.94
+[compress_drop_3k_s0] step 2600/3000 train 2.9050 val 3.2558 ppl 25.94 gnorm 2.03
+[compress_drop_3k_s0] step 2650/3000 train 2.8307 val 3.2575 ppl 25.98 gnorm 1.85
+[compress_drop_3k_s0] step 2700/3000 train 3.2281 val 3.2572 ppl 25.98 gnorm 2.06
+[compress_drop_3k_s0] step 2750/3000 train 3.0897 val 3.2576 ppl 25.99 gnorm 1.94
+[compress_drop_3k_s0] step 2800/3000 train 3.0278 val 3.2570 ppl 25.97 gnorm 2.02
+[compress_drop_3k_s0] step 2850/3000 train 3.0772 val 3.2558 ppl 25.94 gnorm 1.90
+[compress_drop_3k_s0] step 2900/3000 train 3.4951 val 3.2555 ppl 25.93 gnorm 1.92
+[compress_drop_3k_s0] step 2950/3000 train 2.9690 val 3.2553 ppl 25.93 gnorm 2.03
+[compress_drop_3k_s0] step 3000/3000 train 3.2644 val 3.2557 ppl 25.94 gnorm 2.11
+[compress_drop_3k_s0] DONE test loss 3.4413 ppl 31.23 (5084s train)
+W1129 10:47:42.584000 95884 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 166/272 [00:00<00:00, 1655.28it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1821.30it/s]
+[compress_loop2_3k_s0] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_3k_s0] step 50/3000 train 4.4341 val 4.1785 ppl 65.27 gnorm 2.65
+[compress_loop2_3k_s0] step 100/3000 train 4.2796 val 3.8254 ppl 45.85 gnorm 2.08
+[compress_loop2_3k_s0] step 150/3000 train 4.0214 val 3.6987 ppl 40.39 gnorm 2.05
+[compress_loop2_3k_s0] step 200/3000 train 3.6325 val 3.6182 ppl 37.27 gnorm 2.11
+[compress_loop2_3k_s0] step 250/3000 train 3.7074 val 3.5646 ppl 35.33 gnorm 1.97
+[compress_loop2_3k_s0] step 300/3000 train 3.8261 val 3.5165 ppl 33.67 gnorm 2.00
+[compress_loop2_3k_s0] step 350/3000 train 3.3375 val 3.4812 ppl 32.50 gnorm 2.10
+[compress_loop2_3k_s0] step 400/3000 train 3.3990 val 3.4525 ppl 31.58 gnorm 2.03
+[compress_loop2_3k_s0] step 450/3000 train 3.4639 val 3.4360 ppl 31.06 gnorm 2.03
+[compress_loop2_3k_s0] step 500/3000 train 3.4222 val 3.4159 ppl 30.44 gnorm 1.81
+[compress_loop2_3k_s0] step 550/3000 train 3.3844 val 3.3995 ppl 29.95 gnorm 1.92
+[compress_loop2_3k_s0] step 600/3000 train 3.5113 val 3.3832 ppl 29.47 gnorm 2.05
+[compress_loop2_3k_s0] step 650/3000 train 3.1891 val 3.3717 ppl 29.13 gnorm 1.90
+[compress_loop2_3k_s0] step 700/3000 train 3.6444 val 3.3577 ppl 28.72 gnorm 2.04
+[compress_loop2_3k_s0] step 750/3000 train 3.3932 val 3.3517 ppl 28.55 gnorm 2.01
+[compress_loop2_3k_s0] step 800/3000 train 3.4515 val 3.3375 ppl 28.15 gnorm 1.86
+[compress_loop2_3k_s0] step 850/3000 train 3.5500 val 3.3264 ppl 27.84 gnorm 2.03
+[compress_loop2_3k_s0] step 900/3000 train 3.3297 val 3.3211 ppl 27.69 gnorm 1.93
+[compress_loop2_3k_s0] step 950/3000 train 3.0691 val 3.3113 ppl 27.42 gnorm 2.01
+[compress_loop2_3k_s0] step 1000/3000 train 3.3224 val 3.3013 ppl 27.15 gnorm 2.13
+[compress_loop2_3k_s0] step 1050/3000 train 3.1954 val 3.2968 ppl 27.03 gnorm 1.98
+[compress_loop2_3k_s0] step 1100/3000 train 3.1772 val 3.2874 ppl 26.77 gnorm 2.03
+[compress_loop2_3k_s0] step 1150/3000 train 3.1458 val 3.2775 ppl 26.51 gnorm 1.83
+[compress_loop2_3k_s0] step 1200/3000 train 3.1999 val 3.2665 ppl 26.22 gnorm 2.01
+[compress_loop2_3k_s0] step 1250/3000 train 3.2426 val 3.2639 ppl 26.15 gnorm 1.88
+[compress_loop2_3k_s0] step 1300/3000 train 3.1183 val 3.2694 ppl 26.29 gnorm 1.79
+[compress_loop2_3k_s0] step 1350/3000 train 3.3442 val 3.2696 ppl 26.30 gnorm 1.88
+[compress_loop2_3k_s0] step 1400/3000 train 3.2169 val 3.2673 ppl 26.24 gnorm 1.96
+[compress_loop2_3k_s0] step 1450/3000 train 2.8853 val 3.2662 ppl 26.21 gnorm 1.73
+[compress_loop2_3k_s0] step 1500/3000 train 3.3208 val 3.2629 ppl 26.13 gnorm 1.92
+[compress_loop2_3k_s0] step 1550/3000 train 2.9575 val 3.2612 ppl 26.08 gnorm 2.11
+[compress_loop2_3k_s0] step 1600/3000 train 3.0238 val 3.2578 ppl 25.99 gnorm 1.86
+[compress_loop2_3k_s0] step 1650/3000 train 3.0686 val 3.2570 ppl 25.97 gnorm 2.00
+[compress_loop2_3k_s0] step 1700/3000 train 3.2633 val 3.2554 ppl 25.93 gnorm 1.87
+[compress_loop2_3k_s0] step 1750/3000 train 3.1729 val 3.2523 ppl 25.85 gnorm 1.97
+[compress_loop2_3k_s0] step 1800/3000 train 3.1089 val 3.2508 ppl 25.81 gnorm 1.99
+[compress_loop2_3k_s0] step 1850/3000 train 3.1615 val 3.2495 ppl 25.78 gnorm 1.94
+[compress_loop2_3k_s0] step 1900/3000 train 3.1266 val 3.2476 ppl 25.73 gnorm 1.83
+[compress_loop2_3k_s0] step 1950/3000 train 3.0601 val 3.2459 ppl 25.68 gnorm 1.86
+[compress_loop2_3k_s0] step 2000/3000 train 3.3238 val 3.2443 ppl 25.64 gnorm 1.96
+[compress_loop2_3k_s0] step 2050/3000 train 3.1604 val 3.2422 ppl 25.59 gnorm 1.99
+[compress_loop2_3k_s0] step 2100/3000 train 3.0445 val 3.2413 ppl 25.57 gnorm 2.01
+[compress_loop2_3k_s0] step 2150/3000 train 3.0844 val 3.2388 ppl 25.50 gnorm 2.06
+[compress_loop2_3k_s0] step 2200/3000 train 3.0183 val 3.2375 ppl 25.47 gnorm 1.81
+[compress_loop2_3k_s0] step 2250/3000 train 2.8610 val 3.2390 ppl 25.51 gnorm 1.97
+[compress_loop2_3k_s0] step 2300/3000 train 3.1624 val 3.2373 ppl 25.47 gnorm 2.03
+[compress_loop2_3k_s0] step 2350/3000 train 3.2086 val 3.2363 ppl 25.44 gnorm 1.92
+[compress_loop2_3k_s0] step 2400/3000 train 2.9148 val 3.2360 ppl 25.43 gnorm 2.03
+[compress_loop2_3k_s0] step 2450/3000 train 3.3493 val 3.2343 ppl 25.39 gnorm 2.00
+[compress_loop2_3k_s0] step 2500/3000 train 2.7740 val 3.2355 ppl 25.42 gnorm 1.91
+[compress_loop2_3k_s0] step 2550/3000 train 2.8406 val 3.2398 ppl 25.53 gnorm 1.91
+[compress_loop2_3k_s0] step 2600/3000 train 2.8963 val 3.2411 ppl 25.56 gnorm 2.00
+[compress_loop2_3k_s0] step 2650/3000 train 2.8306 val 3.2426 ppl 25.60 gnorm 1.85
+[compress_loop2_3k_s0] step 2700/3000 train 3.2360 val 3.2423 ppl 25.59 gnorm 2.05
+[compress_loop2_3k_s0] step 2750/3000 train 3.0767 val 3.2428 ppl 25.60 gnorm 1.92
+[compress_loop2_3k_s0] step 2800/3000 train 3.0402 val 3.2422 ppl 25.59 gnorm 1.99
+[compress_loop2_3k_s0] step 2850/3000 train 3.0598 val 3.2409 ppl 25.56 gnorm 1.87
+[compress_loop2_3k_s0] step 2900/3000 train 3.4891 val 3.2401 ppl 25.54 gnorm 1.94
+[compress_loop2_3k_s0] step 2950/3000 train 2.9777 val 3.2401 ppl 25.54 gnorm 2.04
+[compress_loop2_3k_s0] step 3000/3000 train 3.2529 val 3.2408 ppl 25.55 gnorm 2.07
+[compress_loop2_3k_s0] DONE test loss 3.4314 ppl 30.92 (36586s train)
+W1129 21:02:15.397000 41760 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 165/272 [00:00<00:00, 1647.15it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1825.07it/s]
+[compress_drop_3k_s1] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_3k_s1] step 50/3000 train 4.4903 val 4.1544 ppl 63.72 gnorm 2.35
+[compress_drop_3k_s1] step 100/3000 train 4.1538 val 3.8271 ppl 45.93 gnorm 2.19
+[compress_drop_3k_s1] step 150/3000 train 3.7003 val 3.6986 ppl 40.39 gnorm 2.12
+[compress_drop_3k_s1] step 200/3000 train 3.8338 val 3.6213 ppl 37.38 gnorm 2.22
+[compress_drop_3k_s1] step 250/3000 train 3.7202 val 3.5658 ppl 35.37 gnorm 2.05
+[compress_drop_3k_s1] step 300/3000 train 3.3590 val 3.5302 ppl 34.13 gnorm 1.97
+[compress_drop_3k_s1] step 350/3000 train 3.4554 val 3.4932 ppl 32.89 gnorm 2.01
+[compress_drop_3k_s1] step 400/3000 train 3.5179 val 3.4645 ppl 31.96 gnorm 1.99
+[compress_drop_3k_s1] step 450/3000 train 3.4267 val 3.4394 ppl 31.17 gnorm 1.95
+[compress_drop_3k_s1] step 500/3000 train 3.6062 val 3.4130 ppl 30.36 gnorm 2.00
+[compress_drop_3k_s1] step 550/3000 train 3.2675 val 3.3952 ppl 29.82 gnorm 1.80
+[compress_drop_3k_s1] step 600/3000 train 3.5868 val 3.3776 ppl 29.30 gnorm 2.19
+[compress_drop_3k_s1] step 650/3000 train 3.4329 val 3.3683 ppl 29.03 gnorm 1.94
+[compress_drop_3k_s1] step 700/3000 train 3.2561 val 3.3550 ppl 28.65 gnorm 1.94
+[compress_drop_3k_s1] step 750/3000 train 3.5725 val 3.3451 ppl 28.36 gnorm 2.01
+[compress_drop_3k_s1] step 800/3000 train 3.4902 val 3.3341 ppl 28.05 gnorm 1.94
+[compress_drop_3k_s1] step 850/3000 train 3.5477 val 3.3315 ppl 27.98 gnorm 2.09
+[compress_drop_3k_s1] step 900/3000 train 3.2844 val 3.3193 ppl 27.64 gnorm 1.84
+[compress_drop_3k_s1] step 950/3000 train 3.0533 val 3.3107 ppl 27.40 gnorm 2.00
+[compress_drop_3k_s1] step 1000/3000 train 3.7073 val 3.3012 ppl 27.15 gnorm 2.09
+[compress_drop_3k_s1] step 1050/3000 train 3.1996 val 3.2995 ppl 27.10 gnorm 1.92
+[compress_drop_3k_s1] step 1100/3000 train 3.1771 val 3.2947 ppl 26.97 gnorm 1.96
+[compress_drop_3k_s1] step 1150/3000 train 3.2827 val 3.2898 ppl 26.84 gnorm 1.97
+[compress_drop_3k_s1] step 1200/3000 train 3.3742 val 3.2862 ppl 26.74 gnorm 2.05
+[compress_drop_3k_s1] step 1250/3000 train 3.2834 val 3.2824 ppl 26.64 gnorm 1.86
+[compress_drop_3k_s1] step 1300/3000 train 3.1698 val 3.2881 ppl 26.79 gnorm 2.04
+[compress_drop_3k_s1] step 1350/3000 train 3.4777 val 3.2853 ppl 26.72 gnorm 1.99
+[compress_drop_3k_s1] step 1400/3000 train 3.2012 val 3.2849 ppl 26.71 gnorm 1.89
+[compress_drop_3k_s1] step 1450/3000 train 2.9455 val 3.2815 ppl 26.61 gnorm 1.83
+[compress_drop_3k_s1] step 1500/3000 train 3.0379 val 3.2811 ppl 26.60 gnorm 2.08
+[compress_drop_3k_s1] step 1550/3000 train 3.1863 val 3.2763 ppl 26.48 gnorm 1.87
+[compress_drop_3k_s1] step 1600/3000 train 2.9422 val 3.2734 ppl 26.40 gnorm 2.04
+[compress_drop_3k_s1] step 1650/3000 train 3.1067 val 3.2716 ppl 26.35 gnorm 2.02
+[compress_drop_3k_s1] step 1700/3000 train 3.1109 val 3.2708 ppl 26.33 gnorm 1.85
+[compress_drop_3k_s1] step 1750/3000 train 3.1720 val 3.2680 ppl 26.26 gnorm 2.11
+[compress_drop_3k_s1] step 1800/3000 train 3.0931 val 3.2651 ppl 26.18 gnorm 1.91
+[compress_drop_3k_s1] step 1850/3000 train 3.0316 val 3.2646 ppl 26.17 gnorm 2.03
+[compress_drop_3k_s1] step 1900/3000 train 3.1461 val 3.2614 ppl 26.09 gnorm 1.91
+[compress_drop_3k_s1] step 1950/3000 train 3.2220 val 3.2593 ppl 26.03 gnorm 2.05
+[compress_drop_3k_s1] step 2000/3000 train 3.1614 val 3.2582 ppl 26.00 gnorm 2.05
+[compress_drop_3k_s1] step 2050/3000 train 2.9052 val 3.2565 ppl 25.96 gnorm 1.93
+[compress_drop_3k_s1] step 2100/3000 train 2.9894 val 3.2557 ppl 25.94 gnorm 1.95
+[compress_drop_3k_s1] step 2150/3000 train 3.0501 val 3.2558 ppl 25.94 gnorm 1.86
+[compress_drop_3k_s1] step 2200/3000 train 3.2282 val 3.2537 ppl 25.89 gnorm 1.93
+[compress_drop_3k_s1] step 2250/3000 train 2.7655 val 3.2534 ppl 25.88 gnorm 1.86
+[compress_drop_3k_s1] step 2300/3000 train 3.2140 val 3.2516 ppl 25.83 gnorm 2.08
+[compress_drop_3k_s1] step 2350/3000 train 3.0804 val 3.2513 ppl 25.82 gnorm 1.85
+[compress_drop_3k_s1] step 2400/3000 train 2.9326 val 3.2504 ppl 25.80 gnorm 2.12
+[compress_drop_3k_s1] step 2450/3000 train 2.9202 val 3.2487 ppl 25.76 gnorm 1.92
+[compress_drop_3k_s1] step 2500/3000 train 3.0978 val 3.2509 ppl 25.81 gnorm 1.83
+[compress_drop_3k_s1] step 2550/3000 train 3.3045 val 3.2560 ppl 25.95 gnorm 2.04
+[compress_drop_3k_s1] step 2600/3000 train 2.7941 val 3.2576 ppl 25.99 gnorm 1.93
+[compress_drop_3k_s1] step 2650/3000 train 3.2396 val 3.2576 ppl 25.99 gnorm 1.89
+[compress_drop_3k_s1] step 2700/3000 train 3.0063 val 3.2587 ppl 26.02 gnorm 2.07
+[compress_drop_3k_s1] step 2750/3000 train 2.9674 val 3.2588 ppl 26.02 gnorm 1.99
+[compress_drop_3k_s1] step 2800/3000 train 2.8995 val 3.2585 ppl 26.01 gnorm 2.02
+[compress_drop_3k_s1] step 2850/3000 train 2.9883 val 3.2575 ppl 25.98 gnorm 2.00
+[compress_drop_3k_s1] step 2900/3000 train 3.2299 val 3.2574 ppl 25.98 gnorm 2.06
+[compress_drop_3k_s1] step 2950/3000 train 3.0477 val 3.2579 ppl 25.99 gnorm 1.90
+[compress_drop_3k_s1] step 3000/3000 train 3.0128 val 3.2573 ppl 25.98 gnorm 2.03
+[compress_drop_3k_s1] DONE test loss 3.4402 ppl 31.19 (8470s train)
+W1129 23:27:32.278000 29922 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 128/272 [00:00<00:00, 1278.82it/s]Loading weights:  97%|█████████▋| 264/272 [00:00<00:00, 1263.61it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1295.67it/s]
+[compress_loop2_3k_s1] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_3k_s1] step 50/3000 train 4.5127 val 4.1647 ppl 64.37 gnorm 2.40
+[compress_loop2_3k_s1] step 100/3000 train 4.1764 val 3.8247 ppl 45.82 gnorm 2.19
+[compress_loop2_3k_s1] step 150/3000 train 3.7049 val 3.6932 ppl 40.17 gnorm 2.13
+[compress_loop2_3k_s1] step 200/3000 train 3.8429 val 3.6135 ppl 37.10 gnorm 2.27
+[compress_loop2_3k_s1] step 250/3000 train 3.7128 val 3.5594 ppl 35.14 gnorm 2.07
+[compress_loop2_3k_s1] step 300/3000 train 3.3285 val 3.5224 ppl 33.87 gnorm 1.97
+[compress_loop2_3k_s1] step 350/3000 train 3.4428 val 3.4866 ppl 32.67 gnorm 2.00
+[compress_loop2_3k_s1] step 400/3000 train 3.5003 val 3.4568 ppl 31.71 gnorm 1.94
+[compress_loop2_3k_s1] step 450/3000 train 3.4346 val 3.4294 ppl 30.86 gnorm 1.93
+[compress_loop2_3k_s1] step 500/3000 train 3.6045 val 3.4050 ppl 30.11 gnorm 1.99
+[compress_loop2_3k_s1] step 550/3000 train 3.2602 val 3.3869 ppl 29.57 gnorm 1.85
+[compress_loop2_3k_s1] step 600/3000 train 3.5900 val 3.3708 ppl 29.10 gnorm 2.17
+[compress_loop2_3k_s1] step 650/3000 train 3.4287 val 3.3593 ppl 28.77 gnorm 1.97
+[compress_loop2_3k_s1] step 700/3000 train 3.2432 val 3.3459 ppl 28.39 gnorm 1.94
+[compress_loop2_3k_s1] step 750/3000 train 3.5640 val 3.3359 ppl 28.10 gnorm 2.01
+[compress_loop2_3k_s1] step 800/3000 train 3.4839 val 3.3233 ppl 27.75 gnorm 1.91
+[compress_loop2_3k_s1] step 850/3000 train 3.5357 val 3.3192 ppl 27.64 gnorm 2.02
+[compress_loop2_3k_s1] step 900/3000 train 3.2893 val 3.3071 ppl 27.31 gnorm 1.85
+[compress_loop2_3k_s1] step 950/3000 train 3.0527 val 3.2984 ppl 27.07 gnorm 1.99
+[compress_loop2_3k_s1] step 1000/3000 train 3.7050 val 3.2893 ppl 26.82 gnorm 2.06
+[compress_loop2_3k_s1] step 1050/3000 train 3.1887 val 3.2884 ppl 26.80 gnorm 1.92
+[compress_loop2_3k_s1] step 1100/3000 train 3.1633 val 3.2820 ppl 26.63 gnorm 1.95
+[compress_loop2_3k_s1] step 1150/3000 train 3.2670 val 3.2763 ppl 26.48 gnorm 1.93
+[compress_loop2_3k_s1] step 1200/3000 train 3.3739 val 3.2734 ppl 26.40 gnorm 2.06
+[compress_loop2_3k_s1] step 1250/3000 train 3.2739 val 3.2693 ppl 26.29 gnorm 1.83
+[compress_loop2_3k_s1] step 1300/3000 train 3.1704 val 3.2748 ppl 26.44 gnorm 2.03
+[compress_loop2_3k_s1] step 1350/3000 train 3.4661 val 3.2721 ppl 26.37 gnorm 1.94
+[compress_loop2_3k_s1] step 1400/3000 train 3.1967 val 3.2696 ppl 26.30 gnorm 1.87
+[compress_loop2_3k_s1] step 1450/3000 train 2.9359 val 3.2677 ppl 26.25 gnorm 1.79
+[compress_loop2_3k_s1] step 1500/3000 train 3.0384 val 3.2677 ppl 26.25 gnorm 2.16
+[compress_loop2_3k_s1] step 1550/3000 train 3.1780 val 3.2634 ppl 26.14 gnorm 1.84
+[compress_loop2_3k_s1] step 1600/3000 train 2.9508 val 3.2594 ppl 26.03 gnorm 2.02
+[compress_loop2_3k_s1] step 1650/3000 train 3.0878 val 3.2580 ppl 26.00 gnorm 2.02
+[compress_loop2_3k_s1] step 1700/3000 train 3.1102 val 3.2572 ppl 25.98 gnorm 1.83
+[compress_loop2_3k_s1] step 1750/3000 train 3.1581 val 3.2536 ppl 25.88 gnorm 2.09
+[compress_loop2_3k_s1] step 1800/3000 train 3.0986 val 3.2514 ppl 25.83 gnorm 1.88
+[compress_loop2_3k_s1] step 1850/3000 train 3.0196 val 3.2496 ppl 25.78 gnorm 2.02
+[compress_loop2_3k_s1] step 1900/3000 train 3.1501 val 3.2465 ppl 25.70 gnorm 1.95
+[compress_loop2_3k_s1] step 1950/3000 train 3.2144 val 3.2452 ppl 25.67 gnorm 2.00
+[compress_loop2_3k_s1] step 2000/3000 train 3.1521 val 3.2435 ppl 25.62 gnorm 1.98
+[compress_loop2_3k_s1] step 2050/3000 train 2.8938 val 3.2421 ppl 25.59 gnorm 1.91
+[compress_loop2_3k_s1] step 2100/3000 train 2.9736 val 3.2414 ppl 25.57 gnorm 1.97
+[compress_loop2_3k_s1] step 2150/3000 train 3.0601 val 3.2412 ppl 25.56 gnorm 1.85
+[compress_loop2_3k_s1] step 2200/3000 train 3.2038 val 3.2399 ppl 25.53 gnorm 1.93
+[compress_loop2_3k_s1] step 2250/3000 train 2.7464 val 3.2391 ppl 25.51 gnorm 1.85
+[compress_loop2_3k_s1] step 2300/3000 train 3.2112 val 3.2376 ppl 25.47 gnorm 2.08
+[compress_loop2_3k_s1] step 2350/3000 train 3.0698 val 3.2372 ppl 25.46 gnorm 1.79
+[compress_loop2_3k_s1] step 2400/3000 train 2.9252 val 3.2360 ppl 25.43 gnorm 2.08
+[compress_loop2_3k_s1] step 2450/3000 train 2.9103 val 3.2345 ppl 25.39 gnorm 1.87
+[compress_loop2_3k_s1] step 2500/3000 train 3.1025 val 3.2368 ppl 25.45 gnorm 1.82
+[compress_loop2_3k_s1] step 2550/3000 train 3.2877 val 3.2418 ppl 25.58 gnorm 2.03
+[compress_loop2_3k_s1] step 2600/3000 train 2.7946 val 3.2432 ppl 25.62 gnorm 1.92
+[compress_loop2_3k_s1] step 2650/3000 train 3.2217 val 3.2428 ppl 25.61 gnorm 1.85
+[compress_loop2_3k_s1] step 2700/3000 train 3.0056 val 3.2439 ppl 25.63 gnorm 2.04
+[compress_loop2_3k_s1] step 2750/3000 train 2.9553 val 3.2440 ppl 25.64 gnorm 1.98
+[compress_loop2_3k_s1] step 2800/3000 train 2.8859 val 3.2436 ppl 25.63 gnorm 1.97
+[compress_loop2_3k_s1] step 2850/3000 train 2.9921 val 3.2426 ppl 25.60 gnorm 1.98
+[compress_loop2_3k_s1] step 2900/3000 train 3.2324 val 3.2422 ppl 25.59 gnorm 2.04
+[compress_loop2_3k_s1] step 2950/3000 train 3.0552 val 3.2425 ppl 25.60 gnorm 1.89
+[compress_loop2_3k_s1] step 3000/3000 train 3.0022 val 3.2420 ppl 25.59 gnorm 1.97
+[compress_loop2_3k_s1] DONE test loss 3.4312 ppl 30.91 (6839s train)
+W1130 01:26:58.813000 8671 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 175/272 [00:00<00:00, 1746.77it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1883.03it/s]
+[compress_drop_3k_s2] device=mps plan='0-11, 12-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[compress_drop_3k_s2] step 50/3000 train 4.2648 val 4.1483 ppl 63.33 gnorm 2.56
+[compress_drop_3k_s2] step 100/3000 train 3.9840 val 3.8244 ppl 45.81 gnorm 2.17
+[compress_drop_3k_s2] step 150/3000 train 3.9446 val 3.6948 ppl 40.24 gnorm 2.20
+[compress_drop_3k_s2] step 200/3000 train 3.8819 val 3.6216 ppl 37.40 gnorm 2.06
+[compress_drop_3k_s2] step 250/3000 train 3.8120 val 3.5655 ppl 35.36 gnorm 1.98
+[compress_drop_3k_s2] step 300/3000 train 3.6363 val 3.5305 ppl 34.14 gnorm 2.04
+[compress_drop_3k_s2] step 350/3000 train 3.4623 val 3.4980 ppl 33.05 gnorm 2.15
+[compress_drop_3k_s2] step 400/3000 train 3.6868 val 3.4733 ppl 32.24 gnorm 2.01
+[compress_drop_3k_s2] step 450/3000 train 3.7108 val 3.4469 ppl 31.40 gnorm 2.04
+[compress_drop_3k_s2] step 500/3000 train 3.7736 val 3.4245 ppl 30.71 gnorm 1.95
+[compress_drop_3k_s2] step 550/3000 train 3.4389 val 3.4059 ppl 30.14 gnorm 2.06
+[compress_drop_3k_s2] step 600/3000 train 3.2927 val 3.3943 ppl 29.79 gnorm 1.92
+[compress_drop_3k_s2] step 650/3000 train 3.4404 val 3.3801 ppl 29.37 gnorm 2.01
+[compress_drop_3k_s2] step 700/3000 train 3.5340 val 3.3648 ppl 28.93 gnorm 1.77
+[compress_drop_3k_s2] step 750/3000 train 3.4400 val 3.3495 ppl 28.49 gnorm 1.85
+[compress_drop_3k_s2] step 800/3000 train 3.3344 val 3.3401 ppl 28.22 gnorm 1.97
+[compress_drop_3k_s2] step 850/3000 train 3.5084 val 3.3283 ppl 27.89 gnorm 1.96
+[compress_drop_3k_s2] step 900/3000 train 3.4318 val 3.3207 ppl 27.68 gnorm 1.94
+[compress_drop_3k_s2] step 950/3000 train 3.5081 val 3.3112 ppl 27.42 gnorm 1.98
+[compress_drop_3k_s2] step 1000/3000 train 3.5619 val 3.3009 ppl 27.14 gnorm 1.96
+[compress_drop_3k_s2] step 1050/3000 train 3.2714 val 3.2979 ppl 27.06 gnorm 1.83
+[compress_drop_3k_s2] step 1100/3000 train 3.3831 val 3.2929 ppl 26.92 gnorm 2.04
+[compress_drop_3k_s2] step 1150/3000 train 3.4924 val 3.2856 ppl 26.72 gnorm 1.99
+[compress_drop_3k_s2] step 1200/3000 train 3.3052 val 3.2824 ppl 26.64 gnorm 1.74
+[compress_drop_3k_s2] step 1250/3000 train 3.2000 val 3.2809 ppl 26.60 gnorm 1.84
+[compress_drop_3k_s2] step 1300/3000 train 3.4034 val 3.2851 ppl 26.71 gnorm 1.88
+[compress_drop_3k_s2] step 1350/3000 train 3.0996 val 3.2815 ppl 26.62 gnorm 1.90
+[compress_drop_3k_s2] step 1400/3000 train 3.1287 val 3.2817 ppl 26.62 gnorm 1.97
+[compress_drop_3k_s2] step 1450/3000 train 3.1002 val 3.2805 ppl 26.59 gnorm 1.83
+[compress_drop_3k_s2] step 1500/3000 train 3.3159 val 3.2821 ppl 26.63 gnorm 1.92
+[compress_drop_3k_s2] step 1550/3000 train 3.0605 val 3.2806 ppl 26.59 gnorm 1.92
+[compress_drop_3k_s2] step 1600/3000 train 2.9701 val 3.2771 ppl 26.50 gnorm 1.88
+[compress_drop_3k_s2] step 1650/3000 train 3.2384 val 3.2744 ppl 26.43 gnorm 2.07
+[compress_drop_3k_s2] step 1700/3000 train 3.0800 val 3.2706 ppl 26.33 gnorm 1.96
+[compress_drop_3k_s2] step 1750/3000 train 2.9659 val 3.2691 ppl 26.29 gnorm 1.87
+[compress_drop_3k_s2] step 1800/3000 train 2.9439 val 3.2679 ppl 26.26 gnorm 2.00
+[compress_drop_3k_s2] step 1850/3000 train 3.4026 val 3.2684 ppl 26.27 gnorm 2.14
+[compress_drop_3k_s2] step 1900/3000 train 3.2718 val 3.2652 ppl 26.19 gnorm 1.86
+[compress_drop_3k_s2] step 1950/3000 train 3.1532 val 3.2631 ppl 26.13 gnorm 1.91
+[compress_drop_3k_s2] step 2000/3000 train 3.1653 val 3.2604 ppl 26.06 gnorm 2.12
+[compress_drop_3k_s2] step 2050/3000 train 3.2343 val 3.2586 ppl 26.01 gnorm 2.06
+[compress_drop_3k_s2] step 2100/3000 train 3.1463 val 3.2585 ppl 26.01 gnorm 1.99
+[compress_drop_3k_s2] step 2150/3000 train 3.4059 val 3.2583 ppl 26.00 gnorm 1.92
+[compress_drop_3k_s2] step 2200/3000 train 3.1815 val 3.2571 ppl 25.98 gnorm 1.97
+[compress_drop_3k_s2] step 2250/3000 train 3.4085 val 3.2558 ppl 25.94 gnorm 1.88
+[compress_drop_3k_s2] step 2300/3000 train 2.9381 val 3.2541 ppl 25.90 gnorm 1.92
+[compress_drop_3k_s2] step 2350/3000 train 3.4112 val 3.2518 ppl 25.84 gnorm 2.04
+[compress_drop_3k_s2] step 2400/3000 train 3.3273 val 3.2510 ppl 25.82 gnorm 2.06
+[compress_drop_3k_s2] step 2450/3000 train 2.8973 val 3.2495 ppl 25.78 gnorm 1.93
+[compress_drop_3k_s2] step 2500/3000 train 3.0885 val 3.2511 ppl 25.82 gnorm 2.04
+[compress_drop_3k_s2] step 2550/3000 train 3.1635 val 3.2561 ppl 25.95 gnorm 1.88
+[compress_drop_3k_s2] step 2600/3000 train 3.2103 val 3.2574 ppl 25.98 gnorm 1.96
+[compress_drop_3k_s2] step 2650/3000 train 2.8932 val 3.2581 ppl 26.00 gnorm 1.85
+[compress_drop_3k_s2] step 2700/3000 train 3.0591 val 3.2584 ppl 26.01 gnorm 2.04
+[compress_drop_3k_s2] step 2750/3000 train 3.2087 val 3.2575 ppl 25.98 gnorm 1.99
+[compress_drop_3k_s2] step 2800/3000 train 3.1119 val 3.2578 ppl 25.99 gnorm 1.97
+[compress_drop_3k_s2] step 2850/3000 train 2.9708 val 3.2585 ppl 26.01 gnorm 1.90
+[compress_drop_3k_s2] step 2900/3000 train 2.9979 val 3.2584 ppl 26.01 gnorm 1.86
+[compress_drop_3k_s2] step 2950/3000 train 3.0572 val 3.2595 ppl 26.04 gnorm 1.99
+[compress_drop_3k_s2] step 3000/3000 train 3.1485 val 3.2585 ppl 26.01 gnorm 2.03
+[compress_drop_3k_s2] DONE test loss 3.4406 ppl 31.21 (5285s train)
+W1130 02:59:08.717000 69894 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 176/272 [00:00<00:00, 1743.06it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1881.61it/s]
+[compress_loop2_3k_s2] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[compress_loop2_3k_s2] step 50/3000 train 4.2987 val 4.1625 ppl 64.23 gnorm 2.72
+[compress_loop2_3k_s2] step 100/3000 train 3.9568 val 3.8272 ppl 45.93 gnorm 2.13
+[compress_loop2_3k_s2] step 150/3000 train 3.9539 val 3.6906 ppl 40.07 gnorm 2.17
+[compress_loop2_3k_s2] step 200/3000 train 3.8804 val 3.6145 ppl 37.13 gnorm 2.10
+[compress_loop2_3k_s2] step 250/3000 train 3.8024 val 3.5580 ppl 35.09 gnorm 1.94
+[compress_loop2_3k_s2] step 300/3000 train 3.6447 val 3.5226 ppl 33.87 gnorm 2.07
+[compress_loop2_3k_s2] step 350/3000 train 3.4624 val 3.4889 ppl 32.75 gnorm 2.22
+[compress_loop2_3k_s2] step 400/3000 train 3.6764 val 3.4646 ppl 31.96 gnorm 2.00
+[compress_loop2_3k_s2] step 450/3000 train 3.6958 val 3.4359 ppl 31.06 gnorm 2.05
+[compress_loop2_3k_s2] step 500/3000 train 3.7767 val 3.4127 ppl 30.35 gnorm 1.94
+[compress_loop2_3k_s2] step 550/3000 train 3.4253 val 3.3946 ppl 29.80 gnorm 2.05
+[compress_loop2_3k_s2] step 600/3000 train 3.2918 val 3.3839 ppl 29.49 gnorm 1.93
+[compress_loop2_3k_s2] step 650/3000 train 3.4208 val 3.3699 ppl 29.08 gnorm 1.99
+[compress_loop2_3k_s2] step 700/3000 train 3.5328 val 3.3540 ppl 28.62 gnorm 1.77
+[compress_loop2_3k_s2] step 750/3000 train 3.4466 val 3.3395 ppl 28.21 gnorm 1.87
+[compress_loop2_3k_s2] step 800/3000 train 3.3423 val 3.3319 ppl 27.99 gnorm 1.92
+[compress_loop2_3k_s2] step 850/3000 train 3.4945 val 3.3193 ppl 27.64 gnorm 2.00
+[compress_loop2_3k_s2] step 900/3000 train 3.4207 val 3.3106 ppl 27.40 gnorm 1.94
+[compress_loop2_3k_s2] step 950/3000 train 3.5056 val 3.2998 ppl 27.11 gnorm 2.02
+[compress_loop2_3k_s2] step 1000/3000 train 3.5538 val 3.2893 ppl 26.82 gnorm 1.98
+[compress_loop2_3k_s2] step 1050/3000 train 3.2621 val 3.2871 ppl 26.76 gnorm 1.80
+[compress_loop2_3k_s2] step 1100/3000 train 3.3837 val 3.2817 ppl 26.62 gnorm 2.03
+[compress_loop2_3k_s2] step 1150/3000 train 3.5011 val 3.2741 ppl 26.42 gnorm 2.00
+[compress_loop2_3k_s2] step 1200/3000 train 3.2866 val 3.2709 ppl 26.33 gnorm 1.74
+[compress_loop2_3k_s2] step 1250/3000 train 3.1986 val 3.2690 ppl 26.29 gnorm 1.91
+[compress_loop2_3k_s2] step 1300/3000 train 3.3957 val 3.2730 ppl 26.39 gnorm 1.88
+[compress_loop2_3k_s2] step 1350/3000 train 3.0981 val 3.2696 ppl 26.30 gnorm 1.88
+[compress_loop2_3k_s2] step 1400/3000 train 3.1401 val 3.2703 ppl 26.32 gnorm 1.95
+[compress_loop2_3k_s2] step 1450/3000 train 3.0919 val 3.2690 ppl 26.28 gnorm 1.82
+[compress_loop2_3k_s2] step 1500/3000 train 3.3106 val 3.2697 ppl 26.30 gnorm 1.91
+[compress_loop2_3k_s2] step 1550/3000 train 3.0556 val 3.2687 ppl 26.28 gnorm 1.91
+[compress_loop2_3k_s2] step 1600/3000 train 2.9564 val 3.2647 ppl 26.17 gnorm 1.82
+[compress_loop2_3k_s2] step 1650/3000 train 3.2257 val 3.2613 ppl 26.08 gnorm 2.05
+[compress_loop2_3k_s2] step 1700/3000 train 3.0799 val 3.2564 ppl 25.96 gnorm 1.90
+[compress_loop2_3k_s2] step 1750/3000 train 2.9701 val 3.2566 ppl 25.96 gnorm 1.90
+[compress_loop2_3k_s2] step 1800/3000 train 2.9411 val 3.2545 ppl 25.91 gnorm 2.01
+[compress_loop2_3k_s2] step 1850/3000 train 3.3984 val 3.2548 ppl 25.92 gnorm 2.14
+[compress_loop2_3k_s2] step 1900/3000 train 3.2717 val 3.2520 ppl 25.84 gnorm 1.87
+[compress_loop2_3k_s2] step 1950/3000 train 3.1544 val 3.2497 ppl 25.78 gnorm 1.91
+[compress_loop2_3k_s2] step 2000/3000 train 3.1613 val 3.2474 ppl 25.72 gnorm 2.09
+[compress_loop2_3k_s2] step 2050/3000 train 3.2400 val 3.2455 ppl 25.67 gnorm 2.10
+[compress_loop2_3k_s2] step 2100/3000 train 3.1211 val 3.2451 ppl 25.67 gnorm 1.98
+[compress_loop2_3k_s2] step 2150/3000 train 3.4057 val 3.2452 ppl 25.67 gnorm 1.90
+[compress_loop2_3k_s2] step 2200/3000 train 3.1786 val 3.2439 ppl 25.63 gnorm 1.97
+[compress_loop2_3k_s2] step 2250/3000 train 3.4133 val 3.2422 ppl 25.59 gnorm 1.87
+[compress_loop2_3k_s2] step 2300/3000 train 2.9461 val 3.2406 ppl 25.55 gnorm 1.88
+[compress_loop2_3k_s2] step 2350/3000 train 3.4097 val 3.2379 ppl 25.48 gnorm 2.03
+[compress_loop2_3k_s2] step 2400/3000 train 3.3220 val 3.2373 ppl 25.46 gnorm 2.05
+[compress_loop2_3k_s2] step 2450/3000 train 2.8796 val 3.2355 ppl 25.42 gnorm 1.93
+[compress_loop2_3k_s2] step 2500/3000 train 3.0810 val 3.2381 ppl 25.48 gnorm 1.97
+[compress_loop2_3k_s2] step 2550/3000 train 3.1660 val 3.2427 ppl 25.60 gnorm 1.87
+[compress_loop2_3k_s2] step 2600/3000 train 3.2050 val 3.2434 ppl 25.62 gnorm 1.97
+[compress_loop2_3k_s2] step 2650/3000 train 2.8936 val 3.2443 ppl 25.64 gnorm 1.85
+[compress_loop2_3k_s2] step 2700/3000 train 3.0507 val 3.2441 ppl 25.64 gnorm 1.99
+[compress_loop2_3k_s2] step 2750/3000 train 3.1894 val 3.2430 ppl 25.61 gnorm 1.96
+[compress_loop2_3k_s2] step 2800/3000 train 3.1239 val 3.2435 ppl 25.62 gnorm 1.95
+[compress_loop2_3k_s2] step 2850/3000 train 2.9614 val 3.2445 ppl 25.65 gnorm 1.86
+[compress_loop2_3k_s2] step 2900/3000 train 2.9994 val 3.2447 ppl 25.65 gnorm 1.86
+[compress_loop2_3k_s2] step 2950/3000 train 3.0638 val 3.2454 ppl 25.67 gnorm 2.03
+[compress_loop2_3k_s2] step 3000/3000 train 3.1328 val 3.2442 ppl 25.64 gnorm 1.99
+[compress_loop2_3k_s2] DONE test loss 3.4315 ppl 30.92 (6985s train)
+# Results (auto-generated by src/analyze.py)
+
+Test = full WikiText-2 test split. Mean ± std over seeds. Lower is better.
+
+| config | plan | depth | unique layers | layer params (M) | seeds | ppl after surgery (no training) | test ppl after fine-tune | test loss | train s/run |
+|---|---|---|---|---|---|---|---|---|---|
+| full_ft | `0-29` | 30 | 30 | 106.2 | 3 | 26.13 | **17.16 ± 0.01** | 2.8426 ± 0.0006 | 629 |
+| loop_r2 | `0-11, (12-17)x2, 18-29` | 36 | 30 | 106.2 | 3 | 31.29 | **17.90 ± 0.01** | 2.8848 ± 0.0008 | 773 |
+| compress_drop | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **45.32 ± 0.11** | 3.8138 ± 0.0023 | 506 |
+| compress_loop2 | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.22 ± 0.10** | 3.8115 ± 0.0022 | 805 |
+| compress_loop2_inject | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.19 ± 0.10** | 3.8109 ± 0.0022 | 781 |
+| compress_loop2_inject_glr | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **44.53 ± 0.11** | 3.7963 ± 0.0024 | 704 |
+| compress_drop_1k | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **34.54 ± 0.04** | 3.5420 ± 0.0011 | 1614 |
+| compress_drop_3k | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **31.21 ± 0.02** | 3.4407 ± 0.0005 | 6280 |
+| compress_loop2_1k | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **34.30 ± 0.05** | 3.5350 ± 0.0015 | 1922 |
+| compress_loop2_3k | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **30.92 ± 0.00** | 3.4314 ± 0.0001 | 16803 |
+
+Pretrained model, no surgery, no fine-tuning: test ppl **26.13**.
+
+
+## Test-time loop-count sweep (validation subset loss, nats)
+
+Trained once at the configured loop count, then evaluated with the loop block repeated r times.
+
+- **loop_r2**: r=1: 2.7386, r=2: 2.7335, r=3: 2.8655, r=4: 3.1113, r=6: 3.9484
+- **compress_loop2**: r=1: 3.7758, r=2: 3.6313, r=3: 3.7640, r=4: 4.0294, r=6: 4.7851
+- **compress_loop2_inject**: r=1: 3.7755, r=2: 3.6307, r=3: 3.7627, r=4: 4.0275, r=6: 4.7826
+- **compress_loop2_inject_glr**: r=1: 3.8123, r=2: 3.6144, r=3: 3.7302, r=4: 3.9862, r=6: 4.7451
+- **compress_loop2_1k**: r=1: 3.5149, r=2: 3.3658, r=3: 3.4837, r=4: 3.7308, r=6: 4.4603
+- **compress_loop2_3k**: r=1: 3.3977, r=2: 3.2423, r=3: 3.3805, r=4: 3.6623, r=6: 4.4543
+
+## Learned injection gates (iteration 1..)
+
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject: +0.0076, +0.0000, +0.0000
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.3990, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.3989, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.4054, +0.0000, +0.0000
+# Results (auto-generated by src/analyze.py)
+
+Test = full WikiText-2 test split. Mean ± std over seeds. Lower is better.
+
+| config | plan | depth | unique layers | layer params (M) | seeds | ppl after surgery (no training) | test ppl after fine-tune | test loss | train s/run |
+|---|---|---|---|---|---|---|---|---|---|
+| full_ft | `0-29` | 30 | 30 | 106.2 | 3 | 26.13 | **17.16 ± 0.01** | 2.8426 ± 0.0006 | 629 |
+| loop_r2 | `0-11, (12-17)x2, 18-29` | 36 | 30 | 106.2 | 3 | 31.29 | **17.90 ± 0.01** | 2.8848 ± 0.0008 | 773 |
+| compress_drop | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **45.32 ± 0.11** | 3.8138 ± 0.0023 | 506 |
+| compress_loop2 | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.22 ± 0.10** | 3.8115 ± 0.0022 | 805 |
+| compress_loop2_inject | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **45.19 ± 0.10** | 3.8109 ± 0.0022 | 781 |
+| compress_loop2_inject_glr | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **44.53 ± 0.11** | 3.7963 ± 0.0024 | 704 |
+| compress_drop_1k | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **34.54 ± 0.04** | 3.5420 ± 0.0011 | 1614 |
+| compress_drop_3k | `0-11, 12-17, 24-29` | 24 | 24 | 85.0 | 3 | 314.51 | **31.21 ± 0.02** | 3.4407 ± 0.0005 | 6280 |
+| compress_loop2_1k | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **34.30 ± 0.05** | 3.5350 ± 0.0015 | 1922 |
+| compress_loop2_3k | `0-11, (12-17)x2, 24-29` | 30 | 24 | 85.0 | 3 | 279.14 | **30.92 ± 0.00** | 3.4314 ± 0.0001 | 16803 |
+
+Pretrained model, no surgery, no fine-tuning: test ppl **26.13**.
+
+
+## Test-time loop-count sweep (validation subset loss, nats)
+
+Trained once at the configured loop count, then evaluated with the loop block repeated r times.
+
+- **loop_r2**: r=1: 2.7386, r=2: 2.7335, r=3: 2.8655, r=4: 3.1113, r=6: 3.9484
+- **compress_loop2**: r=1: 3.7758, r=2: 3.6313, r=3: 3.7640, r=4: 4.0294, r=6: 4.7851
+- **compress_loop2_inject**: r=1: 3.7755, r=2: 3.6307, r=3: 3.7627, r=4: 4.0275, r=6: 4.7826
+- **compress_loop2_inject_glr**: r=1: 3.8123, r=2: 3.6144, r=3: 3.7302, r=4: 3.9862, r=6: 4.7451
+- **compress_loop2_1k**: r=1: 3.5149, r=2: 3.3658, r=3: 3.4837, r=4: 3.7308, r=6: 4.4603
+- **compress_loop2_3k**: r=1: 3.3977, r=2: 3.2423, r=3: 3.3805, r=4: 3.6623, r=6: 4.4543
+
+## Learned injection gates (iteration 1..)
+
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject: +0.0076, +0.0000, +0.0000
+- compress_loop2_inject: +0.0077, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.3990, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.3989, +0.0000, +0.0000
+- compress_loop2_inject_glr: +0.4054, +0.0000, +0.0000
+[confirmatory] compress_loop2_1k - compress_drop_1k: delta -0.0070 nats [-0.0088, -0.0052] (97.5%), seeds [0, 1, 2] -> A better
+[confirmatory] compress_loop2_3k - compress_drop_3k: delta -0.0093 nats [-0.0115, -0.0072] (97.5%), seeds [0, 1, 2] -> A better
+[exploratory ] compress_loop2 - compress_drop: delta -0.0023 nats [-0.0043, -0.0003] (95.0%), seeds [0, 1, 2] -> A better
+[exploratory ] loop_r2 - full_ft: delta +0.0421 nats [+0.0406, +0.0437] (95.0%), seeds [0, 1, 2] -> B better
+[exploratory ] compress_loop2 - full_ft: delta +0.9689 nats [+0.9464, +0.9934] (95.0%), seeds [0, 1, 2] -> B better
+[exploratory ] compress_loop2_inject - compress_loop2: delta -0.0006 nats [-0.0007, -0.0006] (95.0%), seeds [0, 1, 2] -> A better
+[exploratory ] compress_loop2_inject_glr - compress_loop2: delta -0.0153 nats [-0.0164, -0.0142] (95.0%), seeds [0, 1, 2] -> A better
+wrote /Users/mac/Desktop/dev/looped-transformer-finetune/paper/numbers.tex and results_table.tex (30 runs, 7 paired tests)
