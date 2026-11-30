@@ -21,7 +21,7 @@ by a new version. Read the final PDF end to end before publishing.
 | License | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | Language | English |
 | Keywords | looped transformers; recurrent depth; layer pruning; preregistration; reproducibility; evidence audit; language models; SmolLM2 |
-| Related works | *Is supplement to* → the preregistration DOI 10.5281/zenodo.24621749 · *Is supplemented by* → GitHub release URL (Software) · *References* → 10.5281/zenodo.24048006 (ReproMut) |
+| Related works | *Is supplemented by* → DOI 10.5281/zenodo.24621749 (Publication / Other: the preregistration) · *Is supplemented by* → URL https://github.com/Hamjeth68/looped-transformer-finetune/tree/35c447620eda9598f9becf1a107d27c033ff3024 (Software) · *References* → DOI 10.5281/zenodo.24048006 (Publication / Preprint: ReproMut) |
 | Version | 1.0 |
 
 ## Description (paste)
