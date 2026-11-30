@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Loop or Drop? code, data and manuscript"
+type: software
+authors:
+  - family-names: Misree
+    given-names: Hamjeth
+    affiliation: Independent researcher
+    orcid: "https://orcid.org/0009-0008-2548-6920"
+repository-code: "https://github.com/Hamjeth68/looped-transformer-finetune"
+version: "1.0"
+date-released: "2026-11-30"
+keywords:
+  - looped transformers
+  - recurrent depth
+  - layer pruning
+  - preregistration
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "Loop or Drop? A Parameter-Matched Control and an Evidence Audit for Retrofitting Recurrence into Pretrained Language Models"
+  authors:
+    - family-names: Misree
+      given-names: Hamjeth
+      affiliation: Independent researcher
+      orcid: "https://orcid.org/0009-0008-2548-6920"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24665636"
+  url: "https://doi.org/10.5281/zenodo.24665636"
