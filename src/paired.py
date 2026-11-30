@@ -35,7 +35,8 @@ EXPLORATORY = [("compress_loop2", "compress_drop"), ("loop_r2", "full_ft"),
 STUDIES = {
     "v1": (CONFIRMATORY, EXPLORATORY, "paired_tests.json"),
     "v2": ([("compress_loop2_wt103_10k", "compress_drop_wt103_10k")],
-           [("compress_loop2_wt103_30k", "compress_drop_wt103_30k")], "paired_tests_v2.json"),
+           [("compress_loop2_wt103_10k", "full_ft_wt103_10k"),    # compute-matched (P2)
+            ("compress_loop2_wt103_30k", "compress_drop_wt103_30k")], "paired_tests_v2.json"),
 }
 
 

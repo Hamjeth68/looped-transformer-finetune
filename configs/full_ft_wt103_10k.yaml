@@ -1,0 +1,6 @@
+base: base.yaml
+name: full_ft_wt103_10k        # v2 exploratory compute-matched control: all 30 layers, depth 30, WikiText-103 train, 10000 steps
+plan: "0-29"
+train_data: wikitext-103-raw-v1
+steps: 10000
+eval_every: 250
