@@ -1,12 +1,57 @@
-# Looped-transformer surgery on a pretrained LM
+# Loop or Drop?
 
-Experiment: take a small open-source pretrained model from Hugging Face, rewire part of its layer
-stack into a **looped (weight-tied, recurrent-depth) block**, fine-tune it on WikiText-2, and
-compare loss/perplexity against an ordinary fine-tune and against simply deleting layers.
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665636.svg)](https://doi.org/10.5281/zenodo.24665636)
+[![Preregistration DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621749.svg)](https://doi.org/10.5281/zenodo.24621749)
 
-Research question: **can looping a block of pretrained layers recover the quality lost when other
-layers are removed, at equal compute?** And secondarily: does extra depth from re-using weights
-(no new parameters) help, and does the trained model tolerate a different loop count at test time?
+Code, data and paper for **Loop or Drop? A Parameter-Matched Control and an Evidence Audit for
+Retrofitting Recurrence into Pretrained Language Models** (Hamjeth Misree, 2026).
+
+- Paper: https://doi.org/10.5281/zenodo.24665636 (PDF and LaTeX source in [`paper/`](paper/))
+- Preregistration (registered before the budget sweep): https://doi.org/10.5281/zenodo.24621749
+
+## Result in brief
+
+Many papers turn a pretrained LM into a looped (weight-tied, recurrent-depth) model, but most
+remove layers **and** add a loop at the same time. The missing control is the same model with the
+same layers removed and **no** loop, trained identically. On SmolLM2-135M (3 seeds, paired
+bootstrap, preregistered):
+
+| fine-tuning steps | drop 6 layers | drop 6 + loop 6 others ×2 | Δ loss (loop − drop) | verdict |
+|---|---|---|---|---|
+| 1,000 | 34.54 ppl | 34.30 ppl | −0.0070 nats [−0.0088, −0.0052] | loop better |
+| 3,000 | 31.21 ppl | 30.92 ppl | −0.0093 nats [−0.0115, −0.0072] | loop better |
+
+Looping helps in every seed, but the gain stays inside the preregistered ±0.02-nat margin set as
+the smallest gain worth its ~25% extra layer compute. Both compressed models remain worse than the
+untouched pretrained model (26.13 ppl). The repo also contains a full-text audit of five recent
+retrofitting papers against a six-item control protocol ([`ledger/`](ledger/)).
+
+All numbers in the paper are generated from logged runs by `src/paired.py` and
+`src/paper_numbers.py`; nothing is typed by hand.
+
+## Citation
+
+```bibtex
+@misc{misree2026loopordrop,
+  title     = {Loop or Drop? A Parameter-Matched Control and an Evidence Audit for Retrofitting
+               Recurrence into Pretrained Language Models},
+  author    = {Misree, Hamjeth},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24665636},
+  url       = {https://doi.org/10.5281/zenodo.24665636}
+}
+```
+
+GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff).
+
+## What the experiment does
+
+Take a small pretrained model, rewire part of its layer stack into a **looped block**, fine-tune
+on WikiText-2, and compare against an ordinary fine-tune and against simply deleting layers. The
+central comparison (`compress_loop2` vs `compress_drop`) is **parameter-matched** (same 24
+pretrained layers), not compute-matched: the looped arm uses ~25% more layer compute. The
+compute-matched partner of `compress_loop2` (depth 30) is `full_ft`.
 
 ## Setup
 
@@ -14,9 +59,10 @@ layers are removed, at equal compute?** And secondarily: does extra depth from r
 |---|---|---|
 | model | `HuggingFaceTB/SmolLM2-135M` (30 layers, Llama arch, Apache-2.0) | small enough to fine-tune on an M4 laptop in minutes |
 | data | WikiText-2 raw (`Salesforce/wikitext`), 256-token blocks | standard perplexity benchmark with a fixed test split |
-| training | AdamW (β 0.9/0.95), lr 5e-5, 30-step warmup, cosine to 10%, batch 8×256, 300 steps (~0.6M tokens), grad-clip 1.0, fp32 | identical for every variant |
+| training | AdamW (β 0.9/0.95), lr 5e-5, 30-step warmup, cosine to 10%, batch 8×256, grad-clip 1.0, fp32 | identical for every variant |
 | eval | token-weighted cross-entropy on the **full** test split; val subset (128 blocks) during training | |
-| seeds | 0, 1, 2 | report mean ± std |
+| seeds | 0, 1, 2 | paired by seed: same seed ⇒ same data order |
+| budgets | 300 (exploratory), 1,000 and 3,000 steps (preregistered) | `configs/*_1k.yaml`, `*_3k.yaml` |
 
 ## Variants (`configs/`)
 
@@ -30,6 +76,7 @@ shared weights, then 24–29 (layers 18–23 removed). See `src/looped.py`.
 | `compress_drop` | `0-11, 12-17, 24-29` | 24 | 24 | control: just delete 6 layers |
 | `compress_loop2` | `0-11, (12-17)x2, 24-29` | 30 | 24 | delete 6 layers, re-use 6 others → same compute as `full_ft` |
 | `compress_loop2_inject` | same + input injection | 30 | 24 | gated re-injection of the loop-entry state (`h += g_k · h_entry`, g zero-init) |
+| `compress_loop2_inject_glr` | same, gate LR 1e-2 | 30 | 24 | exploratory: does the gate need its own learning rate? |
 
 Implementation details that matter:
 
@@ -46,17 +93,37 @@ steps; test loss before surgery, right after surgery, and after fine-tuning; rel
 
 ## Reproduce
 
+Everything runs on one Apple M4 laptop (MPS); CUDA and CPU also work.
+
 ```bash
 cd looped-transformer-finetune
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q tests          # surgery correctness (tiny random model, no download)
-./run_all.sh 0 1 2                           # 15 runs; ~15–20 min each on an Apple M4
+
+./run_all.sh 0 1 2                           # 300-step runs, all variants (~10–20 min each)
+./run_sweep.sh                               # preregistered 1k/3k budget sweep (~15 h)
+
 .venv/bin/python src/analyze.py              # -> results.md, figures/*.png
+.venv/bin/python src/paired.py               # paired bootstrap -> ledger/paired_tests.json
+.venv/bin/python src/paper_numbers.py        # -> paper/numbers.tex, paper/results_table.tex
+.venv/bin/python src/paper_figures.py        # -> figures/paper/*.pdf
+cd paper && tectonic main.tex                # -> paper/main.pdf
 ```
 
 Single run: `.venv/bin/python src/train.py --config configs/compress_loop2.yaml --seed 0`.
+Use `caffeinate -is` on macOS so long runs are not paused by sleep.
 
-## Results
+## Repository map
 
-See [`results.md`](results.md) (generated) and `figures/`. Interpretation and caveats are in
-[`NOTES.md`](NOTES.md).
+| path | contents |
+|---|---|
+| `src/` | training (`train.py`), layer surgery (`looped.py`), analysis, paired tests, paper numbers and figures |
+| `configs/` | one YAML per variant and budget |
+| `runs/<config>_s<seed>/` | per-run metrics, summary, per-block test losses, samples |
+| `ledger/` | paired-test results, protocol audit (`protocol_audit.json`), per-claim audit (`claims.json`) |
+| `paper/` | manuscript, preregistration, generated numbers, arXiv bundle script |
+| `runs_superseded/` | original 300-step runs replaced by identical re-runs that also log per-block losses |
+
+## Licence
+
+Paper and preregistration: CC BY 4.0 (Zenodo). Code: no licence file yet.

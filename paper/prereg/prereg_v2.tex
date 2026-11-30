@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,xcolor,hyperref,enumitem}
+\usepackage[T1]{fontenc}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks,linkcolor=black,urlcolor=blue!50!black}
+
+\title{Preregistration (v2): \emph{Loop or Drop?}\\[2pt]
+\large Does looping keep gaining over layer removal with a larger training budget?}
+\author{Hamjeth Misree\\Independent researcher\\ORCID: \href{https://orcid.org/0009-0008-2548-6920}{0009-0008-2548-6920}}
+\date{Registered \rule{3cm}{0.4pt} 30/11/2026 (before any v2 training run)}
+
+\begin{document}
+\maketitle
+
+\section{Purpose and status at registration}
+
+This plan extends a completed, preregistered study (paper: doi:10.5281/zenodo.24665636; v1
+preregistration: doi:10.5281/zenodo.24621749). It fixes the hypotheses, design, outcome, analysis
+and decision rules for a larger-budget follow-up \emph{before any v2 training run has started}.
+
+\paragraph{What is already known (disclosed so readers can judge).}
+All v1 results are public. On WikiText-2, looping layers 12--17 twice after removing layers 18--23
+was better than removal alone by $-0.0070$ nats at 1{,}000 steps and $-0.0093$ nats at 3{,}000 steps
+(three seeds each, paired bootstrap), and the gap was still widening. Both intervals lay inside the
+v1 equivalence margin of $\pm0.02$ nats. In all six 3{,}000-step runs, validation loss reached its
+minimum near step 2{,}450 ($\approx$2 epochs of WikiText-2) and then rose by 0.007--0.009 nats, so
+longer training on WikiText-2 would mainly measure overfitting. v2 therefore trains on WikiText-103.
+At registration the WikiText-103 training split has been downloaded and tokenised (1{,}801{,}350
+lines; 490{,}976 blocks of 256 tokens $=$ 125.7M tokens) to check the pipeline; no model has been
+trained or evaluated on it.
+
+\section{Research questions and hypotheses}
+
+\begin{description}
+\item[RQ1 (confirmatory).] With the same 24 unique pretrained layers and the same 20.5M training
+tokens from WikiText-103, does looping layers 12--17 twice (effective depth 30) give a different
+held-out loss from deleting layers 18--23 without looping (depth 24)?
+\item[H1.] Two-sided: $\Delta_{10k}\neq 0$ ($\Delta$ defined in \S\ref{sec:analysis}).
+\item[RQ2 (confirmatory, practical size).] Is the gain large enough to be worth the looped arm's
+extra compute, i.e.\ does $\Delta_{10k}$ lie below $-\delta$ with $\delta = 0.02$ nats (the v1 margin,
+unchanged)?
+\item[RQ3 (exploratory).] How does $\Delta$ evolve at 30{,}000 steps (61.4M tokens, one seed)?
+\end{description}
+
+\noindent Note on compute: as in v1, the arms are \emph{parameter-matched}, not compute-matched; the
+looped arm uses 25\% more layer FLOPs per token ($\approx$19\% in total).
+
+\section{Design (fixed)}
+
+\begin{itemize}
+\item \textbf{Model and arms:} identical to v1. \texttt{HuggingFaceTB/SmolLM2-135M};
+\texttt{compress\_drop} = layers \texttt{0-11, 12-17, 24-29}; \texttt{compress\_loop2} =
+\texttt{0-11, (12-17)x2, 24-29} with true weight tying.
+Configs \texttt{configs/compress\_\{drop,loop2\}\_wt103\_\{10k,30k\}.yaml}.
+\item \textbf{Training data (changed from v1):} WikiText-103 raw training split, tokenised in chunks of
+whole lines, concatenated and cut into 256-token blocks. \textbf{Validation and test data (unchanged):}
+the WikiText-2 validation and test splits, which contain the same articles as WikiText-103's; test
+= 1{,}179 blocks, as in v1, so v2 numbers are on the same scale as v1.
+\item \textbf{Training:} identical to v1 except the budget: AdamW ($\beta=0.9/0.95$, no weight decay),
+peak LR $5\times10^{-5}$, 30-step warm-up then cosine decay to 10\% over $B$ steps, batch
+$8\times256$ tokens, gradient clipping 1.0, fp32, validation every 250 steps on 128 blocks.
+$B=10{,}000$ steps is 20.5M tokens (0.16 epochs of WikiText-103) and $B=30{,}000$ is 61.4M tokens
+(0.49 epochs), so no training block is seen twice. No hyperparameter is tuned.
+\item \textbf{Runs:} confirmatory $B=10{,}000$, seeds 0, 1, 2, both arms (6 runs). Exploratory
+$B=30{,}000$, seed 0, both arms (2 runs), started only after the confirmatory runs finish. The seed
+fixes the data order, so arms with the same seed see identical batches.
+\item \textbf{Code:} repository commit \texttt{d486e90} (branch \texttt{v2-budget}); runner \texttt{run\_v2.sh}, which
+refuses to start without this record's DOI; analysis \texttt{src/paired.py --study v2}.
+\end{itemize}
+
+\section{Outcome}
+
+Primary outcome: mean next-token cross-entropy (nats) of each of the 1{,}179 test blocks after
+training (\texttt{test\_block\_losses.json}). Perplexity is reported but not used for decisions.
+
+\section{Analysis plan}\label{sec:analysis}
+
+$\Delta$ is the mean over seeds and test blocks of $\ell^{\text{loop}}_{s,i}-\ell^{\text{drop}}_{s,i}$
+($\Delta<0\Rightarrow$ loop better). Interval: the v1 two-level paired bootstrap (10{,}000 resamples,
+generator seed 0; seeds with replacement; circular block bootstrap over groups of 8 test blocks),
+percentile intervals. One confirmatory comparison, so no multiplicity correction ($m=1$).
+
+\paragraph{Decision rules for $B=10{,}000$.} All three are evaluated and all are reported; none
+overrides another (v1 lesson: the earlier plan did not say which verdict wins when two hold).
+\begin{itemize}
+\item \textbf{Direction (H1):} \emph{loop better} if the 95\% interval lies entirely below 0;
+\emph{drop better} if entirely above 0; otherwise \emph{no detectable difference}.
+\item \textbf{Equivalence:} \emph{practically equivalent} if the 90\% interval lies inside
+$(-\delta,+\delta)$ (TOST, $\alpha=0.05$ each side).
+\item \textbf{Worthwhile (RQ2):} \emph{looping worth its compute} if the 95\% interval lies entirely
+below $-\delta$.
+\end{itemize}
+Headline wording is fixed in advance: if ``loop better'' and ``practically equivalent'' both hold, we
+say ``looping helps, but less than the margin''; if ``worthwhile'' holds, we say ``looping beats
+removal by more than the margin''.
+
+\paragraph{Exploratory (no decision rules).} The 30{,}000-step comparison (one seed, item-level
+interval only); per-seed $\Delta$; validation curves; comparison with the v1 WikiText-2 budgets
+(different training data, so descriptive only); test-time loop-count sweep $r\in\{1,2,3,4,6\}$.
+
+\section{Run handling and deviations}
+
+\begin{itemize}
+\item A run that crashes or reaches a non-finite loss is re-run once with the same seed; both
+attempts are reported. A second failure is reported, not replaced.
+\item No run is excluded for its result. No setting changes after registration.
+\item Pauses caused by the machine sleeping affect wall-clock time only and are not deviations.
+\item Any deviation is listed in a ``Deviations from preregistration'' section of the v2 report.
+\end{itemize}
+
+\section{Expected compute and availability}
+
+About 33 hours for the confirmatory runs and 33 hours for the exploratory runs on one Apple M4
+laptop. Code, configs, logs and per-block losses will be released openly with the results.
+
+\end{document}

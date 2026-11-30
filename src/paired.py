@@ -31,6 +31,12 @@ CONFIRMATORY = [("compress_loop2_1k", "compress_drop_1k"), ("compress_loop2_3k",
 EXPLORATORY = [("compress_loop2", "compress_drop"), ("loop_r2", "full_ft"),
                ("compress_loop2", "full_ft"), ("compress_loop2_inject", "compress_loop2"),
                ("compress_loop2_inject_glr", "compress_loop2")]
+# v2 (WikiText-103 training data, preregistered separately): one confirmatory test, m = 1.
+STUDIES = {
+    "v1": (CONFIRMATORY, EXPLORATORY, "paired_tests.json"),
+    "v2": ([("compress_loop2_wt103_10k", "compress_drop_wt103_10k")],
+           [("compress_loop2_wt103_30k", "compress_drop_wt103_30k")], "paired_tests_v2.json"),
+}
 
 
 def load_block_losses(variant: str, runs_dir: Path = ROOT / "runs") -> dict[int, np.ndarray]:
@@ -100,14 +106,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--a"); ap.add_argument("--b")
     ap.add_argument("--delta-eq", type=float, default=0.02)
-    ap.add_argument("--out", default=str(ROOT / "ledger" / "paired_tests.json"))
+    ap.add_argument("--study", choices=sorted(STUDIES), default="v1")
+    ap.add_argument("--out", default=None, help="default: ledger/<study file>")
     args = ap.parse_args()
 
     if args.a and args.b:
         jobs = [(args.a, args.b, 1, "adhoc")]
     else:
-        jobs = ([(a, b, len(CONFIRMATORY), "confirmatory") for a, b in CONFIRMATORY]
-                + [(a, b, 1, "exploratory") for a, b in EXPLORATORY])
+        conf, expl, fname = STUDIES[args.study]
+        args.out = args.out or str(ROOT / "ledger" / fname)
+        jobs = ([(a, b, len(conf), "confirmatory") for a, b in conf]
+                + [(a, b, 1, "exploratory") for a, b in expl])
     results = []
     for a, b, m, kind in jobs:
         r = compare(a, b, delta_eq=args.delta_eq, m=m)

@@ -12,3 +12,8 @@ docs
 # arXiv bundle build outputs (paper/make_arxiv.sh)
 paper/arxiv/
 paper/*-source.zip
+
+# private outreach drafts (contain third-party contact details)
+outreach/
+# TMLR build outputs
+paper/tmlr/supplement.zip
