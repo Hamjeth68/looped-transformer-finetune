@@ -9,8 +9,7 @@
 \title{Preregistration (v2): \emph{Loop or Drop?}\\[2pt]
 \large Does looping keep gaining over layer removal with a larger training budget?}
 \author{Hamjeth Misree\\Independent researcher\\ORCID: \href{https://orcid.org/0009-0008-2548-6920}{0009-0008-2548-6920}}
-\date{Registered \rule{3cm}{0.4pt} 30/11/2026 (before any v2 training run)}
-
+\date{Registered 30 November 2026 (before any v2 training run)}
 \begin{document}
 \maketitle
 
@@ -41,7 +40,12 @@ held-out loss from deleting layers 18--23 without looping (depth 24)?
 \item[RQ2 (confirmatory, practical size).] Is the gain large enough to be worth the looped arm's
 extra compute, i.e.\ does $\Delta_{10k}$ lie below $-\delta$ with $\delta = 0.02$ nats (the v1 margin,
 unchanged)?
-\item[RQ3 (exploratory).] How does $\Delta$ evolve at 30{,}000 steps (61.4M tokens, one seed)?
+\item[RQ3 (exploratory, compute-matched).] At 10{,}000 steps, how does the looped model (depth 30,
+24 unique layers) compare with ordinary fine-tuning of all 30 layers (depth 30, same inference
+compute)? Added because a looped model can look strong against one control and weak against the
+other: in from-scratch pretraining, looping clearly beat a compute-matched deeper model but beat
+the parameter-matched model only slightly (Hotta et al., BabyLM 2026).
+\item[RQ4 (exploratory).] How does $\Delta$ evolve at 30{,}000 steps (61.4M tokens, one seed)?
 \end{description}
 
 \noindent Note on compute: as in v1, the arms are \emph{parameter-matched}, not compute-matched; the
@@ -53,7 +57,8 @@ looped arm uses 25\% more layer FLOPs per token ($\approx$19\% in total).
 \item \textbf{Model and arms:} identical to v1. \texttt{HuggingFaceTB/SmolLM2-135M};
 \texttt{compress\_drop} = layers \texttt{0-11, 12-17, 24-29}; \texttt{compress\_loop2} =
 \texttt{0-11, (12-17)x2, 24-29} with true weight tying.
-Configs \texttt{configs/compress\_\{drop,loop2\}\_wt103\_\{10k,30k\}.yaml}.
+Configs \texttt{configs/compress\_\{drop,loop2\}\_wt103\_\{10k,30k\}.yaml} and
+\texttt{configs/full\_ft\_wt103\_10k.yaml}.
 \item \textbf{Training data (changed from v1):} WikiText-103 raw training split, tokenised in chunks of
 whole lines, concatenated and cut into 256-token blocks. \textbf{Validation and test data (unchanged):}
 the WikiText-2 validation and test splits, which contain the same articles as WikiText-103's; test
@@ -63,10 +68,13 @@ peak LR $5\times10^{-5}$, 30-step warm-up then cosine decay to 10\% over $B$ ste
 $8\times256$ tokens, gradient clipping 1.0, fp32, validation every 250 steps on 128 blocks.
 $B=10{,}000$ steps is 20.5M tokens (0.16 epochs of WikiText-103) and $B=30{,}000$ is 61.4M tokens
 (0.49 epochs), so no training block is seen twice. No hyperparameter is tuned.
-\item \textbf{Runs:} confirmatory $B=10{,}000$, seeds 0, 1, 2, both arms (6 runs). Exploratory
-$B=30{,}000$, seed 0, both arms (2 runs), started only after the confirmatory runs finish. The seed
+\item \textbf{Runs, in this order:} (1) confirmatory $B=10{,}000$, seeds 0, 1, 2, both arms (6 runs);
+(2) exploratory compute-matched control \texttt{full\_ft} (layers \texttt{0-29}, all trainable) at
+$B=10{,}000$, seeds 0, 1, 2 (3 runs); (3) exploratory $B=30{,}000$, seed 0, both arms (2 runs).
+Later stages start only after earlier ones finish, so stopping early never leaves the
+confirmatory test incomplete. The seed
 fixes the data order, so arms with the same seed see identical batches.
-\item \textbf{Code:} repository commit \texttt{d486e90} (branch \texttt{v2-budget}); runner \texttt{run\_v2.sh}, which
+\item \textbf{Code:} repository commit \texttt{756e295} (branch \texttt{v2-budget}); runner \texttt{run\_v2.sh}, which
 refuses to start without this record's DOI; analysis \texttt{src/paired.py --study v2}.
 \end{itemize}
 
@@ -96,8 +104,9 @@ Headline wording is fixed in advance: if ``loop better'' and ``practically equiv
 say ``looping helps, but less than the margin''; if ``worthwhile'' holds, we say ``looping beats
 removal by more than the margin''.
 
-\paragraph{Exploratory (no decision rules).} The 30{,}000-step comparison (one seed, item-level
-interval only); per-seed $\Delta$; validation curves; comparison with the v1 WikiText-2 budgets
+\paragraph{Exploratory (no decision rules).} Looped vs.\ full fine-tuning at 10{,}000 steps
+(compute-matched; same bootstrap, 95\% interval, reported descriptively); the 30{,}000-step
+comparison (one seed, item-level interval only); per-seed $\Delta$; validation curves; comparison with the v1 WikiText-2 budgets
 (different training data, so descriptive only); test-time loop-count sweep $r\in\{1,2,3,4,6\}$.
 
 \section{Run handling and deviations}
@@ -112,7 +121,7 @@ attempts are reported. A second failure is reported, not replaced.
 
 \section{Expected compute and availability}
 
-About 33 hours for the confirmatory runs and 33 hours for the exploratory runs on one Apple M4
-laptop. Code, configs, logs and per-block losses will be released openly with the results.
+About 33 hours for the confirmatory runs, 16 hours for the compute-matched control and 33 hours
+for the 30{,}000-step runs on one Apple M4 laptop. Code, configs, logs and per-block losses will be released openly with the results.
 
 \end{document}
