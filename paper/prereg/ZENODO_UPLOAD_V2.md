@@ -5,7 +5,7 @@ Register **before** any v2 run. `run_v2.sh` refuses to start without the DOI.
 ## Steps
 1. Read `prereg_v2.pdf` end to end. Fill in the registration date on the title page
    (`\rule{3cm}` in the `\date` line of `prereg_v2.tex`) and recompile: `tectonic prereg_v2.tex`.
-   The code commit is already filled in.
+   The code commit (756e295) is already filled in.
 2. https://zenodo.org/uploads/new → attach `prereg_v2.pdf` only → fill in the fields below → Publish.
 3. Start the runs: `tmux new -d -s loopv2 'caffeinate -is ./run_v2.sh <DOI> 2>&1 | tee runs/run_v2.log'`
 
