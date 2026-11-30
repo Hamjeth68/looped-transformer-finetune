@@ -1,0 +1,24 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "seq_len": 256,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "lr": 5e-05,
+  "weight_decay": 0.0,
+  "warmup": 30,
+  "grad_clip": 1.0,
+  "steps": 300,
+  "eval_every": 50,
+  "val_blocks": 128,
+  "sweep_loops": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "inject": false,
+  "name": "full_ft",
+  "plan": "0-29",
+  "seed": 0
+}

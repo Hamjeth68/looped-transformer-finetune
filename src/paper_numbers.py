@@ -35,7 +35,11 @@ PAIRS = {  # (a, b) -> macro key, as written by src/paired.py
     ("compress_loop2_3k", "compress_drop_3k"): "LoopVsDropThreeK",
     ("loop_r2", "full_ft"): "LoopRtwoVsFullFT",
     ("compress_loop2", "full_ft"): "LoopVsFullFT",
+    ("compress_loop2_inject", "compress_loop2"): "InjVsLoop",
+    ("compress_loop2_inject_glr", "compress_loop2"): "InjGLRVsLoop",
 }
+SWEEP = {"compress_loop2": "Loop", "compress_loop2_3k": "LoopThreeK"}  # test-time loop-count macros
+GATES = {"compress_loop2_inject": "Inj", "compress_loop2_inject_glr": "InjGLR"}
 
 
 def load_summaries() -> dict[str, list[dict]]:
@@ -81,7 +85,7 @@ def main() -> None:
     for pair, key in PAIRS.items():
         r = results.get(pair)
         if r is None:
-            for suffix in ("Delta", "CI", "CIlevel", "Verdict", "PplPct", "Seeds"):
+            for suffix in ("Delta", "CI", "CIlevel", "CItost", "Verdict", "PplPct", "Seeds", "SeedRange"):
                 macro(f"{suffix.lower()}{key}", MISSING)
             continue
         lo, hi = r["ci_test"]
@@ -92,6 +96,20 @@ def main() -> None:
               .replace("B better", "second better"))
         macro(f"pplpct{key}", f"${100 * (math.exp(r['delta']) - 1):+.2f}\\%$")
         macro(f"seeds{key}", str(len(r["seeds"])))
+        tlo, thi = r["ci_tost"]
+        macro(f"citost{key}", f"$[{tlo:+.4f}, {thi:+.4f}]$")
+        ds = [p["delta"] for p in r["per_seed"]]
+        macro(f"seedrange{key}", f"${min(ds):+.4f}$ to ${max(ds):+.4f}$")
+    macro("deltaEq", f"{next(iter(results.values()))['delta_eq']:.2f}" if results else MISSING)
+
+    for v, key in SWEEP.items():  # mean validation loss when the loop block is applied r times
+        sw = [s["loop_sweep_val_loss"] for s in runs.get(v, []) if s.get("loop_sweep_val_loss")]
+        for r, word in {"1": "one", "2": "two", "3": "three", "4": "four", "6": "six"}.items():
+            name = f"sweep{key}R{word}"
+            macro(name, f"{st.mean(x[r] for x in sw):.3f}" if sw else MISSING)
+    for v, key in GATES.items():  # largest learned injection gate, mean over seeds
+        gs = [max(s["injection_gates"]) for s in runs.get(v, []) if s.get("injection_gates")]
+        macro(f"gate{key}", f"{st.mean(gs):.3f}" if gs else MISSING)
 
     (PAPER / "numbers.tex").write_text("\n".join(lines) + "\n")
 

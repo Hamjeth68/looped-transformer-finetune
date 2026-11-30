@@ -1,0 +1,11 @@
+BEFORE: The history of the Roman Empire is a long one, and the first part of it is the history of the Roman Empire. The second part is the history of the Roman Empire. The first part of the history of the Roman Empire
+AFTER : The history of the Roman Empire is a long history of the Roman Empire in the Middle Kingdom . The Roman Empire was divided into a number of smaller divisions , the Roman Empire was divided into a number of smaller divisions , the Roman Empire
+
+BEFORE: In mathematics, a prime number is a number that can be divided evenly by only 1 and itself. For example, 2, 3, 5, 7, 11, 13, 17
+AFTER : In mathematics, a prime number is a number that is a a small number of a small number of objects in the same way to be a small number of objects in the same size object in the same size object . The number of objects
+
+BEFORE: The film was released in 1999.
+
+The film was based on the novel by the same name by the same author, and was directed by the same director, who directed the film. The film was
+AFTER : The film was released in 2009 , and was released on 1 January 2010 , and released on 1 May 2010 , and on 1 May 201
+

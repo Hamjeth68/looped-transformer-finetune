@@ -1,72 +1,283 @@
 {
-  "_note": "Author's reading of each paper's MAIN TEXT (2026-11-28). 'not found' = not located in the checked scope, not proof of absence. Verify appendices before publication.",
-  "items": [
-    {"key": "drop_control", "label": "Drop-only control\n(pretrained init,\nsame training)"},
-    {"key": "compute_matched", "label": "Compute-matched\ndense control"},
-    {"key": "seeds", "label": "Multiple training\nseeds / variance"},
-    {"key": "heldout", "label": "Held-out\nevaluation"},
-    {"key": "loop_sweep", "label": "Test-time\nloop sweep"},
-    {"key": "eval_uncertainty", "label": "Eval-set\nuncertainty / CIs"}
-  ],
-  "papers": [
-    {"short": "Bae et al. 2025\n(Relaxed Recursive)", "arxiv": "2410.20672",
-     "drop_control": ["no", "reduced-size baselines pretrained from scratch (Sec. 3.2)"],
-     "compute_matched": ["partial", "token-matched uptraining of full-size target (Sec. 3.2)"],
-     "seeds": ["not found", ""],
-     "heldout": ["yes", "few-shot benchmarks"],
-     "loop_sweep": ["not found", "fixed loop count; early-exit analysis instead"],
-     "eval_uncertainty": ["not found", ""]},
-    {"short": "McLeish et al. 2025\n(Retrofitted Recurrence)", "arxiv": "2511.07384",
-     "drop_control": ["not found", "compares to full non-recurrent parent"],
-     "compute_matched": ["yes", "FLOP-controlled comparison (Fig. 5)"],
-     "seeds": ["not found", ""],
-     "heldout": ["yes", "GSM8K, MATH, LM benchmarks"],
-     "loop_sweep": ["yes", "test recurrence sweep (Fig. 5 right)"],
-     "eval_uncertainty": ["not found", ""]},
-    {"short": "Jaber & Jaber 2026\n(Ouroboros)", "arxiv": "2604.02051",
-     "drop_control": ["partial", "17-layer no-recurrence baseline; its training status unclear"],
-     "compute_matched": ["no", ""],
-     "seeds": ["not found", ""],
-     "heldout": ["partial", "12 held-out passages; no improvement (Table 5)"],
-     "loop_sweep": ["yes", "depths 1/4/8/16"],
-     "eval_uncertainty": ["no", "training loss point estimates"]},
-    {"short": "Chen et al. 2026\n(Training-Free Loops)", "arxiv": "2605.23872",
-     "drop_control": ["n/a", "no training"],
-     "compute_matched": ["no", "looped model uses extra inference FLOPs"],
-     "seeds": ["partial", "run-to-run variance reported, not item-sampling error"],
-     "heldout": ["yes", "lm-eval benchmarks"],
-     "loop_sweep": ["yes", "K sweep"],
-     "eval_uncertainty": ["no", "'We report point estimates throughout'"]},
-    {"short": "Shapiro 2026\n(Retrofitting Recurrent Depth)", "arxiv": "2608.11233",
-     "drop_control": ["not found", ""],
-     "compute_matched": ["no", "self-reported limitation (Sec. 14)"],
-     "seeds": ["no", "key results single-seed (Sec. 14)"],
-     "heldout": ["partial", "synthetic tasks + preregistered ARC battery"],
-     "loop_sweep": ["yes", "depth extrapolation"],
-     "eval_uncertainty": ["not found", ""]},
-    {"short": "This work\n(planned)", "arxiv": "",
-     "drop_control": ["yes", "compress_drop vs compress_loop2"],
-     "compute_matched": ["yes", "depth-30 vs full_ft depth-30"],
-     "seeds": ["yes", "3 seeds"],
-     "heldout": ["yes", "full WikiText-2 test"],
-     "loop_sweep": ["yes", "r in {1,2,3,4,6}"],
-     "eval_uncertainty": ["partial", "seed CIs; per-block bootstrap pending"]}
-  ],
-  "benchmark_claims": {
-    "_source": "arXiv:2605.23872 Table 3 (base accuracy and delta in percentage points)",
-    "_n_source": "Benchmark sizes are standard split sizes from the author's knowledge (MMLU-Pro test 12,032; GPQA main 448; CommonsenseQA validation 1,221; OpenBookQA test 500; ARC-Challenge test 1,172; MMLU test 14,042). VERIFY against lm-eval task configs before publishing.",
-    "rows": [
-      {"model": "Qwen3-4B-Instruct", "bench": "MMLU-Pro", "n": 12032, "base": 0.5714, "delta_pp": 2.64},
-      {"model": "Qwen3-4B-Instruct", "bench": "GPQA-Main", "n": 448, "base": 0.3371, "delta_pp": 2.01},
-      {"model": "Qwen3-4B-Instruct", "bench": "CommonsenseQA", "n": 1221, "base": 0.7887, "delta_pp": 1.06},
-      {"model": "Llama-3.2-3B-Instruct", "bench": "GPQA-Main", "n": 448, "base": 0.2991, "delta_pp": 1.12},
-      {"model": "Llama-3.2-3B-Instruct", "bench": "MMLU-Pro", "n": 12032, "base": 0.3164, "delta_pp": 0.71},
-      {"model": "Llama-3.2-3B-Instruct", "bench": "MMLU", "n": 14042, "base": 0.5966, "delta_pp": 0.72},
-      {"model": "Llama-3.2-1B-Instruct", "bench": "GPQA-Main", "n": 448, "base": 0.2790, "delta_pp": 1.79},
-      {"model": "Qwen1.5-MoE-A2.7B", "bench": "ARC-Challenge", "n": 1172, "base": 0.4829, "delta_pp": 2.30},
-      {"model": "Qwen1.5-MoE-A2.7B", "bench": "CommonsenseQA", "n": 1221, "base": 0.7961, "delta_pp": 1.72},
-      {"model": "Qwen1.5-MoE-A2.7B", "bench": "OpenBookQA", "n": 500, "base": 0.3160, "delta_pp": 1.60},
-      {"model": "Qwen1.5-MoE-A2.7B", "bench": "MMLU", "n": 14042, "base": 0.6786, "delta_pp": 0.74}
-    ]
+ "_note": "Checked against the FULL text of each paper including appendices (2026-11-30): arXiv 2410.20672v3, 2511.07384v1, 2604.02051v1, 2605.23872v1, 2608.11233v1 (PDFs in docs/). Each cell: [status, evidence with page]. 'not found' = searched the full text and did not locate it. Per-claim detail: ledger/claims.json.",
+ "items": [
+  {
+   "key": "drop_control",
+   "label": "Drop-only control\n(pretrained init,\nsame training)"
+  },
+  {
+   "key": "compute_matched",
+   "label": "Compute-matched\ndense control"
+  },
+  {
+   "key": "seeds",
+   "label": "Multiple training\nseeds / variance"
+  },
+  {
+   "key": "heldout",
+   "label": "Held-out\nevaluation"
+  },
+  {
+   "key": "loop_sweep",
+   "label": "Test-time\nloop sweep"
+  },
+  {
+   "key": "eval_uncertainty",
+   "label": "Eval-set\nuncertainty / CIs"
   }
+ ],
+ "papers": [
+  {
+   "short": "Bae et al. 2025\n(Relaxed Recursive)",
+   "arxiv": "2410.20672",
+   "drop_control": [
+    "partial",
+    "appendix only: Pythia-410M Stepwise-pruned, no loop, uptrained on the same 15B tokens (Table F.3, p.32); single run; not for headline Gemma/TinyLlama/Pythia-1B models"
+   ],
+   "compute_matched": [
+    "yes",
+    "full-size model uptrained on equal tokens has the same per-token layer applications as B=2 recursion (Sec 2.2 p.3; Sec 3.2 p.7); framed as an upper-bound target"
+   ],
+   "seeds": [
+    "not found",
+    "no seeds, variance or repeated runs in full text incl. appendices"
+   ],
+   "heldout": [
+    "yes",
+    "test-set PPL (SlimPajama/RedPajama/PG19) + 7 few-shot tasks (App. E p.27)"
+   ],
+   "loop_sweep": [
+    "partial",
+    "loop 1 vs 2 (vs 3) under static exiting after early-exit post-training (Table 3 p.11; Tables J.1-J.3, K.2); never beyond trained count"
+   ],
+   "eval_uncertainty": [
+    "not found",
+    "no CIs/SEs/MDE; only 'inherent randomness in few-shot accuracy' (Table F.2 caption p.32)"
+   ]
+  },
+  {
+   "short": "McLeish et al. 2025\n(Retrofitted Recurrence)",
+   "arxiv": "2511.07384",
+   "drop_control": [
+    "partial",
+    "appendix only: ShortGPT-pruned non-recurrent TinyLlama (depth 8/16) trained on same data ~25B tokens, loss curves only, layer-selection ablation (Fig. 13 p.21); headline results compare to full parent"
+   ],
+   "compute_matched": [
+    "partial",
+    "training-FLOP matched (Figs 5/6 left p.7); inference FLOPs only via effective-parameter replots vs full parent (Figs 22, 33)"
+   ],
+   "seeds": [
+    "not found",
+    "zero hits for 'seed'; single run per configuration"
+   ],
+   "heldout": [
+    "yes",
+    "GSM8K, MATH + 7 zero-shot benchmarks (Tables 1-6); curriculum claim uses validation loss"
+   ],
+   "loop_sweep": [
+    "yes",
+    "test recurrences 1-32 incl. trained counts (Figs 5/6 right; Tables 1-6)"
+   ],
+   "eval_uncertainty": [
+    "partial",
+    "one remark: MMLU gap 'less than one standard error' (p.9); no SEs/CIs reported"
+   ]
+  },
+  {
+   "short": "Jaber & Jaber 2026\n(Ouroboros)",
+   "arxiv": "2604.02051",
+   "drop_control": [
+    "partial",
+    "named '17-layer baseline' is untrained ('unmodified', p.1; Table 3 p.6), but the depth-1 (no-loop) arm is trained identically for 300K steps and matches depth 16 (Table 4, Sec 5.2 p.6); training loss, single run, not framed as a control"
+   ],
+   "compute_matched": [
+    "no",
+    "no FLOP-matched dense model; full 36-layer reference is untrained"
+   ],
+   "seeds": [
+    "not found",
+    "one run per configuration"
+   ],
+   "heldout": [
+    "partial",
+    "headline gains on training distribution (p.1); on 12 held-out passages worse than untrained 17-layer baseline, 5.961 vs 5.690 (Table 5 p.7)"
+   ],
+   "loop_sweep": [
+    "partial",
+    "separately trained models at depths 1/2/4/8/16, each evaluated only at its training depth (Table 4 p.6)"
+   ],
+   "eval_uncertainty": [
+    "no",
+    "training-loss point estimates; 12-passage averages and win counts without CIs (Table 5)"
+   ]
+  },
+  {
+   "short": "Chen et al. 2026\n(Training-Free Loops)",
+   "arxiv": "2605.23872",
+   "drop_control": [
+    "n/a",
+    "training-free; no layer-removal or layer-skip variant evaluated"
+   ],
+   "compute_matched": [
+    "no",
+    "looping adds (b-a+1)(K-1) layer passes (Fig. 1 p.2); no FLOP-matched dense control; wall-clock only (App I p.29)"
+   ],
+   "seeds": [
+    "partial",
+    "one-sentence run-to-run bound under fixed seeds, <=0.02 / <=0.5 pp (App P p.33); not item-sampling error"
+   ],
+   "heldout": [
+    "partial",
+    "standard lm-eval benchmarks, but configurations chosen by per-cell search on them (~720 cell-config pairs, App P p.33; App D p.22) despite 'No per-cell hyperparameter tuning' (Table 3 caption p.8); only the Qwen3-30B-A3B transfer is pre-committed (Table 4)"
+   ],
+   "loop_sweep": [
+    "yes",
+    "K = 1..24 (Fig. 4 p.9); Table 7(b)"
+   ],
+   "eval_uncertainty": [
+    "no",
+    "'We report point estimates throughout the paper.' (App P p.33)"
+   ]
+  },
+  {
+   "short": "Shapiro 2026\n(Retrofitting Recurrent Depth)",
+   "arxiv": "2608.11233",
+   "drop_control": [
+    "partial",
+    "no layers removed; nearest control is dense direct-answer SFT of the same base (Arm B, Table 5 p.15) with training explicitly not matched (Sec 4.4 p.8)"
+   ],
+   "compute_matched": [
+    "no",
+    "training and inference compute not matched (Sec 4.4 p.8; Sec 3.5 p.7; Sec 14 p.23)"
+   ],
+   "seeds": [
+    "no",
+    "N24 frontier, adapter arm and retention probe single-seed (Sec 14 p.23); three-seed range at support 6 only (Sec 8.1 p.13)"
+   ],
+   "heldout": [
+    "yes",
+    "all gains on frozen held-out evaluation rows (Sec 4.2 p.8; Sec 8.1 p.13); synthetic tasks, ARC used for retention only"
+   ],
+   "loop_sweep": [
+    "yes",
+    "depth-3 rows forced to loops 4-8 (Table 1 pp.10-11); ARC loop 1 vs 8 (Sec 7 p.12)"
+   ],
+   "eval_uncertainty": [
+    "partial",
+    "exact paired McNemar/sign tests with p-values (Table 7 p.16), preregistered 3-point non-inferiority margin (Sec 7 p.12), explicit power caveat (Sec 6.2 p.11); no CIs/SEs/MDE"
+   ]
+  },
+  {
+   "short": "This work",
+   "arxiv": "",
+   "drop_control": [
+    "yes",
+    "compress_drop vs compress_loop2"
+   ],
+   "compute_matched": [
+    "yes",
+    "depth-30 vs full_ft depth-30"
+   ],
+   "seeds": [
+    "yes",
+    "3 seeds, paired by seed and test block"
+   ],
+   "heldout": [
+    "yes",
+    "full WikiText-2 test"
+   ],
+   "loop_sweep": [
+    "yes",
+    "r in {1,2,3,4,6}"
+   ],
+   "eval_uncertainty": [
+    "yes",
+    "two-level paired bootstrap over seeds and test blocks; preregistered equivalence margin"
+   ]
+  }
+ ],
+ "benchmark_claims": {
+  "_source": "arXiv:2605.23872 Table 3 (base accuracy and delta in percentage points)",
+  "_n_source": "Sizes are the lm-eval test/validation splits: MMLU-Pro 12,032; GPQA main 448; CommonsenseQA validation 1,221; OpenBookQA test 500; ARC-Challenge test 1,172; MMLU test 14,042. Every Table 3 accuracy at 448/500/1,172/1,221 resolves to an integer count (e.g. ARC-C 566/1172 -> 593/1172). The Moonlight MMLU cell is a 1,500-question subset ('MMLU(1500)', Fig. 5 p.10).",
+  "rows": [
+   {
+    "model": "Qwen3-4B-Instruct",
+    "bench": "MMLU-Pro",
+    "n": 12032,
+    "base": 0.5714,
+    "delta_pp": 2.64
+   },
+   {
+    "model": "Qwen3-4B-Instruct",
+    "bench": "GPQA-Main",
+    "n": 448,
+    "base": 0.3371,
+    "delta_pp": 2.01
+   },
+   {
+    "model": "Qwen3-4B-Instruct",
+    "bench": "CommonsenseQA",
+    "n": 1221,
+    "base": 0.7887,
+    "delta_pp": 1.06
+   },
+   {
+    "model": "Llama-3.2-3B-Instruct",
+    "bench": "GPQA-Main",
+    "n": 448,
+    "base": 0.2991,
+    "delta_pp": 1.12
+   },
+   {
+    "model": "Llama-3.2-3B-Instruct",
+    "bench": "MMLU-Pro",
+    "n": 12032,
+    "base": 0.3164,
+    "delta_pp": 0.71
+   },
+   {
+    "model": "Llama-3.2-3B-Instruct",
+    "bench": "MMLU",
+    "n": 14042,
+    "base": 0.5966,
+    "delta_pp": 0.72
+   },
+   {
+    "model": "Llama-3.2-1B-Instruct",
+    "bench": "GPQA-Main",
+    "n": 448,
+    "base": 0.279,
+    "delta_pp": 1.79
+   },
+   {
+    "model": "Qwen1.5-MoE-A2.7B",
+    "bench": "ARC-Challenge",
+    "n": 1172,
+    "base": 0.4829,
+    "delta_pp": 2.3
+   },
+   {
+    "model": "Qwen1.5-MoE-A2.7B",
+    "bench": "CommonsenseQA",
+    "n": 1221,
+    "base": 0.7961,
+    "delta_pp": 1.72
+   },
+   {
+    "model": "Qwen1.5-MoE-A2.7B",
+    "bench": "OpenBookQA",
+    "n": 500,
+    "base": 0.316,
+    "delta_pp": 1.6
+   },
+   {
+    "model": "Moonlight-16B-A3B",
+    "bench": "MMLU",
+    "n": 1500,
+    "base": 0.6786,
+    "delta_pp": 0.74
+   }
+  ],
+  "_caveats": "Llama-3.2-3B GPQA-Main is +1.12 in Table 3 / Fig. 5 but +0.67 in Table 6 / App J.5; we use Table 3. Configurations were chosen by per-cell search on these benchmarks (App P p.33)."
+ }
 }

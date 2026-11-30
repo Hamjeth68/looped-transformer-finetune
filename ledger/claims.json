@@ -1,0 +1,285 @@
+{
+ "_note": "One row per headline claim, checked against the full text incl. appendices (2026-11-30). 'controls' lists which protocol items (P1 drop-only, P2 compute-matched, P3 seeds, P4 held-out, P5 test-time loop sweep, P6 eval uncertainty) support THIS claim. Paper-level cells: protocol_audit.json.",
+ "claims": [
+  {
+   "id": "bae-1",
+   "arxiv": "2410.20672",
+   "claim": "Recursive Gemma 1B (from pretrained Gemma 2B, uptrained) beats a non-recursive Gemma 1B pretrained from scratch by up to 13.5 accuracy points.",
+   "where": "Intro p.2; Sec 3.4 p.9; Table F.1 p.30",
+   "controls": {
+    "P1": "no (from-scratch reduced baseline)",
+    "P2": "yes (full-size uptrained target)",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "partial",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "bae-2",
+   "arxiv": "2410.20672",
+   "claim": "Recursive Gemma 1B with 15B uptraining tokens beats similar-sized TinyLlama 1.1B and Pythia 1B.",
+   "where": "Abstract; Sec 3.4 p.9, Fig. 5c",
+   "controls": {
+    "P1": "no",
+    "P2": "n/a",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "no",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "bae-3",
+   "arxiv": "2410.20672",
+   "claim": "Relaxed (per-depth LoRA) recursion interpolates to the full-size model; rank 512 with 60B tokens + KD nearly matches uptrained full-size Gemma (58.4 vs 58.6).",
+   "where": "Abstract; Sec 3.3 p.8; Table I.2 p.39",
+   "controls": {
+    "P1": "no",
+    "P2": "partial (LoRA adds FLOPs)",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "no",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "bae-4",
+   "arxiv": "2410.20672",
+   "claim": "Continuous depth-wise batching with early exit could give 2-3x throughput (oracle exiting, simulated).",
+   "where": "Abstract; Sec 3.8 pp.12-13",
+   "controls": {
+    "P1": "n/a",
+    "P2": "partial",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "partial",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "bae-abl",
+   "arxiv": "2410.20672",
+   "claim": "Appendix ablation: on Pythia-410M, pretrained layers help and recursion adds further improvement over the same pruned, non-looped model (avg acc 41.54 vs 40.35; PPL 11.03 vs 11.48).",
+   "where": "App F, Table F.3 p.32",
+   "controls": {
+    "P1": "yes (single run)",
+    "P2": "no",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "no",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "mcleish-1",
+   "arxiv": "2511.07384",
+   "claim": "Initialising a recurrent model from pretrained Llama-3.2-1B layers is more FLOP-efficient than random initialisation.",
+   "where": "Abstract; Sec 4.1, Fig. 2 p.5; Table 2 p.20",
+   "controls": {
+    "P1": "n/a",
+    "P2": "partial (training FLOPs)",
+    "P3": "no",
+    "P4": "partial (largely training loss)",
+    "P5": "yes",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "mcleish-2",
+   "arxiv": "2511.07384",
+   "claim": "A curriculum ramping mean recurrences reduces training cost without hurting loss.",
+   "where": "Abstract; Sec 4.2, Fig. 3 pp.5-6",
+   "controls": {
+    "P1": "n/a",
+    "P2": "partial",
+    "P3": "no",
+    "P4": "yes (validation loss)",
+    "P5": "yes",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "mcleish-3",
+   "arxiv": "2511.07384",
+   "claim": "On math, retrofitted recurrent TinyLlama/OLMo/Llama beat post-training the non-recurrent parent at equal training compute and improve with more test-time recurrence.",
+   "where": "Abstract; Sec 4.3.2, Figs 5-7 pp.7-9; Tables 3-5",
+   "controls": {
+    "P1": "partial (appendix Fig. 13 pruned control, loss curves only)",
+    "P2": "partial (training FLOPs)",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "yes",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "mcleish-4",
+   "arxiv": "2511.07384",
+   "claim": "A two-phase data curriculum recovers general LM performance while keeping math gains.",
+   "where": "Sec 4.4, Fig. 8, Table 1 pp.8-10",
+   "controls": {
+    "P1": "no",
+    "P2": "partial",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "yes",
+    "P6": "partial (one 'less than one standard error' remark, p.9)"
+   }
+  },
+  {
+   "id": "jaber-1",
+   "arxiv": "2604.02051",
+   "claim": "Ouroboros cuts training loss 43.4% vs the unmodified 17-layer Qwen2.5-3B, recovering 51.3% of the gap to the full model.",
+   "where": "Abstract; Tables 3-4 p.6",
+   "controls": {
+    "P1": "no (comparator is untrained)",
+    "P2": "no",
+    "P3": "no",
+    "P4": "no (training distribution)",
+    "P5": "partial",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "jaber-2",
+   "arxiv": "2604.02051",
+   "claim": "The input-conditioned Controller beats equal-size static per-step LoRA in every configuration.",
+   "where": "Abstract; Table 3, Sec 5.1 p.6",
+   "controls": {
+    "P1": "n/a",
+    "P2": "no",
+    "P3": "no",
+    "P4": "no",
+    "P5": "partial",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "jaber-3",
+   "arxiv": "2604.02051",
+   "claim": "Loss is invariant to depth: the depth-1 (no-loop) arm trained identically matches depth 16 (5.082 vs 5.078).",
+   "where": "Table 4, Sec 5.2 p.6",
+   "controls": {
+    "P1": "yes (de facto; training loss, single run)",
+    "P2": "no",
+    "P3": "no",
+    "P4": "no",
+    "P5": "partial",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "jaber-5",
+   "arxiv": "2604.02051",
+   "claim": "On 12 held-out passages the Controller does not beat the untrained 17-layer baseline (5.961 vs 5.690).",
+   "where": "Abstract; Table 5, Sec 5.4 p.7",
+   "controls": {
+    "P1": "no",
+    "P2": "no",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "no",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "chen-1",
+   "arxiv": "2605.23872",
+   "claim": "Training-free looping of a mid-stack block improves frozen checkpoints, e.g. +2.64 pp MMLU-Pro on Qwen3-4B-Instruct.",
+   "where": "Abstract; Table 3 p.8",
+   "controls": {
+    "P1": "n/a",
+    "P2": "no",
+    "P3": "partial (run-to-run bound)",
+    "P4": "partial (per-cell search on eval sets)",
+    "P5": "yes",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "chen-4",
+   "arxiv": "2605.23872",
+   "claim": "A single fixed recipe with no per-cell tuning gives 27 of 45 cells positive.",
+   "where": "Contribution 2 p.2; Sec 3.5 p.9; contradicted by 'structured per-cell search' App P p.33",
+   "controls": {
+    "P1": "n/a",
+    "P2": "no",
+    "P3": "partial",
+    "P4": "partial",
+    "P5": "yes",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "chen-8",
+   "arxiv": "2605.23872",
+   "claim": "A pre-committed configuration transfers to Qwen3-30B-A3B-Instruct, non-negative on 11 of 12 cells.",
+   "where": "Table 4 p.9; App K Table 17",
+   "controls": {
+    "P1": "n/a",
+    "P2": "no",
+    "P3": "partial",
+    "P4": "yes (pre-committed)",
+    "P5": "no",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "shapiro-1",
+   "arxiv": "2608.11233",
+   "claim": "A one-step-per-loop recurrent mechanism can be installed in Qwen2.5-0.5B-Instruct at a 180.6M full-block and a 6.01M adapter budget.",
+   "where": "Abstract; Sec 5.2, Table 1 pp.10-11; Sec 6",
+   "controls": {
+    "P1": "no",
+    "P2": "no",
+    "P3": "no (adapter single-seed)",
+    "P4": "yes",
+    "P5": "yes",
+    "P6": "partial (Fisher test, power caveat)"
+   }
+  },
+  {
+   "id": "shapiro-2",
+   "arxiv": "2608.11233",
+   "claim": "The operation extrapolates to ~1.44-1.50x the supervised depth.",
+   "where": "Sec 8.1-8.2, Tables 3-4, Fig. 3 pp.13-14",
+   "controls": {
+    "P1": "no",
+    "P2": "no",
+    "P3": "partial (3 seeds at support 6 only)",
+    "P4": "yes",
+    "P5": "no (loops = task depth)",
+    "P6": "no"
+   }
+  },
+  {
+   "id": "shapiro-3",
+   "arxiv": "2608.11233",
+   "claim": "In a registered comparison the recurrent system beats dense direct, scratchpad and 1.5B recipes (84.04% vs 72.10% overall).",
+   "where": "Sec 9, Tables 6-8 pp.15-18",
+   "controls": {
+    "P1": "partial (dense SFT of same base, training not matched)",
+    "P2": "no",
+    "P3": "no",
+    "P4": "yes",
+    "P5": "no",
+    "P6": "partial (exact paired tests)"
+   }
+  },
+  {
+   "id": "shapiro-5",
+   "arxiv": "2608.11233",
+   "claim": "At loop 1 the full-block retrofit is non-inferior to the base on a preregistered ARC battery.",
+   "where": "Sec 7 p.12",
+   "controls": {
+    "P1": "n/a",
+    "P2": "no",
+    "P3": "no (single seed)",
+    "P4": "yes",
+    "P5": "yes",
+    "P6": "partial (non-inferiority margin, Bonferroni exact tests)"
+   }
+  }
+ ]
+}
