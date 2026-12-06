@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,xcolor,hyperref,enumitem}
+\usepackage[T1]{fontenc}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks,linkcolor=black,urlcolor=blue!50!black}
+
+\title{Preregistration (v3): \emph{Loop or Drop?}\\[2pt]
+\large Does looping still beat layer removal when the removed block is chosen well, each arm's\\
+learning rate is tuned, and training compute is matched?}
+\author{Hamjeth Misree\\Independent researcher\\ORCID: \href{https://orcid.org/0009-0008-2548-6920}{0009-0008-2548-6920}}
+\date{Registered 6 December 2026 (before any v3 training run)}
+\begin{document}
+\maketitle
+
+\section{Purpose and status at registration}
+
+v1 (paper: doi:10.5281/zenodo.24665636; preregistration: doi:10.5281/zenodo.24621749) found that
+looping layers 12--17 of SmolLM2-135M twice after removing layers 18--23 beat removal alone by
+0.007--0.009 nats, inside a $\pm0.02$-nat margin. v2 (doi:10.5281/zenodo.24885822) tests a
+larger training budget with the same arms. v3 addresses three objections that apply to both:
+
+\begin{enumerate}
+\item \textbf{A weak drop control.} Removing 18--23 raises test perplexity from 26 to 315 before
+training. If that block is an unusually bad one to remove, looping may only be beating a poor
+pruning choice. v3 chooses the removed block by a rule fixed here, applied to the untouched
+pretrained model.
+\item \textbf{Shared, untuned hyperparameters.} In v1, giving only the injection gates their own
+learning rate changed loss by 0.015 nats, about twice the confirmatory effect. v3 tunes the
+learning rate of every arm by the same rule on validation data.
+\item \textbf{Unmatched training compute.} The looped arm spends 25\% more layer FLOPs per token.
+v3 adds a drop arm trained for 1.25$\times$ the steps.
+\end{enumerate}
+It also adds zero-shot downstream accuracy as a secondary outcome, scored per item so that it can
+be paired.
+
+\paragraph{What is already known at registration (disclosed so readers can judge).}
+All v1 results are public. No v2 training run has been executed and no v2 result exists.
+Stage~0 (Section~\ref{sec:stage0}) has been run: it uses no training, only forward passes of the
+pretrained model on WikiText validation text, and its result fixes the v3 arms. No v3 model has been
+trained, and no model has been evaluated on the downstream tasks except the
+untouched pretrained model, on the first 50 items of each task, to check the pipeline (it was not
+used to choose any arm or setting).
+
+\section{Research questions and hypotheses}
+
+\begin{description}
+\item[RQ1 (confirmatory, parameter-matched).] With the removed block chosen by the stage-0 rule and
+each arm's learning rate tuned, does looping the six layers before that block twice (24 unique
+layers, depth 30) give a different held-out loss from removing the block without looping (24
+unique layers, depth 24)?
+\item[H1.] Two-sided: $\Delta_1 = \bar\ell^{\,\text{loop\_best}}-\bar\ell^{\,\text{drop\_best}} \neq 0$.
+\item[RQ2 (confirmatory, training-compute-matched).] Does the looped arm still differ from the same
+drop arm trained for 1.25$\times$ as many steps?
+\item[H2.] Two-sided: $\Delta_2 = \bar\ell^{\,\text{loop\_best}}-\bar\ell^{\,\text{drop\_best\_x125}} \neq 0$.
+\item[RQ3 (secondary).] Does looping change zero-shot accuracy on ARC-Easy, PIQA, HellaSwag and LAMBADA
+(the RQ1 pair)?
+\item[RQ4 (exploratory).] With tuned learning rates, does the v1 placement (drop 18--23, loop
+12--17) still favour looping? How much does choosing the block well change each arm?
+\end{description}
+
+\section{Stage 0: choice of the removed block (no training)}\label{sec:stage0}
+
+Candidates are the 19 contiguous six-layer blocks $[s, s{+}5]$, $s=6,\dots,24$, each paired with the
+loop block $[s{-}6, s{-}1]$ (v1/v2 is $s=18$). For each, \texttt{src/layer\_importance.py} computes on
+the first 256 WikiText validation blocks: validation loss with the block removed (no training),
+validation loss with the block removed and the loop added, the mean angular distance
+$\arccos(\cos(h_s,h_{s+6}))/\pi$ over tokens (Gromov et al., 2024), and a ShortGPT-style block influence.
+
+\paragraph{Rule (fixed).} Remove the block with the lowest validation loss after removal; break ties
+(to 6 decimals) by the lower angular distance, then the lower $s$. The rule favours the drop arm: it
+picks the block whose removal hurts least, so a loop gain that survives it is not an artefact of a
+bad drop.
+
+\paragraph{Result (filled in before registration).} Chosen block: layers 13--18 (loop block 7--12), loss after
+removal 3.9127 nats (pretrained 3.1991). The v1 block 18--23 ranks 8/19 by loss
+after removal (5.7145 nats) and 13/19 by angular distance. Full table: \texttt{ledger/layer\_importance.json}
+(md5 c953b7b8981c616c08331ca78605d7bd). If the chosen block is 18--23, the two reference arms below are identical to the
+\texttt{best} arms and are not run.
+
+\section{Design (fixed)}
+
+\begin{itemize}
+\item \textbf{Model:} \texttt{HuggingFaceTB/SmolLM2-135M}, fp32. True weight tying in the loop, as
+in v1. Removed layers are frozen and excluded from the optimiser.
+\item \textbf{Arms} (plans written by \texttt{src/make\_v3\_configs.py} from the stage-0 file):
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+arm & plan & steps & role\\
+\midrule
+\texttt{v3\_drop\_best} & remove chosen block & 3{,}000 & H1, H2\\
+\texttt{v3\_loop\_best} & remove chosen block, loop the 6 before it $\times2$ & 3{,}000 & H1, H2\\
+\texttt{v3\_drop\_best\_x125} & as \texttt{v3\_drop\_best} & 3{,}750 & H2\\
+\texttt{v3\_drop\_ref} & \texttt{0-17, 24-29} (v1 placement) & 3{,}000 & RQ4\\
+\texttt{v3\_loop\_ref} & \texttt{0-11, (12-17)x2, 24-29} & 3{,}000 & RQ4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item \textbf{Data:} training on WikiText-103 raw (as in v2; 3{,}750 steps $\times$ 2{,}048 tokens
+$=$ 7.7M tokens, under 0.07 epochs, so no block is repeated). Validation and test: the WikiText-2
+validation and test splits (1{,}179 test blocks), as in v1 and v2.
+\item \textbf{Training:} as v1 and v2 except the learning rate: AdamW ($\beta=0.9/0.95$, no weight
+decay), 30-step warm-up then cosine decay to 10\% of peak over each run's own step count, batch
+$8\times256$, gradient clipping 1.0, validation every 250 steps on 128 blocks.
+\item \textbf{Learning-rate selection (stage 1):} for each of \texttt{v3\_drop\_best},
+\texttt{v3\_loop\_best}, \texttt{v3\_drop\_ref}, \texttt{v3\_loop\_ref}, train 1{,}000 steps with peak
+LR in $\{2,5,10,20\}\times10^{-5}$, seed 100 (not used in stage 2), and choose the LR with the lowest
+loss on the \emph{full} validation split (ties to 6 decimals go to the smaller LR). The test split is
+not touched in stage 1. \texttt{v3\_drop\_best\_x125} uses the LR chosen for \texttt{v3\_drop\_best}.
+If the chosen LR is at either end of the grid, this is reported; the grid is not extended.
+\item \textbf{Confirmatory runs (stage 2):} seeds 0, 1, 2 for every arm, in the order
+\texttt{drop\_best}, \texttt{loop\_best}, \texttt{drop\_best\_x125}, then the reference arms, so
+stopping early never leaves H1 or H2 incomplete. Arms with the same seed see the same data order.
+\item \textbf{Code:} repository commit bd252d5 (branch \texttt{v3-fairness}); runner
+\texttt{run\_v3.sh}, which refuses to start without this record's DOI; analysis
+\texttt{src/paired.py --study v3}.
+\end{itemize}
+
+\section{Outcomes}
+
+\textbf{Primary:} mean next-token cross-entropy (nats) of each of the 1{,}179 test blocks after
+training (\texttt{test\_block\_losses.json}).
+
+\noindent\textbf{Secondary:} per-item zero-shot correctness, scored in-process by
+\texttt{src/downstream.py} after training, following lm-evaluation-harness prompt and scoring
+conventions: ARC-Easy test (2{,}376 items, \texttt{acc\_norm}), PIQA validation (1{,}838,
+\texttt{acc\_norm}), HellaSwag validation (10{,}042, \texttt{acc\_norm}), LAMBADA (OpenAI) test
+(5{,}153, greedy last-word accuracy). Item counts were confirmed on first load; dataset revisions (Hugging Face commit, first 12 characters):
+ARC-Easy \texttt{210d026faf9a}, PIQA \texttt{142f6d7367fd}, HellaSwag \texttt{218ec52e09a7},
+LAMBADA \texttt{900124bf3b82}.
+Absolute accuracies may differ slightly from lm-eval's; decisions use paired differences only.
+
+\section{Analysis plan}\label{sec:analysis}
+
+\paragraph{Primary (H1, H2).} $\Delta$ is the mean over seeds and test blocks of the per-block loss
+difference ($\Delta<0\Rightarrow$ looped arm better). Interval: the v1/v2 two-level paired bootstrap
+(10{,}000 resamples, generator seed 0; seeds with replacement; circular block bootstrap over groups of
+8 test blocks). Family of two confirmatory tests, Bonferroni: 97.5\% intervals for direction, 95\%
+(TOST at $\alpha=0.025$ per side) for equivalence. Margin $\delta=0.02$ nats, unchanged from v1 and v2.
+For each of H1 and H2, all three rules are evaluated and reported, none overriding another:
+\begin{itemize}
+\item \textbf{Direction:} \emph{loop better} if the 97.5\% interval lies below 0; \emph{drop better}
+if above 0; otherwise \emph{no detectable difference}.
+\item \textbf{Equivalence:} \emph{practically equivalent} if the 95\% interval lies inside $(-\delta,\delta)$.
+\item \textbf{Worthwhile:} \emph{looping worth its compute} if the 97.5\% interval lies below $-\delta$.
+\end{itemize}
+Headline wording, fixed in advance: if H1 is \emph{loop better} and H2 is \emph{loop better}, ``looping
+helps even against a well-chosen, tuned, compute-matched drop''; if H1 is \emph{loop better} but H2
+is not, ``looping's gain over removal is no larger than spending the same compute on training the
+pruned model''; if H1 is not \emph{loop better}, ``with a well-chosen block and tuned learning rates,
+looping does not beat removal''. The equivalence verdicts are reported next to each.
+
+\paragraph{Secondary (RQ3).} For each task, per-item error ($1-$ primary metric) differences for the
+H1 pair, same two-level bootstrap but with independent items (group size 1). Four tasks, Bonferroni
+($m=4$): 98.75\% intervals for direction, 97.5\% for equivalence with margin 1 percentage point.
+These do not change the primary headline. For scale only: if 10\% of items are answered differently
+by the two arms, the item-level standard error of the paired difference is about
+$\sqrt{0.10/n}$, i.e.\ roughly 0.65, 0.74, 0.32 and 0.44 points for the four tasks before
+averaging over seeds, so differences under about 1 point may be undetectable on ARC-Easy and PIQA.
+
+\paragraph{Exploratory (no decision rules).} \texttt{v3\_loop\_ref} vs.\ \texttt{v3\_drop\_ref}
+(does tuning alone change the v1 conclusion?); each \texttt{best} arm vs.\ its \texttt{ref} arm; the
+stage-1 validation curves for every LR; test-time loop-count sweep $r\in\{1,2,3,4,6\}$;
+\texttt{v3\_drop\_best\_x125} at its 3{,}000-step validation checkpoint; comparison with v1 and v2
+(different data or budgets, so descriptive only).
+
+\section{Run handling and deviations}
+
+\begin{itemize}
+\item A run that crashes or reaches a non-finite loss is re-run once with the same seed and LR; both
+attempts are reported. A second failure is reported, not replaced.
+\item A downstream dataset that fails to load is reported as missing; it is not replaced by another task.
+\item No run is excluded for its result. No setting changes after registration.
+\item v3 and v2 share the laptop; v3 runs first; v2 training starts only after v3 stage~2 has finished.
+\item Deviations are listed in a ``Deviations from preregistration'' section of the v3 report.
+\end{itemize}
+
+\section{Expected compute and availability}
+
+Roughly 9 hours for stage 1 and 30 hours for stage 2 on one Apple M4 laptop, extrapolated from v1
+and v2 timings (looped runs are slower; machine sleep can stretch wall-clock time). Downstream
+scoring adds an estimated 10--20 minutes per run. No checkpoints are saved, so disk use stays small.
+Code, configs, logs, per-block losses and per-item downstream results will be released with the results.
+
+\end{document}
