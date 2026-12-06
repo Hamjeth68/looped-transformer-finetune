@@ -137,6 +137,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=None, help="override config steps")
     ap.add_argument("--eval-blocks", type=int, default=None, help="cap test blocks (smoke tests)")
+    ap.add_argument("--lr", type=float, default=None,
+                    help="override config lr; the run name gets an _lr<value> suffix (v3 LR selection)")
+    ap.add_argument("--downstream-limit", type=int, default=None, help="cap items per task (smoke)")
     args = ap.parse_args()
 
     cfg_path = Path(args.config)
@@ -145,6 +148,11 @@ def main() -> None:
         cfg = {**yaml.safe_load((cfg_path.parent / cfg.pop("base")).read_text()), **cfg}
     if args.steps is not None:
         cfg["steps"] = args.steps
+    if args.lr is not None:
+        cfg["lr"] = args.lr
+        cfg["name"] = f"{cfg['name']}_lr{args.lr:g}"
+    if cfg.get("lr") is None:
+        sys.exit(f"{cfg_path}: lr is not set (v3 configs get it from make_v3_configs.py --stage confirm)")
     name = f"{cfg['name']}_s{args.seed}"
     out_dir = ROOT / "runs" / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -257,6 +265,15 @@ def main() -> None:
             sweep[str(r)] = evaluate(model, val_sub, device, ebs)
         apply_plan(model, plan, original_layers=originals)
 
+    # v3 additions, off unless the config asks for them (v1/v2 configs are unaffected).
+    final_val_loss = (evaluate(model, val_blocks, device, ebs)  # full validation split (LR selection)
+                      if cfg.get("final_val_full") else None)
+    downstream = {}
+    if cfg.get("downstream"):
+        from downstream import run_tasks
+        downstream = run_tasks(model, tok, list(cfg["downstream"]), device, out_dir, ebs,
+                               args.downstream_limit)
+
     gates = model.model.loop_ctrl.gates.detach().cpu().tolist()
     summary = {
         "name": name, "train_data": train_data, "plan": plan, "inject": cfg.get("inject", False), "seed": args.seed,
@@ -269,6 +286,7 @@ def main() -> None:
         "test_loss": test_loss, "test_ppl": math.exp(test_loss),
         "test_tokens": int(test_blocks.numel()), "train_tokens_seen": steps * bs * seq_len,
         "weight_change_rel": weight_change, "loop_sweep_val_loss": sweep,
+        "lr": cfg["lr"], "final_val_loss": final_val_loss, "downstream": downstream or None,
         "injection_gates": gates if cfg.get("inject") else None,
         "train_seconds": train_secs, "total_seconds": time.time() - t0,
         "device": str(device), "torch": torch.__version__,
