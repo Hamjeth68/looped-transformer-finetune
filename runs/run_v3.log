@@ -1,0 +1,244 @@
+v3 preregistration: 10.5281/zenodo.24886037
+wrote /Users/mac/Desktop/dev/looped-transformer-finetune/configs/v3; LR grid [2e-05, 5e-05, 0.0001, 0.0002], seed 100, 1000 steps
+W1206 10:44:30.637000 61644 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:   0%|          | 1/272 [00:00<01:05,  4.15it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 867.14it/s]
+[v3_drop_best_lrsel_lr2e-05_s100] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_lrsel_lr2e-05_s100] step 250/1000 train 3.0333 val 3.0746 ppl 21.64 gnorm 2.07
+[v3_drop_best_lrsel_lr2e-05_s100] step 500/1000 train 3.2659 val 3.0068 ppl 20.22 gnorm 1.85
+v3 preregistration: 10.5281/zenodo.24886037
+wrote /Users/mac/Desktop/dev/looped-transformer-finetune/configs/v3; LR grid [2e-05, 5e-05, 0.0001, 0.0002], seed 100, 1000 steps
+W1206 13:09:02.613000 6739 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:   0%|          | 1/272 [00:00<00:46,  5.87it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1178.99it/s]
+[v3_drop_best_lrsel_lr2e-05_s100] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_lrsel_lr2e-05_s100] step 250/1000 train 3.0333 val 3.0746 ppl 21.64 gnorm 2.07
+[v3_drop_best_lrsel_lr2e-05_s100] step 500/1000 train 3.2658 val 3.0068 ppl 20.22 gnorm 1.85
+[v3_drop_best_lrsel_lr2e-05_s100] step 750/1000 train 3.1258 val 2.9821 ppl 19.73 gnorm 1.91
+[v3_drop_best_lrsel_lr2e-05_s100] step 1000/1000 train 3.3709 val 2.9744 ppl 19.58 gnorm 1.87
+[v3_drop_best_lrsel_lr2e-05_s100] DONE test loss 3.1215 ppl 22.68 (1773s train)
+W1206 13:42:44.523000 19678 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 176/272 [00:00<00:00, 1757.84it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1901.59it/s]
+[v3_drop_best_lrsel_lr5e-05_s100] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_lrsel_lr5e-05_s100] step 250/1000 train 2.9399 val 2.9942 ppl 19.97 gnorm 1.97
+[v3_drop_best_lrsel_lr5e-05_s100] step 500/1000 train 3.1924 val 2.9422 ppl 18.96 gnorm 1.78
+[v3_drop_best_lrsel_lr5e-05_s100] step 750/1000 train 3.0618 val 2.9198 ppl 18.54 gnorm 1.82
+[v3_drop_best_lrsel_lr5e-05_s100] step 1000/1000 train 3.3032 val 2.9117 ppl 18.39 gnorm 1.81
+[v3_drop_best_lrsel_lr5e-05_s100] DONE test loss 3.0570 ppl 21.26 (1941s train)
+W1206 14:20:30.534000 33932 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1732.98it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1892.64it/s]
+[v3_drop_best_lrsel_lr0.0001_s100] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_lrsel_lr0.0001_s100] step 250/1000 train 2.9156 val 2.9726 ppl 19.54 gnorm 1.97
+[v3_drop_best_lrsel_lr0.0001_s100] step 500/1000 train 3.1784 val 2.9282 ppl 18.69 gnorm 1.71
+[v3_drop_best_lrsel_lr0.0001_s100] step 750/1000 train 3.0472 val 2.9045 ppl 18.26 gnorm 1.70
+[v3_drop_best_lrsel_lr0.0001_s100] step 1000/1000 train 3.2899 val 2.8936 ppl 18.06 gnorm 1.77
+[v3_drop_best_lrsel_lr0.0001_s100] DONE test loss 3.0387 ppl 20.88 (2786s train)
+W1206 15:12:57.561000 54357 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1808.98it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1918.58it/s]
+[v3_drop_best_lrsel_lr0.0002_s100] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_lrsel_lr0.0002_s100] step 250/1000 train 2.9551 val 3.0045 ppl 20.18 gnorm 1.87
+[v3_drop_best_lrsel_lr0.0002_s100] step 500/1000 train 3.2094 val 2.9643 ppl 19.38 gnorm 1.65
+[v3_drop_best_lrsel_lr0.0002_s100] step 750/1000 train 3.0803 val 2.9344 ppl 18.81 gnorm 1.60
+[v3_drop_best_lrsel_lr0.0002_s100] step 1000/1000 train 3.3121 val 2.9161 ppl 18.47 gnorm 1.64
+[v3_drop_best_lrsel_lr0.0002_s100] DONE test loss 3.0649 ppl 21.43 (7214s train)
+W1206 17:19:41.754000 69897 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1808.62it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1932.60it/s]
+[v3_loop_best_lrsel_lr2e-05_s100] device=mps plan='0-6, (7-12)x2, 19-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=4.0751
+[v3_loop_best_lrsel_lr2e-05_s100] step 250/1000 train 3.0639 val 3.1051 ppl 22.31 gnorm 2.04
+[v3_loop_best_lrsel_lr2e-05_s100] step 500/1000 train 3.2783 val 3.0310 ppl 20.72 gnorm 1.80
+[v3_loop_best_lrsel_lr2e-05_s100] step 750/1000 train 3.1464 val 3.0047 ppl 20.18 gnorm 1.87
+[v3_loop_best_lrsel_lr2e-05_s100] step 1000/1000 train 3.3870 val 2.9962 ppl 20.01 gnorm 1.87
+[v3_loop_best_lrsel_lr2e-05_s100] DONE test loss 3.1418 ppl 23.14 (2160s train)
+W1206 18:02:23.697000 85837 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 165/272 [00:00<00:00, 1636.56it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1832.52it/s]
+[v3_loop_best_lrsel_lr5e-05_s100] device=mps plan='0-6, (7-12)x2, 19-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=4.0751
+[v3_loop_best_lrsel_lr5e-05_s100] step 250/1000 train 2.9583 val 3.0162 ppl 20.41 gnorm 1.93
+[v3_loop_best_lrsel_lr5e-05_s100] step 500/1000 train 3.2019 val 2.9596 ppl 19.29 gnorm 1.73
+[v3_loop_best_lrsel_lr5e-05_s100] step 750/1000 train 3.0794 val 2.9360 ppl 18.84 gnorm 1.80
+[v3_loop_best_lrsel_lr5e-05_s100] step 1000/1000 train 3.3112 val 2.9268 ppl 18.67 gnorm 1.78
+[v3_loop_best_lrsel_lr5e-05_s100] DONE test loss 3.0694 ppl 21.53 (2713s train)
+W1206 18:53:59.086000 5919 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 176/272 [00:00<00:00, 1756.04it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1885.93it/s]
+[v3_loop_best_lrsel_lr0.0001_s100] device=mps plan='0-6, (7-12)x2, 19-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=4.0751
+[v3_loop_best_lrsel_lr0.0001_s100] step 250/1000 train 2.9268 val 2.9891 ppl 19.87 gnorm 1.91
+[v3_loop_best_lrsel_lr0.0001_s100] step 500/1000 train 3.1842 val 2.9423 ppl 18.96 gnorm 1.67
+[v3_loop_best_lrsel_lr0.0001_s100] step 750/1000 train 3.0599 val 2.9168 ppl 18.48 gnorm 1.71
+[v3_loop_best_lrsel_lr0.0001_s100] step 1000/1000 train 3.2957 val 2.9050 ppl 18.27 gnorm 1.71
+[v3_loop_best_lrsel_lr0.0001_s100] DONE test loss 3.0462 ppl 21.04 (2351s train)
+W1206 19:39:34.168000 24073 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1802.97it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1916.59it/s]
+[v3_loop_best_lrsel_lr0.0002_s100] device=mps plan='0-6, (7-12)x2, 19-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=4.0751
+[v3_loop_best_lrsel_lr0.0002_s100] step 250/1000 train 2.9650 val 3.0196 ppl 20.48 gnorm 1.83
+[v3_loop_best_lrsel_lr0.0002_s100] step 500/1000 train 3.2208 val 2.9767 ppl 19.62 gnorm 1.66
+[v3_loop_best_lrsel_lr0.0002_s100] step 750/1000 train 3.0869 val 2.9427 ppl 18.97 gnorm 1.63
+[v3_loop_best_lrsel_lr0.0002_s100] step 1000/1000 train 3.3235 val 2.9238 ppl 18.61 gnorm 1.65
+[v3_loop_best_lrsel_lr0.0002_s100] DONE test loss 3.0685 ppl 21.51 (2186s train)
+W1206 20:23:25.795000 41006 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 180/272 [00:00<00:00, 1786.56it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1887.07it/s]
+[v3_drop_ref_lrsel_lr2e-05_s100] device=mps plan='0-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[v3_drop_ref_lrsel_lr2e-05_s100] step 250/1000 train 3.9076 val 3.7901 ppl 44.26 gnorm 2.29
+[v3_drop_ref_lrsel_lr2e-05_s100] step 500/1000 train 3.8395 val 3.6155 ppl 37.17 gnorm 1.94
+[v3_drop_ref_lrsel_lr2e-05_s100] step 750/1000 train 3.7206 val 3.5542 ppl 34.96 gnorm 2.07
+[v3_drop_ref_lrsel_lr2e-05_s100] step 1000/1000 train 3.9192 val 3.5346 ppl 34.28 gnorm 2.04
+[v3_drop_ref_lrsel_lr2e-05_s100] DONE test loss 3.7123 ppl 40.95 (1737s train)
+W1206 20:57:22.459000 55159 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 174/272 [00:00<00:00, 1737.05it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1891.17it/s]
+[v3_drop_ref_lrsel_lr5e-05_s100] device=mps plan='0-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[v3_drop_ref_lrsel_lr5e-05_s100] step 250/1000 train 3.6672 val 3.5620 ppl 35.23 gnorm 2.17
+[v3_drop_ref_lrsel_lr5e-05_s100] step 500/1000 train 3.6421 val 3.4150 ppl 30.42 gnorm 1.90
+[v3_drop_ref_lrsel_lr5e-05_s100] step 750/1000 train 3.5033 val 3.3609 ppl 28.81 gnorm 1.97
+[v3_drop_ref_lrsel_lr5e-05_s100] step 1000/1000 train 3.7311 val 3.3418 ppl 28.27 gnorm 1.98
+[v3_drop_ref_lrsel_lr5e-05_s100] DONE test loss 3.5148 ppl 33.61 (1845s train)
+W1206 21:33:45.635000 69316 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  61%|██████    | 165/272 [00:00<00:00, 1637.80it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1817.06it/s]
+[v3_drop_ref_lrsel_lr0.0001_s100] device=mps plan='0-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[v3_drop_ref_lrsel_lr0.0001_s100] step 250/1000 train 3.5386 val 3.4406 ppl 31.21 gnorm 2.22
+[v3_drop_ref_lrsel_lr0.0001_s100] step 500/1000 train 3.5424 val 3.3151 ppl 27.52 gnorm 1.83
+[v3_drop_ref_lrsel_lr0.0001_s100] step 750/1000 train 3.3977 val 3.2624 ppl 26.11 gnorm 1.86
+[v3_drop_ref_lrsel_lr0.0001_s100] step 1000/1000 train 3.6359 val 3.2414 ppl 25.57 gnorm 1.95
+[v3_drop_ref_lrsel_lr0.0001_s100] DONE test loss 3.4141 ppl 30.39 (2045s train)
+W1206 22:13:28.765000 86990 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 69/272 [00:00<00:00, 689.88it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1363.15it/s]
+[v3_drop_ref_lrsel_lr0.0002_s100] device=mps plan='0-17, 24-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.7510
+[v3_drop_ref_lrsel_lr0.0002_s100] step 250/1000 train 3.4829 val 3.3890 ppl 29.64 gnorm 1.96
+[v3_drop_ref_lrsel_lr0.0002_s100] step 500/1000 train 3.4969 val 3.2769 ppl 26.49 gnorm 1.74
+[v3_drop_ref_lrsel_lr0.0002_s100] step 750/1000 train 3.3616 val 3.2207 ppl 25.05 gnorm 1.78
+[v3_drop_ref_lrsel_lr0.0002_s100] step 1000/1000 train 3.5886 val 3.1932 ppl 24.37 gnorm 1.78
+[v3_drop_ref_lrsel_lr0.0002_s100] DONE test loss 3.3698 ppl 29.07 (2390s train)
+W1206 22:58:48.689000 15593 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  51%|█████     | 138/272 [00:00<00:00, 1371.13it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1519.92it/s]
+[v3_loop_ref_lrsel_lr2e-05_s100] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[v3_loop_ref_lrsel_lr2e-05_s100] step 250/1000 train 3.9128 val 3.7896 ppl 44.24 gnorm 2.29
+[v3_loop_ref_lrsel_lr2e-05_s100] step 500/1000 train 3.8362 val 3.6090 ppl 36.93 gnorm 1.94
+[v3_loop_ref_lrsel_lr2e-05_s100] step 750/1000 train 3.7121 val 3.5466 ppl 34.69 gnorm 2.02
+[v3_loop_ref_lrsel_lr2e-05_s100] step 1000/1000 train 3.9158 val 3.5265 ppl 34.01 gnorm 2.04
+[v3_loop_ref_lrsel_lr2e-05_s100] DONE test loss 3.7067 ppl 40.72 (2701s train)
+W1206 23:50:30.160000 66268 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1795.77it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1930.27it/s]
+[v3_loop_ref_lrsel_lr5e-05_s100] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[v3_loop_ref_lrsel_lr5e-05_s100] step 250/1000 train 3.6629 val 3.5560 ppl 35.02 gnorm 2.16
+[v3_loop_ref_lrsel_lr5e-05_s100] step 500/1000 train 3.6347 val 3.4078 ppl 30.20 gnorm 1.88
+[v3_loop_ref_lrsel_lr5e-05_s100] step 750/1000 train 3.4939 val 3.3531 ppl 28.59 gnorm 1.94
+[v3_loop_ref_lrsel_lr5e-05_s100] step 1000/1000 train 3.7216 val 3.3337 ppl 28.04 gnorm 1.96
+[v3_loop_ref_lrsel_lr5e-05_s100] DONE test loss 3.5070 ppl 33.35 (2465s train)
+Could not reach the Hub ([Errno 8] nodename nor servname provided, or not known). Using cached commit hash for 'HuggingFaceTB/SmolLM2-135M'.
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main/additional_chat_templates
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Retrying in 1s [Retry 1/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Retrying in 2s [Retry 2/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Retrying in 4s [Retry 3/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Retrying in 8s [Retry 4/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Retrying in 8s [Retry 5/5].
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting GET https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main
+Could not reach the Hub ([Errno 8] nodename nor servname provided, or not known). Using cached commit hash for 'HuggingFaceTB/SmolLM2-135M'.
+W1207 00:38:53.457000 14535 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 179/272 [00:00<00:00, 1789.68it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1898.66it/s]
+[v3_loop_ref_lrsel_lr0.0001_s100] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[v3_loop_ref_lrsel_lr0.0001_s100] step 250/1000 train 3.5306 val 3.4378 ppl 31.12 gnorm 2.14
+[v3_loop_ref_lrsel_lr0.0001_s100] step 500/1000 train 3.5351 val 3.3076 ppl 27.32 gnorm 1.82
+[v3_loop_ref_lrsel_lr0.0001_s100] step 750/1000 train 3.3931 val 3.2538 ppl 25.89 gnorm 1.85
+[v3_loop_ref_lrsel_lr0.0001_s100] step 1000/1000 train 3.6227 val 3.2324 ppl 25.34 gnorm 1.93
+[v3_loop_ref_lrsel_lr0.0001_s100] DONE test loss 3.4054 ppl 30.13 (2453s train)
+W1207 01:26:25.648000 62885 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 183/272 [00:00<00:00, 1813.07it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1929.97it/s]
+[v3_loop_ref_lrsel_lr0.0002_s100] device=mps plan='0-11, (12-17)x2, 24-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=5.6317
+[v3_loop_ref_lrsel_lr0.0002_s100] step 250/1000 train 3.4710 val 3.3888 ppl 29.63 gnorm 1.91
+[v3_loop_ref_lrsel_lr0.0002_s100] step 500/1000 train 3.4848 val 3.2689 ppl 26.28 gnorm 2.21
+[v3_loop_ref_lrsel_lr0.0002_s100] step 750/1000 train 3.3561 val 3.2114 ppl 24.81 gnorm 1.77
+[v3_loop_ref_lrsel_lr0.0002_s100] step 1000/1000 train 3.5758 val 3.1822 ppl 24.10 gnorm 1.82
+[v3_loop_ref_lrsel_lr0.0002_s100] DONE test loss 3.3616 ppl 28.84 (2799s train)
+v3_drop_best: lr 0.0001
+v3_loop_best: lr 0.0001
+v3_drop_best_x125: lr 0.0001
+v3_drop_ref: lr 0.0002
+v3_loop_ref: lr 0.0002
+W1207 02:21:39.314000 28498 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 180/272 [00:00<00:00, 1795.65it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1909.07it/s]
+[v3_drop_best_s0] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_s0] step 250/3000 train 3.3023 val 2.9706 ppl 19.50 gnorm 1.74
+[v3_drop_best_s0] step 500/3000 train 3.3753 val 2.9320 ppl 18.76 gnorm 1.98
+[v3_drop_best_s0] step 750/3000 train 2.8175 val 2.9151 ppl 18.45 gnorm 1.80
+[v3_drop_best_s0] step 1000/3000 train 3.2018 val 2.9047 ppl 18.26 gnorm 1.67
+[v3_drop_best_s0] step 1250/3000 train 2.7801 val 2.9007 ppl 18.19 gnorm 1.75
+[v3_drop_best_s0] step 1500/3000 train 3.2071 val 2.8915 ppl 18.02 gnorm 1.85
+[v3_drop_best_s0] step 1750/3000 train 3.3115 val 2.8879 ppl 17.95 gnorm 1.83
+[v3_drop_best_s0] step 2000/3000 train 3.0822 val 2.8843 ppl 17.89 gnorm 1.79
+[v3_drop_best_s0] step 2250/3000 train 3.1567 val 2.8842 ppl 17.89 gnorm 1.98
+[v3_drop_best_s0] step 2500/3000 train 2.8273 val 2.8827 ppl 17.86 gnorm 1.73
+[v3_drop_best_s0] step 2750/3000 train 2.9021 val 2.8805 ppl 17.82 gnorm 1.87
+[v3_drop_best_s0] step 3000/3000 train 3.1020 val 2.8788 ppl 17.79 gnorm 1.69
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[downstream] arc_easy: acc_norm 0.4844 (n=2376)
+[downstream] piqa: acc_norm 0.5974 (n=1838)
+[downstream] hellaswag: acc_norm 0.3361 (n=10042)
+[downstream] lambada: acc 0.2232 (n=5153)
+[v3_drop_best_s0] DONE test loss 3.0258 ppl 20.61 (7269s train)
+W1207 04:52:25.938000 75104 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 176/272 [00:00<00:00, 1743.84it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1912.44it/s]
+[v3_loop_best_s0] device=mps plan='0-6, (7-12)x2, 19-29' depth=30 trainable=113.3M zero-shot test loss=3.2631 after-surgery=4.0751
+[v3_loop_best_s0] step 250/3000 train 3.3287 val 2.9891 ppl 19.87 gnorm 1.70
+[v3_loop_best_s0] step 500/3000 train 3.3765 val 2.9441 ppl 18.99 gnorm 1.92
+[v3_loop_best_s0] step 750/3000 train 2.8208 val 2.9253 ppl 18.64 gnorm 1.75
+[v3_loop_best_s0] step 1000/3000 train 3.2002 val 2.9131 ppl 18.41 gnorm 1.69
+[v3_loop_best_s0] step 1250/3000 train 2.7967 val 2.9079 ppl 18.32 gnorm 1.73
+[v3_loop_best_s0] step 1500/3000 train 3.2003 val 2.8975 ppl 18.13 gnorm 1.87
+[v3_loop_best_s0] step 1750/3000 train 3.3112 val 2.8945 ppl 18.07 gnorm 1.82
+[v3_loop_best_s0] step 2000/3000 train 3.0834 val 2.8908 ppl 18.01 gnorm 1.76
+[v3_loop_best_s0] step 2250/3000 train 3.1658 val 2.8889 ppl 17.97 gnorm 2.03
+[v3_loop_best_s0] step 2500/3000 train 2.8371 val 2.8875 ppl 17.95 gnorm 1.73
+[v3_loop_best_s0] step 2750/3000 train 2.8922 val 2.8851 ppl 17.90 gnorm 1.78
+[v3_loop_best_s0] step 3000/3000 train 3.0959 val 2.8833 ppl 17.87 gnorm 1.76
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[downstream] arc_easy: acc_norm 0.4865 (n=2376)
+[downstream] piqa: acc_norm 0.6066 (n=1838)
+[downstream] hellaswag: acc_norm 0.3363 (n=10042)
+[downstream] lambada: acc 0.2305 (n=5153)
+[v3_loop_best_s0] DONE test loss 3.0279 ppl 20.65 (10633s train)
+W1207 16:55:04.781000 18445 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 140/272 [00:00<00:00, 1394.66it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1517.84it/s]
+[v3_drop_best_x125_s0] device=mps plan='0-12, 19-29' depth=24 trainable=113.3M zero-shot test loss=3.2631 after-surgery=3.9657
+[v3_drop_best_x125_s0] step 250/3750 train 3.3023 val 2.9707 ppl 19.50 gnorm 1.74
+[v3_drop_best_x125_s0] step 500/3750 train 3.3759 val 2.9324 ppl 18.77 gnorm 1.98
+[v3_drop_best_x125_s0] step 750/3750 train 2.8181 val 2.9167 ppl 18.48 gnorm 1.80
+[v3_drop_best_x125_s0] step 1000/3750 train 3.2045 val 2.9079 ppl 18.32 gnorm 1.67
+[v3_drop_best_x125_s0] step 1250/3750 train 2.7856 val 2.9070 ppl 18.30 gnorm 1.74
+[v3_drop_best_x125_s0] step 1500/3750 train 3.2176 val 2.8993 ppl 18.16 gnorm 1.85
+[v3_drop_best_x125_s0] step 1750/3750 train 3.3251 val 2.8988 ppl 18.15 gnorm 1.83
+[v3_drop_best_x125_s0] step 2000/3750 train 3.0979 val 2.8972 ppl 18.12 gnorm 1.83
+[v3_drop_best_x125_s0] step 2250/3750 train 3.1726 val 2.8990 ppl 18.16 gnorm 2.01
+[v3_drop_best_x125_s0] step 2500/3750 train 2.8463 val 2.8981 ppl 18.14 gnorm 1.76
+[v3_drop_best_x125_s0] step 2750/3750 train 2.9198 val 2.8954 ppl 18.09 gnorm 1.93
+[v3_drop_best_x125_s0] step 3000/3750 train 3.1201 val 2.8928 ppl 18.04 gnorm 1.70
+Error: command buffer exited with error status.
+	The Metal Performance Shaders operations encoded on it may not have completed.
+	Error: 
+	(null)
+	Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+	<AGXG16GFamilyCommandBuffer: 0x777be01500>
+    label = <none> 
+    device = <AGXG16GDevice: 0x1028fe680>
+        name = Apple M4 
+    commandQueue = <AGXG16GFamilyCommandQueue: 0x777a82c000>
+        label = <none> 
+        device = <AGXG16GDevice: 0x1028fe680>
+            name = Apple M4 
+    retainedReferences = 1
+Traceback (most recent call last):
+  File "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py", line 303, in <module>
+    main()
+  File "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py", line 237, in main
+    if not torch.isfinite(loss):
+           ^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.

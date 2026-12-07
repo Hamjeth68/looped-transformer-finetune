@@ -1,0 +1,26 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "seq_len": 256,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "lr": 5e-05,
+  "weight_decay": 0.0,
+  "warmup": 30,
+  "grad_clip": 1.0,
+  "steps": 1000,
+  "eval_every": 250,
+  "val_blocks": 128,
+  "sweep_loops": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "inject": false,
+  "name": "v3_drop_best_lrsel_lr5e-05",
+  "plan": "0-12, 19-29",
+  "train_data": "wikitext-103-raw-v1",
+  "final_val_full": true,
+  "seed": 100
+}

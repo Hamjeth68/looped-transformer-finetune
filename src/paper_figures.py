@@ -153,6 +153,70 @@ def fig_architecture():
     save(fig, "fig1_architecture")
 
 
+# ------------------------------------------------- Fig 1b: node-link network schematic
+def fig_network_schematic():
+    """Node-link schematic of the two compressed arms. Circles stand for groups of hidden units
+    (illustrative, not neuron counts); each column is a group of decoder layers."""
+    from matplotlib.collections import LineCollection
+    from matplotlib.patches import Circle, FancyArrowPatch
+    from matplotlib.path import Path as MPath
+
+    xs = {"in": 1.3, "pre": 4.3, "loop": 7.5, "gone": 9.8, "post": 12.0, "out": 14.5}
+    n_nodes, dy, rad = 6, 0.55, 0.19
+    pre_c, loop_c = "#B0B0B0", "#56B4E9"
+
+    fig, ax = plt.subplots(figsize=(TWO_COL, 4.7))
+
+    def col_y(yc):
+        return [yc + (i - (n_nodes - 1) / 2) * dy for i in range(n_nodes)]
+
+    def draw_row(y0, looped, title, note):
+        yc = y0 + 1.75
+        ys = col_y(yc)
+        order = ["in", "pre", "loop", "post", "out"]
+        for a, b in zip(order[:-1], order[1:]):
+            segs = [[(xs[a] + rad, ya), (xs[b] - rad, yb)] for ya in ys for yb in ys]
+            ax.add_collection(LineCollection(segs, colors="#8a8a8a", linewidths=0.22, alpha=0.55, zorder=1))
+        for key in order:
+            fc = {"in": "white", "out": "white", "pre": pre_c, "post": pre_c,
+                  "loop": loop_c if looped else pre_c}[key]
+            ec = "#333333" if key in ("in", "out") else "#555555"
+            for y in ys:
+                ax.add_patch(Circle((xs[key], y), rad, fc=fc, ec=ec, lw=0.5, zorder=3))
+        labels = {"in": "token\nembeddings", "pre": "layers\n0\u201311", "loop": "layers\n12\u201317",
+                  "post": "layers\n24\u201329", "out": "next-token\nlogits"}
+        for key, text in labels.items():
+            ax.text(xs[key], yc - 1.62, text, ha="center", va="top", fontsize=6.2, color="#222222",
+                    linespacing=1.05)
+        ax.add_patch(Rectangle((xs["gone"] - 0.62, yc - 1.5), 1.24, 3.0, fc="white", ec="#999999",
+                               lw=0.6, ls=(0, (3, 2)), zorder=2))
+        ax.text(xs["gone"], yc, "layers\n18\u201323\nremoved", ha="center", va="center", fontsize=5.8,
+                color="#777777", linespacing=1.1, zorder=3)
+        if looped:
+            ytop, x0 = yc + 1.5, xs["loop"]
+            path = MPath([(x0 + 0.75, ytop), (x0 + 0.75, ytop + 0.95), (x0 - 0.75, ytop + 0.95),
+                          (x0 - 0.75, ytop)], [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4])
+            ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=7, lw=0.9,
+                                         color="#0072B2", zorder=4))
+            ax.text(x0, ytop + 0.78, "run twice, same weights", ha="center", va="bottom", fontsize=6.2,
+                    color="#0072B2")
+        ax.text(0.1, y0 + 4.2, title, ha="left", va="bottom", fontsize=7.4)
+        ax.text(15.6, y0 + 4.2, note, ha="right", va="bottom", fontsize=6.3, color="#444444")
+
+    draw_row(5.6, False, "(a) Drop layers 18\u201323", "depth 24 \u00b7 24 unique layers")
+    draw_row(0.1, True, "(b) Drop 18\u201323 + loop 12\u201317 \u00d72", "depth 30 \u00b7 24 unique layers")
+    handles = [Patch(fc=pre_c, ec="#555555", label="pretrained layers, run once"),
+               Patch(fc=loop_c, ec="#555555", label="looped block (same weights each pass)"),
+               Patch(fc="white", ec="#333333", label="embedding / output")]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.1), ncol=3, fontsize=6.3,
+              handlelength=1.2, columnspacing=1.4)
+    ax.set_xlim(0, 15.7)
+    ax.set_ylim(-0.2, 10.5)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    save(fig, "fig10_network_schematic")
+
+
 # ------------------------------------------------------- Fig 2: main result + loop-drop
 def dot_ci(ax, runs, keys, metric="test_ppl"):
     for i, k in enumerate(keys):
@@ -487,6 +551,7 @@ def fig_budget(runs):
 def main() -> None:
     runs = load_runs()
     fig_architecture()
+    fig_network_schematic()
     fig_audit()
     fig_noise()
     if runs:

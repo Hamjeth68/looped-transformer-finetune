@@ -188,7 +188,7 @@ MMLU cell is a 1{,}500-question subset.}
 fine-tuned on WikiText-2 raw \cite{merity2016pointer} cut into 256-token blocks (train 9{,}934
 blocks, 2.54M tokens; test 1{,}179 blocks). Pretrained test perplexity is \pplPretrained.
 
-\paragraph{Variants} (Figure~\ref{fig:arch}). \emph{Full fine-tune}: all 30 layers.
+\paragraph{Variants} (Figures~\ref{fig:arch} and~\ref{fig:net}). \emph{Full fine-tune}: all 30 layers.
 \emph{Loop $\times$2}: layers 12--17 applied twice (depth 36, no new parameters).
 \emph{Drop}: layers 18--23 removed (depth 24). \emph{Drop + loop $\times$2}: layers 18--23 removed
 and 12--17 applied twice (depth 30, 24 unique layers), with optional gated input injection at each
@@ -213,6 +213,16 @@ results had already been seen, was registered on Zenodo before the budget sweep 
 \includegraphics[width=\linewidth]{fig1_architecture.pdf}
 \caption{Layer plans. Coloured blocks are pretrained layers; repeated blocks share weights.}
 \label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig10_network_schematic.pdf}
+\caption{Node-link schematic of the two compressed arms. Each column is a group of decoder layers and
+circles stand for hidden units; the picture is illustrative (unit counts are not to scale) and the
+fully connected lines do not depict individual weights. Layers 18--23 are removed in both arms; in (b),
+layers 12--17 are applied twice with the same weights.}
+\label{fig:net}
 \end{figure}
 
 % =====================================================================================================
