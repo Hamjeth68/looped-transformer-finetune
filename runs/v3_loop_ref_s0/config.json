@@ -1,0 +1,32 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "seq_len": 256,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "warmup": 30,
+  "grad_clip": 1.0,
+  "steps": 3000,
+  "eval_every": 250,
+  "val_blocks": 128,
+  "sweep_loops": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "inject": false,
+  "name": "v3_loop_ref",
+  "plan": "0-11, (12-17)x2, 24-29",
+  "train_data": "wikitext-103-raw-v1",
+  "final_val_full": true,
+  "downstream": [
+    "arc_easy",
+    "piqa",
+    "hellaswag",
+    "lambada"
+  ],
+  "seed": 0
+}

@@ -1,0 +1,14 @@
+BEFORE: The history of the Roman Empire is a long one, and the first part of it is the history of the Roman Empire. The second part is the history of the Roman Empire. The first part of the history of the Roman Empire
+AFTER : The history of the Roman Empire is the first of its kind . The Roman Empire was founded by Romulus Augustulus in 447 , and the Roman Empire was founded by Romulus Augustulus in 486 .
+
+BEFORE: In mathematics, a prime number is a number that can be divided evenly by only 1 and itself. For example, 2, 3, 5, 7, 11, 13, 17
+AFTER : In mathematics, a prime number is a positive integer greater than 1 . Prime numbers are the numbers that can be expressed as a product of two or more consecutive positive integers . Prime numbers are also called prime numbers . 
+ Prime numbers are
+
+BEFORE: The film was released in 1999.
+
+The film was based on the novel by the same name by the same author, and was directed by the same director, who directed the film. The film was
+AFTER : The film was released in the United States on 15 October 2009 . 
+ = = = Reception = = = 
+ The film received mixed reviews from critics . The New York Times ' Robert F.
+
