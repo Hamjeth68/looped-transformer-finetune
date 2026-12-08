@@ -3,8 +3,9 @@
 
 Dry run (default, no network):  .venv/bin/python publish_hf.py
 Upload:                         .venv/bin/python publish_hf.py --upload
+GitHub Actions sets HF_OIDC_RESOURCE and uses a Trusted Publisher token instead of .env.
 """
-import io, re, subprocess, sys, tarfile, tempfile
+import io, os, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,11 +20,13 @@ CARD = b"---\npretty_name: Loop or Drop (code, results and paper)\nlicense:\n- m
 def wanted(name):
     p = Path(name)
     return not (name.startswith(SKIP_DIRS) or SKIP_PARTS & set(p.parts)
-                or p.name.startswith(("ZENODO_UPLOAD", ".env")) or p.suffix in (".log", ".pt"))
+                or p.name.startswith(("ZENODO_UPLOAD", ".env")) or p.suffix in (".log", ".pt", ".onnx", ".data"))
 
 
 def stage(dest):
-    tar = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT,
+    # model weights (ONNX exports) are not part of the dataset
+    tar = subprocess.run(["git", "archive", "--format=tar", "HEAD", "--", ".",
+                          ":(exclude)*.onnx", ":(exclude)*.onnx.data"], cwd=ROOT,
                          check=True, capture_output=True).stdout
     files = []
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
@@ -59,12 +62,19 @@ def main():
             print("Dry run only. Add --upload to send.")
             return
         from huggingface_hub import HfApi
-        api = HfApi(token=token())
-        user = api.whoami()["name"]
-        if user != OWNER:
-            sys.exit(f"STOP: token belongs to {user}, expected {OWNER}")
-        api.create_repo(REPO_ID, repo_type="dataset", private=True, exist_ok=True)
-        # exist_ok keeps an existing repo's visibility, so check before sending anything
+        resource = os.environ.get("HF_OIDC_RESOURCE")
+        if resource:
+            # CI: huggingface_hub exchanges the GitHub OIDC token for one scoped to this existing repo
+            if resource != f"datasets/{REPO_ID}":
+                sys.exit(f"STOP: HF_OIDC_RESOURCE must be datasets/{REPO_ID}")
+            api = HfApi()
+        else:
+            api = HfApi(token=token())
+            user = api.whoami()["name"]
+            if user != OWNER:
+                sys.exit(f"STOP: token belongs to {user}, expected {OWNER}")
+            api.create_repo(REPO_ID, repo_type="dataset", private=True, exist_ok=True)
+        # check visibility before sending anything (create_repo keeps an existing repo's setting)
         if api.repo_info(REPO_ID, repo_type="dataset").private is not True:
             sys.exit(f"STOP: {REPO_ID} is not private; nothing uploaded")
         api.upload_folder(repo_id=REPO_ID, repo_type="dataset", folder_path=tmp,
