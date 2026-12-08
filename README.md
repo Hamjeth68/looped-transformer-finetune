@@ -138,4 +138,7 @@ caffeinate -is ./run_v3.sh <v3-preregistration-DOI>   # LR selection, 5 arms x 3
 
 ## Licence
 
-Paper and preregistration: CC BY 4.0 (Zenodo). Code: no licence file yet.
+- Code, configs and scripts: MIT (see [`LICENSE`](LICENSE)).
+- Paper, preregistrations, and the author's results, ledger and figures:
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Third-party material, including model and benchmark data, keeps its original terms.
