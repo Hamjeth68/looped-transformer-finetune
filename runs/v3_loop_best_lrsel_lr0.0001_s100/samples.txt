@@ -1,0 +1,14 @@
+BEFORE: The history of the Roman Empire is a long one, and the first part of it is the history of the Roman Empire. The second part is the history of the Roman Empire. The first part of the history of the Roman Empire
+AFTER : The history of the Roman Empire is the first of the three major periods of Roman history . 
+ The first period of the Roman Empire was the period of the Roman Republic , which lasted from 500 BC to 27
+
+BEFORE: In mathematics, a prime number is a number that can be divided evenly by only 1 and itself. For example, 2, 3, 5, 7, 11, 13, 17
+AFTER : In mathematics, a prime number is a positive integer that is a perfect square . 
+ = = = Prime numbers = = = 
+ The prime numbers are the smallest positive integers that are prime . The prime numbers are the only positive integers that
+
+BEFORE: The film was released in 1999.
+
+The film was based on the novel by the same name by the same author, and was directed by the same director, who directed the film. The film was
+AFTER : The film was released in 2009 , and was nominated for the Best Film at the 2010 Oscars . The film received a nomination for Best Film at the 2011 Academy
+

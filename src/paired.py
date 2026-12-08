@@ -37,12 +37,21 @@ STUDIES = {
     "v2": ([("compress_loop2_wt103_10k", "compress_drop_wt103_10k")],
            [("compress_loop2_wt103_10k", "full_ft_wt103_10k"),    # compute-matched (P2)
             ("compress_loop2_wt103_30k", "compress_drop_wt103_30k")], "paired_tests_v2.json"),
+    # v3 (fairness study, preregistered separately; arms built by src/make_v3_configs.py):
+    # H1 parameter-matched and H2 training-compute-matched, both with per-arm tuned LR, m = 2.
+    "v3": ([("v3_loop_best", "v3_drop_best"), ("v3_loop_best", "v3_drop_best_x125")],
+           [("v3_loop_ref", "v3_drop_ref"), ("v3_drop_best", "v3_drop_ref"),
+            ("v3_loop_best", "v3_loop_ref")], "paired_tests_v3.json"),
 }
+# v3 secondary outcomes: per-item downstream errors (1 - primary metric), items are independent.
+V3_DOWNSTREAM = ["arc_easy", "piqa", "hellaswag", "lambada"]
 
 
-def load_block_losses(variant: str, runs_dir: Path = ROOT / "runs") -> dict[int, np.ndarray]:
+def load_block_losses(variant: str, runs_dir: Path = ROOT / "runs",
+                      fname: str = "test_block_losses.json") -> dict[int, np.ndarray]:
+    """Per-seed vectors from runs/<variant>_s<seed>/<fname> (block losses or item errors)."""
     out = {}
-    for f in sorted(runs_dir.glob(f"{variant}_s*/test_block_losses.json")):
+    for f in sorted(runs_dir.glob(f"{variant}_s*/{fname}")):
         seed = f.parent.name.rsplit("_s", 1)[1]
         if seed.isdigit():
             out[int(seed)] = np.asarray(json.loads(f.read_text()), dtype=np.float64)
@@ -84,11 +93,14 @@ def decide(boot: np.ndarray, delta_eq: float, m: int) -> tuple[str, dict]:
 
 
 def compare(a: str, b: str, *, delta_eq: float = 0.02, m: int = 1, group: int = 8,
-            n_boot: int = 10_000, runs_dir: Path = ROOT / "runs") -> dict | None:
-    la, lb = load_block_losses(a, runs_dir), load_block_losses(b, runs_dir)
+            n_boot: int = 10_000, runs_dir: Path = ROOT / "runs",
+            fname: str = "test_block_losses.json") -> dict | None:
+    la, lb = load_block_losses(a, runs_dir, fname), load_block_losses(b, runs_dir, fname)
     seeds = sorted(set(la) & set(lb))
     if not seeds:
         return None
+    if any(len(la[s]) != len(lb[s]) for s in seeds):
+        raise ValueError(f"{a} and {b} have different item counts in {fname}; cannot pair")
     diffs = np.stack([la[s] - lb[s] for s in seeds])
     boot = paired_bootstrap(diffs, group=group, n_boot=n_boot)
     verdict, cis = decide(boot, delta_eq, m)
@@ -97,7 +109,7 @@ def compare(a: str, b: str, *, delta_eq: float = 0.02, m: int = 1, group: int = 
         bs = paired_bootstrap(diffs[i:i + 1], group=group, n_boot=n_boot, seed=1 + s)
         per_seed.append({"seed": s, "delta": float(diffs[i].mean()),
                          "ci95": [float(x) for x in np.quantile(bs, [0.025, 0.975])]})
-    return {"a": a, "b": b, "seeds": seeds, "n_blocks": int(diffs.shape[1]),
+    return {"a": a, "b": b, "outcome": fname, "seeds": seeds, "n_blocks": int(diffs.shape[1]),
             "delta": float(diffs.mean()), "ppl_ratio": float(np.exp(diffs.mean())),
             "verdict": verdict, **cis, "per_seed": per_seed, "delta_eq": delta_eq,
             "family_size": m, "group": group, "n_boot": n_boot}
@@ -111,22 +123,29 @@ def main() -> None:
     ap.add_argument("--out", default=None, help="default: ledger/<study file>")
     args = ap.parse_args()
 
+    # job: (a, b, family size, kind, outcome file, equivalence margin, block-bootstrap group)
     if args.a and args.b:
-        jobs = [(args.a, args.b, 1, "adhoc")]
+        jobs = [(args.a, args.b, 1, "adhoc", "test_block_losses.json", args.delta_eq, 8)]
     else:
         conf, expl, fname = STUDIES[args.study]
         args.out = args.out or str(ROOT / "ledger" / fname)
-        jobs = ([(a, b, len(conf), "confirmatory") for a, b in conf]
-                + [(a, b, 1, "exploratory") for a, b in expl])
+        loss = "test_block_losses.json"
+        jobs = ([(a, b, len(conf), "confirmatory", loss, args.delta_eq, 8) for a, b in conf]
+                + [(a, b, 1, "exploratory", loss, args.delta_eq, 8) for a, b in expl])
+        if args.study == "v3":  # secondary: downstream item errors on the H1 pair, 1-pp margin
+            a, b = conf[0]
+            jobs += [(a, b, len(V3_DOWNSTREAM), "secondary", f"item_errors_{t}.json", 0.01, 1)
+                     for t in V3_DOWNSTREAM]
     results = []
-    for a, b, m, kind in jobs:
-        r = compare(a, b, delta_eq=args.delta_eq, m=m)
+    for a, b, m, kind, outcome, delta_eq, group in jobs:
+        r = compare(a, b, delta_eq=delta_eq, m=m, group=group, fname=outcome)
         if r is None:
             continue
         r["kind"] = kind
         results.append(r)
         lo, hi = r["ci_test"]
-        print(f"[{kind:12s}] {a} - {b}: delta {r['delta']:+.4f} nats "
+        unit = "nats" if outcome == "test_block_losses.json" else "error rate"
+        print(f"[{kind:12s}] {a} - {b} ({outcome}): delta {r['delta']:+.4f} {unit} "
               f"[{lo:+.4f}, {hi:+.4f}] ({r['ci_test_level']:.1%}), seeds {r['seeds']} -> {r['verdict']}")
     if not args.a:
         Path(args.out).write_text(json.dumps(results, indent=2))

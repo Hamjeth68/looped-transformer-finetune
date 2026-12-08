@@ -2,6 +2,7 @@
   {
     "a": "compress_loop2_1k",
     "b": "compress_drop_1k",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -56,6 +57,7 @@
   {
     "a": "compress_loop2_3k",
     "b": "compress_drop_3k",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -110,6 +112,7 @@
   {
     "a": "compress_loop2",
     "b": "compress_drop",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -164,6 +167,7 @@
   {
     "a": "loop_r2",
     "b": "full_ft",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -218,6 +222,7 @@
   {
     "a": "compress_loop2",
     "b": "full_ft",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -272,6 +277,7 @@
   {
     "a": "compress_loop2_inject",
     "b": "compress_loop2",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,
@@ -326,6 +332,7 @@
   {
     "a": "compress_loop2_inject_glr",
     "b": "compress_loop2",
+    "outcome": "test_block_losses.json",
     "seeds": [
       0,
       1,

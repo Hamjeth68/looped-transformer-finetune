@@ -113,6 +113,18 @@ cd paper && tectonic main.tex                # -> paper/main.pdf
 Single run: `.venv/bin/python src/train.py --config configs/compress_loop2.yaml --seed 0`.
 Use `caffeinate -is` on macOS so long runs are not paused by sleep.
 
+## v3 fairness study (in preparation, branch `v3-fairness`)
+
+v3 asks whether looping still beats removal when the removed block is chosen well, each arm's
+learning rate is tuned, and training compute is matched. Draft plan: `paper/prereg/prereg_v3.tex`.
+
+```bash
+.venv/bin/python src/layer_importance.py     # stage 0, no training -> ledger/layer_importance.json
+# fill in the TODOs in prereg_v3.tex, register it, then:
+caffeinate -is ./run_v3.sh <v3-preregistration-DOI>   # LR selection, 5 arms x 3 seeds, paired tests
+.venv/bin/python src/downstream.py --pretrained --limit 50   # optional pipeline check
+```
+
 ## Repository map
 
 | path | contents |

@@ -1,0 +1,13 @@
+base: ../base.yaml
+name: v3_loop_ref
+plan: 0-11, (12-17)x2, 24-29
+train_data: wikitext-103-raw-v1
+eval_every: 250
+steps: 3000
+final_val_full: true
+downstream:
+- arc_easy
+- piqa
+- hellaswag
+- lambada
+lr: 0.0002
