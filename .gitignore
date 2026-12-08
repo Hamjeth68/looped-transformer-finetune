@@ -17,3 +17,6 @@ paper/*-source.zip
 outreach/
 # TMLR build outputs
 paper/tmlr/supplement.zip
+
+viz/*.onnx
+viz/*.onnx.data

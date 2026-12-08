@@ -6,6 +6,11 @@
 # Usage: caffeinate -is ./run_v2.sh <v2-preregistration-DOI>
 set -euo pipefail
 cd "$(dirname "$0")"
+# Hub auth: load only HF_TOKEN from .env (other variables there would change the run environment)
+if [[ -z "${HF_TOKEN:-}" && -f .env ]]; then
+  HF_TOKEN="$(sed -n 's/^HF_TOKEN=//p' .env | tr -d '\r"')"
+  [[ -n "$HF_TOKEN" ]] && export HF_TOKEN
+fi
 [[ "${1:-}" == 10.5281/zenodo.* ]] || { echo "usage: $0 <v2 preregistration DOI>  (register first)" >&2; exit 1; }
 echo "v2 preregistration: $1" | tee -a runs/v2_prereg_doi.txt
 for seed in 0 1 2; do
