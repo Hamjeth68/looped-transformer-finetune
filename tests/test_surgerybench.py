@@ -66,3 +66,50 @@ def test_prepare_execution_writes_isolated_configs_without_training(tmp_path: Pa
     reused_destination, reused_manifest = prepare_execution(plan, tmp_path / "prepared", reuse_prepared=True)
     assert reused_destination == destination
     assert reused_manifest == manifest
+
+
+def _prepared_plan(tmp_path: Path, monkeypatch):
+    task = tmp_path / "task.yaml"
+    task.write_text(yaml.safe_dump(EXAMPLE_TASK))
+    assert main([
+        "compare", "--model", "HuggingFaceTB/SmolLM2-135M", "--task", str(task),
+        "--goal", "reduce latency by 25%", "--output-dir", str(tmp_path / "plans"),
+    ]) == 0
+    import surgerybench.execution as execution
+    monkeypatch.setattr(execution, "ROOT", tmp_path / "repo")
+    (tmp_path / "repo" / "runs").mkdir(parents=True)
+    return next((tmp_path / "plans").glob("comparison-plan-*.json"))
+
+
+def test_reused_manifest_refuses_runs_created_since_preparation(tmp_path: Path, monkeypatch):
+    plan = _prepared_plan(tmp_path, monkeypatch)
+    _, manifest = prepare_execution(plan, tmp_path / "prepared")
+    Path(manifest["jobs"][0]["expected_run_dir"]).mkdir()  # e.g. another output dir ran the same plan
+    with pytest.raises(ValueError, match="existing research run"):
+        prepare_execution(plan, tmp_path / "prepared", reuse_prepared=True)
+
+
+def test_run_execution_refuses_existing_run_dir_without_training(tmp_path: Path, monkeypatch):
+    plan = _prepared_plan(tmp_path, monkeypatch)
+    import surgerybench.execution as execution
+    _, manifest = prepare_execution(plan, tmp_path / "prepared")
+    Path(manifest["jobs"][0]["expected_run_dir"]).mkdir()
+    monkeypatch.setattr(execution.subprocess, "run", lambda *a, **k: pytest.fail("training must not start"))
+    assert execution.run_execution(manifest) == 1
+
+
+def test_config_paths_are_absolute_for_relative_output_dir(tmp_path: Path, monkeypatch):
+    plan = _prepared_plan(tmp_path, monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    _, manifest = prepare_execution(plan, Path("relative-out"))
+    for job in manifest["jobs"]:
+        assert Path(job["config"]).is_absolute() and Path(job["config"]).is_file()
+        assert job["command"][3] == job["config"]
+
+
+def test_single_layer_loop_block_uses_parseable_range():
+    from looped import parse_plan
+    from surgerybench.planning import _plans
+    plans = _plans(n_layers=6, drop_start=3, block_size=1)
+    assert "(2-2)x2" in plans["loop"]
+    parse_plan(plans["loop"], 6)

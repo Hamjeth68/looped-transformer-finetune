@@ -73,6 +73,7 @@ def arm_config(plan: dict[str, Any], arm: dict[str, Any], identifier: str) -> di
 
 def jobs_for(plan: dict[str, Any], config_dir: Path, identifier: str) -> list[dict[str, Any]]:
     jobs = []
+    config_dir = config_dir.resolve()  # train.py runs with cwd=ROOT, so relative paths would break
     for arm in plan["arms"]:
         config = config_dir / f"{arm['name']}.yaml"
         name = f"surgerybench_{identifier}_{arm['name']}"
@@ -86,6 +87,10 @@ def jobs_for(plan: dict[str, Any], config_dir: Path, identifier: str) -> list[di
                             "--seed", str(seed)],
             })
     return jobs
+
+
+def existing_runs(jobs: list[dict[str, Any]]) -> list[str]:
+    return [job["expected_run_dir"] for job in jobs if Path(job["expected_run_dir"]).exists()]
 
 
 def prepare_execution(plan_path: Path, output_dir: Path, *, reuse_prepared: bool = False) -> tuple[Path, dict[str, Any]]:
@@ -105,10 +110,14 @@ def prepare_execution(plan_path: Path, output_dir: Path, *, reuse_prepared: bool
             raise ValueError(f"invalid prepared execution manifest: {manifest_path}") from exc
         if manifest.get("status") != "prepared_not_started" or manifest.get("plan_id") != identifier:
             raise ValueError(f"prepared manifest does not match plan: {destination}")
+        # Another execution of the same plan may have produced these runs since this one was prepared.
+        collisions = existing_runs(manifest.get("jobs", []))
+        if collisions:
+            raise ValueError("refusing to overwrite existing research run(s): " + ", ".join(collisions))
         return destination, manifest
     configs = destination / "configs"
     jobs = jobs_for(plan, configs, identifier)
-    collisions = [job["expected_run_dir"] for job in jobs if Path(job["expected_run_dir"]).exists()]
+    collisions = existing_runs(jobs)
     if collisions:
         raise ValueError("refusing to overwrite existing research run(s): " + ", ".join(collisions))
 
@@ -141,6 +150,11 @@ def run_execution(manifest: dict[str, Any]) -> int:
     with log_path.open("x") as log:
         for job in manifest["jobs"]:
             record = {"variant": job["variant"], "seed": job["seed"], "command": job["command"]}
+            if existing_runs([job]):
+                # train.py reuses the directory and rewrites config.json and metrics.jsonl.
+                record["refused"] = f"run directory already exists: {job['expected_run_dir']}"
+                log.write(json.dumps(record) + "\n")
+                return 1
             completed = subprocess.run(job["command"], cwd=ROOT, check=False)
             record["returncode"] = completed.returncode
             log.write(json.dumps(record) + "\n")
