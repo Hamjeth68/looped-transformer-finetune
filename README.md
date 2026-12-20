@@ -9,6 +9,10 @@ Retrofitting Recurrence into Pretrained Language Models** (Hamjeth Misree, 2026)
 
 - Paper: https://doi.org/10.5281/zenodo.24665636 (PDF and LaTeX source in [`paper/`](paper/))
 - Preregistration (registered before the budget sweep): https://doi.org/10.5281/zenodo.24621749
+- Follow-up preregistrations: [v2](https://doi.org/10.5281/zenodo.24885822) (larger training budget)
+  and [v3](https://doi.org/10.5281/zenodo.24886037) (fairness study)
+- Hugging Face dataset: [`Hamjeth/loop-or-drop`](https://huggingface.co/datasets/Hamjeth/loop-or-drop)
+  (currently private, see [below](#hugging-face-dataset))
 - v3 fairness follow-up results (separate record, preregistered at https://doi.org/10.5281/zenodo.24886037): https://doi.org/10.5281/zenodo.25460377
 
 ## Result in brief
@@ -30,6 +34,45 @@ retrofitting papers against a six-item control protocol ([`ledger/`](ledger/)).
 
 All numbers in the paper are generated from logged runs by `src/paired.py` and
 `src/paper_numbers.py`; nothing is typed by hand.
+
+## Hugging Face dataset
+
+[`Hamjeth/loop-or-drop`](https://huggingface.co/datasets/Hamjeth/loop-or-drop) is a copy of this
+study's committed files. It is **private** for now, so the link returns "not found" unless you are
+signed in with an account that has access.
+
+It is an archive of code, results and paper, not a table of training examples, so the dataset viewer
+is off and `datasets.load_dataset` is not the way to read it. Download the files instead:
+
+```bash
+hf auth login                                  # an account with access
+hf download Hamjeth/loop-or-drop --repo-type dataset --local-dir loop-or-drop
+```
+
+| included | left out |
+|---|---|
+| `src/`, `configs/`, `tests/`, run scripts | `data/` (tokenised WikiText blocks) |
+| `runs/`, `runs_superseded/`, `results.md` | `*.log`, `*.pt` |
+| `ledger/`, `figures/`, `paper/` | ONNX model exports |
+| `viz/`, `README.md`, `LICENSE`, `CITATION.cff` | `.env`, `docs/`, notes, drafts, upload instructions, `paper/tmlr/` |
+
+The training and evaluation data are not redistributed. The scripts load them from their original
+Hugging Face repositories (for example `Salesforce/wikitext`).
+
+### Publishing
+
+[`publish_hf.py`](publish_hf.py) uploads the files in the last git commit (`HEAD`), so uncommitted
+changes are never sent. It stops if it finds a secret-like string or if the target repository is not
+private.
+
+```bash
+.venv/bin/python publish_hf.py             # dry run: file count and size, no network
+.venv/bin/python publish_hf.py --upload    # upload, using HF_TOKEN from .env
+```
+
+The workflow [`publish-hf.yml`](.github/workflows/publish-hf.yml) runs the same upload on each push to
+`v3-fairness`. It authenticates through a Hugging Face Trusted Publisher, so no token is stored in
+GitHub.
 
 ## Citation
 
@@ -173,10 +216,12 @@ https://doi.org/10.5281/zenodo.25460377 (`paper/v3_results.pdf`).
 
 ```bash
 .venv/bin/python src/layer_importance.py     # stage 0, no training -> ledger/layer_importance.json
-# fill in the TODOs in prereg_v3.tex, register it, then:
-caffeinate -is ./run_v3.sh <v3-preregistration-DOI>   # LR selection, 5 arms x 3 seeds, paired tests
+caffeinate -is ./run_v3.sh 10.5281/zenodo.24886037   # LR selection, 5 arms x 3 seeds, paired tests
 .venv/bin/python src/downstream.py --pretrained --limit 50   # optional pipeline check
 ```
+
+Run only one `run_v3.sh` at a time: it skips a run only after that run's `summary.json` exists, so a
+second copy would write into the same run directory.
 
 ## Repository map
 
@@ -187,6 +232,8 @@ caffeinate -is ./run_v3.sh <v3-preregistration-DOI>   # LR selection, 5 arms x 3
 | `runs/<config>_s<seed>/` | per-run metrics, summary, per-block test losses, samples |
 | `ledger/` | paired-test results, protocol audit (`protocol_audit.json`), per-claim audit (`claims.json`) |
 | `paper/` | manuscript, preregistration, generated numbers, arXiv bundle script |
+| `publish_hf.py`, `.github/workflows/` | Hugging Face dataset upload |
+| `viz/` | ONNX export |
 | `runs_superseded/` | original 300-step runs replaced by identical re-runs that also log per-block losses |
 
 ## Licence
