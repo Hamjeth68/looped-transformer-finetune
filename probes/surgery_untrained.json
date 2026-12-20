@@ -1,0 +1,69 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "plan": "0-11, (12-17)x2, 24-29",
+  "loops": 8,
+  "blocks": 64,
+  "seq_len": 256,
+  "lam": 10.0,
+  "split": "validation[:blocks], first half fit",
+  "device": "cpu",
+  "torch": "2.15.0",
+  "probes": [
+    {
+      "loop": 0,
+      "position_r2": 0.3538693301966319,
+      "token_identity_acc": 0.70654296875
+    },
+    {
+      "loop": 1,
+      "position_r2": 0.5604834844796062,
+      "token_identity_acc": 0.6717529296875
+    },
+    {
+      "loop": 2,
+      "position_r2": 0.5603875493629416,
+      "token_identity_acc": 0.6339111328125
+    },
+    {
+      "loop": 3,
+      "position_r2": 0.4875469329152097,
+      "token_identity_acc": 0.6080322265625
+    },
+    {
+      "loop": 4,
+      "position_r2": 0.43904727738579097,
+      "token_identity_acc": 0.58056640625
+    },
+    {
+      "loop": 5,
+      "position_r2": 0.4087975430324894,
+      "token_identity_acc": 0.555908203125
+    },
+    {
+      "loop": 6,
+      "position_r2": 0.39003479508675143,
+      "token_identity_acc": 0.53466796875
+    },
+    {
+      "loop": 7,
+      "position_r2": 0.37910449308942185,
+      "token_identity_acc": 0.5167236328125
+    },
+    {
+      "loop": 8,
+      "position_r2": 0.3721514427600594,
+      "token_identity_acc": 0.50146484375
+    }
+  ],
+  "loop_sweep_loss": {
+    "1": 5.458499729633331,
+    "2": 5.308446705341339,
+    "3": 5.498389542102814,
+    "4": 5.805582940578461,
+    "5": 6.158252060413361,
+    "6": 6.528018236160278,
+    "7": 6.903461992740631,
+    "8": 7.283987104892731
+  },
+  "seconds": 558.0094218254089
+}

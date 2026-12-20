@@ -167,6 +167,7 @@ def make_zenodo_metadata(results: list[dict]) -> dict:
                 {"identifier": "10.5281/zenodo.24665636", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
             ],
             "version": "1.0",
+            "publisher": "Zenodo",  # required by Zenodo for DOI registration
         },
         "publication_note": "Create a new Zenodo record for the v3 report; do not overwrite or relabel the v1 paper record.",
     }

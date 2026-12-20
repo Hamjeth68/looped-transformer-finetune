@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "prepared_not_started",
+  "plan_path": "/Users/mac/Desktop/dev/looped-transformer-finetune/surgerybench-out/comparison-plan-20261219T165839Z-a8b7af153c10.json",
+  "plan_id": "a8b7af153c10",
+  "execution_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/surgerybench-out/executions/a8b7af153c10",
+  "jobs": [
+    {
+      "variant": "baseline",
+      "seed": 0,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_baseline_s0",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+        "--seed",
+        "0"
+      ]
+    },
+    {
+      "variant": "baseline",
+      "seed": 1,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_baseline_s1",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+        "--seed",
+        "1"
+      ]
+    },
+    {
+      "variant": "baseline",
+      "seed": 2,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_baseline_s2",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/baseline.yaml",
+        "--seed",
+        "2"
+      ]
+    },
+    {
+      "variant": "drop",
+      "seed": 0,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_drop_s0",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+        "--seed",
+        "0"
+      ]
+    },
+    {
+      "variant": "drop",
+      "seed": 1,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_drop_s1",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+        "--seed",
+        "1"
+      ]
+    },
+    {
+      "variant": "drop",
+      "seed": 2,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_drop_s2",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/drop.yaml",
+        "--seed",
+        "2"
+      ]
+    },
+    {
+      "variant": "loop",
+      "seed": 0,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_loop_s0",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+        "--seed",
+        "0"
+      ]
+    },
+    {
+      "variant": "loop",
+      "seed": 1,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_loop_s1",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+        "--seed",
+        "1"
+      ]
+    },
+    {
+      "variant": "loop",
+      "seed": 2,
+      "config": "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+      "expected_run_dir": "/Users/mac/Desktop/dev/looped-transformer-finetune/runs/surgerybench_a8b7af153c10_loop_s2",
+      "command": [
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/.venv/bin/python",
+        "/Users/mac/Desktop/dev/looped-transformer-finetune/src/train.py",
+        "--config",
+        "surgerybench-out/executions/a8b7af153c10/configs/loop.yaml",
+        "--seed",
+        "2"
+      ]
+    }
+  ],
+  "safeguards": {
+    "separate_configs": true,
+    "existing_runs_checked": true,
+    "overwrite_policy": "refuse",
+    "network_note": "Training may access model or dataset caches, and may download public assets if absent."
+  }
+}
