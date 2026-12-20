@@ -62,8 +62,8 @@ Hugging Face repositories (for example `Salesforce/wikitext`).
 ### Publishing
 
 [`publish_hf.py`](publish_hf.py) uploads the files in the last git commit (`HEAD`), so uncommitted
-changes are never sent. It stops if it finds a secret-like string or if the target repository is not
-private.
+changes are never sent. It stops if it finds a secret-like string or if the target repository is neither
+private nor gated (access requests on).
 
 ```bash
 .venv/bin/python publish_hf.py             # dry run: file count and size, no network

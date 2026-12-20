@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upload committed files (git HEAD) to a PRIVATE Hugging Face dataset repo.
+"""Upload committed files (git HEAD) to a private or access-gated Hugging Face dataset repo.
 
 Dry run (default, no network):  .venv/bin/python publish_hf.py
 Upload:                         .venv/bin/python publish_hf.py --upload
@@ -56,7 +56,7 @@ def main():
         size = sum(f.stat().st_size for f in Path(tmp).rglob("*") if f.is_file())
         head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                               check=True, capture_output=True, text=True).stdout.strip()
-        print(f"{len(files)} files, {size / 1e6:.1f} MB from commit {head} -> {REPO_ID} (private dataset)")
+        print(f"{len(files)} files, {size / 1e6:.1f} MB from commit {head} -> {REPO_ID} (private or gated dataset)")
         if "--upload" not in sys.argv[1:]:
             print("\n".join(sorted({n.split('/')[0] for n in files})))
             print("Dry run only. Add --upload to send.")
@@ -75,8 +75,10 @@ def main():
                 sys.exit(f"STOP: token belongs to {user}, expected {OWNER}")
             api.create_repo(REPO_ID, repo_type="dataset", private=True, exist_ok=True)
         # check visibility before sending anything (create_repo keeps an existing repo's setting)
-        if api.repo_info(REPO_ID, repo_type="dataset").private is not True:
-            sys.exit(f"STOP: {REPO_ID} is not private; nothing uploaded")
+        # a public repo must at least require access approval (gated); a fully open one is refused
+        info = api.repo_info(REPO_ID, repo_type="dataset")
+        if info.private is not True and info.gated not in ("auto", "manual"):
+            sys.exit(f"STOP: {REPO_ID} is neither private nor gated; nothing uploaded")
         api.upload_folder(repo_id=REPO_ID, repo_type="dataset", folder_path=tmp,
                           commit_message=f"Upload from git commit {head}")
         remote = set(api.list_repo_files(REPO_ID, repo_type="dataset"))
