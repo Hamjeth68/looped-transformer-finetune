@@ -96,7 +96,7 @@ def _plans(n_layers: int, drop_start: int, block_size: int) -> dict[str, str]:
     loop_parts: list[str] = []
     if before_loop > 0:
         loop_parts.append(_span(0, before_loop - 1))
-    loop_parts.append(f"({_span(before_loop, drop_start - 1)})x2")
+    loop_parts.append(f"({before_loop}-{drop_start - 1})x2")  # looped.parse_plan needs (lo-hi)xN
     if coda < n_layers:
         loop_parts.append(_span(coda, n_layers - 1))
     return {"baseline": baseline, "drop": ", ".join(drop_parts), "loop": ", ".join(loop_parts)}
