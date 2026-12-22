@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "study": "v3 fairness follow-up",
+  "status": "complete",
+  "registered_source_commit": "bd252d5c42cb4158645f440089c2c81c50ff8f8d",
+  "release_source_commit": "0f78dd56dee7c9f6a6687db5bfd628fbffc1d23a",
+  "preregistration_doi": "10.5281/zenodo.24886037",
+  "preregistration_doi_log_lines": 7,
+  "final_runs": {
+    "v3_drop_best": [
+      {
+        "seed": 0,
+        "run": "runs/v3_drop_best_s0",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      },
+      {
+        "seed": 1,
+        "run": "runs/v3_drop_best_s1",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      },
+      {
+        "seed": 2,
+        "run": "runs/v3_drop_best_s2",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      }
+    ],
+    "v3_loop_best": [
+      {
+        "seed": 0,
+        "run": "runs/v3_loop_best_s0",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-6, (7-12)x2, 19-29"
+      },
+      {
+        "seed": 1,
+        "run": "runs/v3_loop_best_s1",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-6, (7-12)x2, 19-29"
+      },
+      {
+        "seed": 2,
+        "run": "runs/v3_loop_best_s2",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0001,
+        "plan": "0-6, (7-12)x2, 19-29"
+      }
+    ],
+    "v3_drop_best_x125": [
+      {
+        "seed": 0,
+        "run": "runs/v3_drop_best_x125_s0",
+        "complete": true,
+        "steps": 3750,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      },
+      {
+        "seed": 1,
+        "run": "runs/v3_drop_best_x125_s1",
+        "complete": true,
+        "steps": 3750,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      },
+      {
+        "seed": 2,
+        "run": "runs/v3_drop_best_x125_s2",
+        "complete": true,
+        "steps": 3750,
+        "lr": 0.0001,
+        "plan": "0-12, 19-29"
+      }
+    ],
+    "v3_drop_ref": [
+      {
+        "seed": 0,
+        "run": "runs/v3_drop_ref_s0",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-17, 24-29"
+      },
+      {
+        "seed": 1,
+        "run": "runs/v3_drop_ref_s1",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-17, 24-29"
+      },
+      {
+        "seed": 2,
+        "run": "runs/v3_drop_ref_s2",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-17, 24-29"
+      }
+    ],
+    "v3_loop_ref": [
+      {
+        "seed": 0,
+        "run": "runs/v3_loop_ref_s0",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-11, (12-17)x2, 24-29"
+      },
+      {
+        "seed": 1,
+        "run": "runs/v3_loop_ref_s1",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-11, (12-17)x2, 24-29"
+      },
+      {
+        "seed": 2,
+        "run": "runs/v3_loop_ref_s2",
+        "complete": true,
+        "steps": 3000,
+        "lr": 0.0002,
+        "plan": "0-11, (12-17)x2, 24-29"
+      }
+    ]
+  },
+  "lr_selection_runs": {
+    "v3_drop_best": [
+      {
+        "lr": 2e-05,
+        "run": "runs/v3_drop_best_lrsel_lr2e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 5e-05,
+        "run": "runs/v3_drop_best_lrsel_lr5e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0001,
+        "run": "runs/v3_drop_best_lrsel_lr0.0001_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0002,
+        "run": "runs/v3_drop_best_lrsel_lr0.0002_s100",
+        "complete": true
+      }
+    ],
+    "v3_loop_best": [
+      {
+        "lr": 2e-05,
+        "run": "runs/v3_loop_best_lrsel_lr2e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 5e-05,
+        "run": "runs/v3_loop_best_lrsel_lr5e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0001,
+        "run": "runs/v3_loop_best_lrsel_lr0.0001_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0002,
+        "run": "runs/v3_loop_best_lrsel_lr0.0002_s100",
+        "complete": true
+      }
+    ],
+    "v3_drop_ref": [
+      {
+        "lr": 2e-05,
+        "run": "runs/v3_drop_ref_lrsel_lr2e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 5e-05,
+        "run": "runs/v3_drop_ref_lrsel_lr5e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0001,
+        "run": "runs/v3_drop_ref_lrsel_lr0.0001_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0002,
+        "run": "runs/v3_drop_ref_lrsel_lr0.0002_s100",
+        "complete": true
+      }
+    ],
+    "v3_loop_ref": [
+      {
+        "lr": 2e-05,
+        "run": "runs/v3_loop_ref_lrsel_lr2e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 5e-05,
+        "run": "runs/v3_loop_ref_lrsel_lr5e-05_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0001,
+        "run": "runs/v3_loop_ref_lrsel_lr0.0001_s100",
+        "complete": true
+      },
+      {
+        "lr": 0.0002,
+        "run": "runs/v3_loop_ref_lrsel_lr0.0002_s100",
+        "complete": true
+      }
+    ]
+  },
+  "preserved_aborted_attempt": {
+    "run": "runs_superseded/v3_drop_best_x125_s2_aborted_step946",
+    "files": [
+      "runs_superseded/v3_drop_best_x125_s2_aborted_step946/config.json",
+      "runs_superseded/v3_drop_best_x125_s2_aborted_step946/metrics.jsonl"
+    ],
+    "disposition": "Rerun from step 0 with the same config and seed; see ledger/run_notes.md."
+  },
+  "missing_or_invalid": [],
+  "limitation": "Run directories do not record a source commit; disclose this provenance gap in the release."
+}

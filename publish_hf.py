@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Upload committed files (git HEAD) to a PRIVATE Hugging Face dataset repo.
+"""Upload committed files (git HEAD) to a private or access-gated Hugging Face dataset repo.
 
 Dry run (default, no network):  .venv/bin/python publish_hf.py
 Upload:                         .venv/bin/python publish_hf.py --upload
-GitHub Actions sets HF_OIDC_RESOURCE and uses a Trusted Publisher token instead of .env.
+GitHub Actions passes the HF_TOKEN secret instead of .env. HF_OIDC_RESOURCE still selects a Trusted Publisher.
 """
 import io, os, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OWNER, REPO_ID = "Hamjeth", "Hamjeth/loop-or-drop"
-SKIP_DIRS = ("data/", "outreach/", "docs/", "paper/tmlr/")
+SKIP_DIRS = ("data/", "outreach/", "docs/", "paper/tmlr/", "release/", ".idea/")
 SKIP_PARTS = {".env", ".anchor", ".vscode", ".gitignore", "NOTES.md", "PUBLICATION_IDEA.md"}
 SECRET = re.compile(rb"HFAK[A-Za-z0-9]{12,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}"
                     rb"|BEGIN [A-Z ]*PRIVATE KEY|ZENODO_ACCESS_TOKEN=\S{20,}")
@@ -44,9 +44,12 @@ def stage(dest):
 
 
 def token():
-    m = re.search(r"^HF_TOKEN=(.+)$", (ROOT / ".env").read_text(), re.M)
+    if os.environ.get("HF_TOKEN", "").strip():
+        return os.environ["HF_TOKEN"].strip()
+    env = ROOT / ".env"
+    m = re.search(r"^HF_TOKEN=(.+)$", env.read_text() if env.exists() else "", re.M)
     if not m:
-        sys.exit("STOP: no HF_TOKEN in .env")
+        sys.exit("STOP: no HF_TOKEN in the environment or .env")
     return m.group(1).strip().strip("\"'")
 
 
@@ -56,7 +59,7 @@ def main():
         size = sum(f.stat().st_size for f in Path(tmp).rglob("*") if f.is_file())
         head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                               check=True, capture_output=True, text=True).stdout.strip()
-        print(f"{len(files)} files, {size / 1e6:.1f} MB from commit {head} -> {REPO_ID} (private dataset)")
+        print(f"{len(files)} files, {size / 1e6:.1f} MB from commit {head} -> {REPO_ID} (private or gated dataset)")
         if "--upload" not in sys.argv[1:]:
             print("\n".join(sorted({n.split('/')[0] for n in files})))
             print("Dry run only. Add --upload to send.")
@@ -68,6 +71,10 @@ def main():
             if resource != f"datasets/{REPO_ID}":
                 sys.exit(f"STOP: HF_OIDC_RESOURCE must be datasets/{REPO_ID}")
             api = HfApi()
+            # ask for upload permission first: the uploader itself hides the Hub's reason for a refusal
+            from huggingface_hub.utils import build_hf_headers, get_session, hf_raise_for_status
+            hf_raise_for_status(get_session().get(
+                f"{api.endpoint}/api/{resource}/xet-write-token/main", headers=build_hf_headers()))
         else:
             api = HfApi(token=token())
             user = api.whoami()["name"]
@@ -75,8 +82,10 @@ def main():
                 sys.exit(f"STOP: token belongs to {user}, expected {OWNER}")
             api.create_repo(REPO_ID, repo_type="dataset", private=True, exist_ok=True)
         # check visibility before sending anything (create_repo keeps an existing repo's setting)
-        if api.repo_info(REPO_ID, repo_type="dataset").private is not True:
-            sys.exit(f"STOP: {REPO_ID} is not private; nothing uploaded")
+        # a public repo must at least require access approval (gated); a fully open one is refused
+        info = api.repo_info(REPO_ID, repo_type="dataset")
+        if info.private is not True and info.gated not in ("auto", "manual"):
+            sys.exit(f"STOP: {REPO_ID} is neither private nor gated; nothing uploaded")
         api.upload_folder(repo_id=REPO_ID, repo_type="dataset", folder_path=tmp,
                           commit_message=f"Upload from git commit {head}")
         remote = set(api.list_repo_files(REPO_ID, repo_type="dataset"))

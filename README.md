@@ -2,6 +2,7 @@
 
 [![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665636.svg)](https://doi.org/10.5281/zenodo.24665636)
 [![Preregistration DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621749.svg)](https://doi.org/10.5281/zenodo.24621749)
+[![v3 results DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460377.svg)](https://doi.org/10.5281/zenodo.25460377)
 
 Code, data and paper for **Loop or Drop? A Parameter-Matched Control and an Evidence Audit for
 Retrofitting Recurrence into Pretrained Language Models** (Hamjeth Misree, 2026).
@@ -12,6 +13,7 @@ Retrofitting Recurrence into Pretrained Language Models** (Hamjeth Misree, 2026)
   and [v3](https://doi.org/10.5281/zenodo.24886037) (fairness study)
 - Hugging Face dataset: [`Hamjeth/loop-or-drop`](https://huggingface.co/datasets/Hamjeth/loop-or-drop)
   (currently private, see [below](#hugging-face-dataset))
+- v3 fairness follow-up results (separate record, preregistered at https://doi.org/10.5281/zenodo.24886037): https://doi.org/10.5281/zenodo.25460377
 
 ## Result in brief
 
@@ -60,8 +62,8 @@ Hugging Face repositories (for example `Salesforce/wikitext`).
 ### Publishing
 
 [`publish_hf.py`](publish_hf.py) uploads the files in the last git commit (`HEAD`), so uncommitted
-changes are never sent. It stops if it finds a secret-like string or if the target repository is not
-private.
+changes are never sent. It stops if it finds a secret-like string or if the target repository is neither
+private nor gated (access requests on).
 
 ```bash
 .venv/bin/python publish_hf.py             # dry run: file count and size, no network
@@ -153,15 +155,64 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 cd paper && tectonic main.tex                # -> paper/main.pdf
 ```
 
+### Optional loop-state diagnostic (exploratory)
+
+`src/probe_loops.py` measures linear-probe retention of token identity and position across
+successive loop iterations, plus a test-time loop-depth loss sweep. It is an exploratory
+mechanistic diagnostic, not a preregistered v3 outcome. It uses a deterministic randomized
+block-level fit/score split and records the split indices, token-block hash, model revision, and
+source commit in its JSON output. Use a fresh output path: the command refuses to overwrite an
+existing result.
+
+```bash
+.venv/bin/python src/probe_loops.py \
+  --plan '0-11, (12-17)x2, 24-29' --loops 8 --blocks 64 --split-seed 0 \
+  --out probes/surgery_untrained_split0.json
+```
+
+### SurgeryBench MVP (comparison planning only)
+
+`surgerybench` is a separate product-facing prototype. It creates a non-overwriting, machine-
+readable comparison plan for an unchanged baseline, a layer-removal control, and a looped model.
+It deliberately **does not** start fine-tuning or claim that a latency target has been met. The
+first MVP supports the repository's public WikiText-2 setup only; arbitrary task adapters and
+execution are future work.
+
+```bash
+uv pip install --python .venv/bin/python --no-deps --editable .
+.venv/bin/surgerybench init my-evaluation-config.yaml
+.venv/bin/surgerybench compare \
+  --model HuggingFaceTB/SmolLM2-135M \
+  --task my-evaluation-config.yaml \
+  --goal 'reduce latency by 25%' \
+  --variants baseline,drop,loop \
+  --seeds 0,1,2
+```
+
+The final command writes an immutable plan to `surgerybench-out/`. Review and preregister that
+plan before any outcome-producing runs.
+
+To create isolated, frozen per-arm configs without starting training:
+
+```bash
+surgerybench execute \
+  --plan surgerybench-out/comparison-plan-<timestamp>-<id>.json
+```
+
+This prepares a separate execution manifest under `surgerybench-out/executions/` and refuses to
+overwrite either a prior SurgeryBench execution or a directory in `runs/`. It starts no training
+until you rerun the same command with `--confirm`. Confirmed execution can use substantial local
+compute and may download the public model or dataset if it is not already cached.
+
 Single run: `.venv/bin/python src/train.py --config configs/compress_loop2.yaml --seed 0`.
 Use `caffeinate -is` on macOS so long runs are not paused by sleep.
 
-## v3 fairness study (in progress, branch `v3-fairness`)
+## v3 fairness study (published, tag `v3-results-1.0`)
 
 v3 asks whether looping still beats removal when the removed block is chosen well, each arm's
-learning rate is tuned, and training compute is matched. It is preregistered
-(https://doi.org/10.5281/zenodo.24886037; source: `paper/prereg/prereg_v3.tex`). No v3 result is
-reported here yet.
+learning rate is tuned, and training compute is matched. Preregistration:
+https://doi.org/10.5281/zenodo.24886037. Results report, preregistration PDF and source archive:
+https://doi.org/10.5281/zenodo.25460377 (`paper/v3_results.pdf`).
 
 ```bash
 .venv/bin/python src/layer_importance.py     # stage 0, no training -> ledger/layer_importance.json

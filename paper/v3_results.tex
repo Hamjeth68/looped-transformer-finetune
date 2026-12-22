@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,hyperref}
+\input{v3_numbers.tex}
+\title{Loop or Drop? v3 Fairness Follow-Up}
+\author{Hamjeth Misree\\Independent researcher}
+\date{Draft release report --- generated results inputs only}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report the preregistered v3 follow-up to \emph{Loop or Drop?}. The selected removal was layers \vthreeSelectedLayers. For the parameter-matched primary comparison, the looped arm minus the drop-only arm was $\vthreeHoneDelta$ nats, with a 97.5\% interval $\vthreeHoneCI$; the preregistered decision was \vthreeHoneVerdict. For the training-compute-matched comparison, the result was $\vthreeHtwoDelta$ nats, interval $\vthreeHtwoCI$, with decision \vthreeHtwoVerdict. All numerical values are generated from retained runs and the paired-analysis ledger.
+\end{abstract}
+\section{Protocol and evidence state}
+The v3 preregistration fixed the layer-selection rule, learning-rate grid, arms, seed set, evaluation, bootstrap procedure, and decision rules before stage-2 outcomes. The run inventory status is \vthreeStatus. One interrupted training attempt was retained rather than silently replaced, and its rerun used the same configuration and seed. The run directories do not themselves record a source commit; this is a release-provenance limitation to disclose with the archive.
+\section{Design}
+Stage 0 selected start layer \vthreeSelectedStart (layers \vthreeSelectedLayers). Stage 1 selected the lowest full-validation loss from the preregistered grid. The selected learning rates for the parameter-matched drop and loop arms were \vthreeLrDrop\ and \vthreeLrLoop. Stage 2 trained three seeds for each final arm on WikiText-103 and evaluated held-out WikiText-2 blocks. The primary statistic is loop loss minus drop loss; negative values favor looping.
+\section{Results}
+\begin{table}[h]
+\centering\small
+\input{v3_results_table.tex}
+\caption{Generated paired loss results. The primary tests use 97.5\% family-adjusted intervals; the reference comparison is exploratory and uses a 95\% interval.}
+\end{table}
+\paragraph{Parameter-matched primary result.}
+With the selected block and separately selected learning rates, the looped arm was worse than the equally trained drop-only arm by $\vthreeHoneDelta$ nats (97.5\% interval $\vthreeHoneCI$). The preregistered verdict is \vthreeHoneVerdict. The 95\% equivalence interval, $\vthreeHoneTOST$, lies inside the practical margin.
+\paragraph{Training-compute-matched primary result.}
+Against the drop-only arm trained for 1.25 times as many steps, the looped arm was better by $\vthreeHtwoDelta$ nats (97.5\% interval $\vthreeHtwoCI$), a \vthreeHtwoPplPct\ change in perplexity. Its 95\% equivalence interval is $\vthreeHtwoTOST$.
+\paragraph{Exploratory reference placement.}
+At the original v1 layer placement, looping was better than removal by $\vthreeRefDelta$ nats (95\% interval $\vthreeRefCI$). This does not revise the primary conclusion because that placement was explicitly exploratory in v3.
+\section{\hspace{0.25em}Interpretation and limitations}
+With a well-chosen removal block and per-arm learning-rate selection, looping does not beat equally trained layer removal. This result is limited to one model family, one training/data regime, the specified selection rule, and the measured outcomes. The compute-matched comparison shows that looping can outperform spending extra training compute on the pruned model, but the magnitude remains below the preregistered practical margin. This report makes no inference-latency claim; that requires a separate controlled benchmark.
+\section{Release gate}
+The archive must include the preregistration, frozen configurations, retained run directories, preserved interrupted attempt, generated inventory, paired-analysis ledger, source, and reproduction commands. A separate Zenodo record for this v3 follow-up may be issued only after release-gate checks pass and this report has been compiled and visually reviewed; it does not replace the original v1 paper record.
+\end{document}

@@ -1,0 +1,9 @@
+dataset: wikitext-2-raw-v1
+num_layers: 30
+drop_start: 18
+block_size: 6
+training:
+  steps: 1000
+  lr: 5.0e-05
+  seq_len: 256
+  batch_size: 8
