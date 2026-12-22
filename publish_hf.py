@@ -3,7 +3,7 @@
 
 Dry run (default, no network):  .venv/bin/python publish_hf.py
 Upload:                         .venv/bin/python publish_hf.py --upload
-GitHub Actions sets HF_OIDC_RESOURCE and uses a Trusted Publisher token instead of .env.
+GitHub Actions passes the HF_TOKEN secret instead of .env. HF_OIDC_RESOURCE still selects a Trusted Publisher.
 """
 import io, os, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
@@ -44,9 +44,12 @@ def stage(dest):
 
 
 def token():
-    m = re.search(r"^HF_TOKEN=(.+)$", (ROOT / ".env").read_text(), re.M)
+    if os.environ.get("HF_TOKEN", "").strip():
+        return os.environ["HF_TOKEN"].strip()
+    env = ROOT / ".env"
+    m = re.search(r"^HF_TOKEN=(.+)$", env.read_text() if env.exists() else "", re.M)
     if not m:
-        sys.exit("STOP: no HF_TOKEN in .env")
+        sys.exit("STOP: no HF_TOKEN in the environment or .env")
     return m.group(1).strip().strip("\"'")
 
 
