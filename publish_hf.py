@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OWNER, REPO_ID = "Hamjeth", "Hamjeth/loop-or-drop"
-SKIP_DIRS = ("data/", "outreach/", "docs/", "paper/tmlr/")
+SKIP_DIRS = ("data/", "outreach/", "docs/", "paper/tmlr/", "release/", ".idea/")
 SKIP_PARTS = {".env", ".anchor", ".vscode", ".gitignore", "NOTES.md", "PUBLICATION_IDEA.md"}
 SECRET = re.compile(rb"HFAK[A-Za-z0-9]{12,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}"
                     rb"|BEGIN [A-Z ]*PRIVATE KEY|ZENODO_ACCESS_TOKEN=\S{20,}")
