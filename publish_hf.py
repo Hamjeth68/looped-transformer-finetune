@@ -68,6 +68,10 @@ def main():
             if resource != f"datasets/{REPO_ID}":
                 sys.exit(f"STOP: HF_OIDC_RESOURCE must be datasets/{REPO_ID}")
             api = HfApi()
+            # ask for upload permission first: the uploader itself hides the Hub's reason for a refusal
+            from huggingface_hub.utils import build_hf_headers, get_session, hf_raise_for_status
+            hf_raise_for_status(get_session().get(
+                f"{api.endpoint}/api/{resource}/xet-write-token/main", headers=build_hf_headers()))
         else:
             api = HfApi(token=token())
             user = api.whoami()["name"]
