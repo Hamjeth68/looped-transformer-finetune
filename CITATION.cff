@@ -29,3 +29,16 @@ preferred-citation:
     name: Zenodo
   doi: "10.5281/zenodo.24665636"
   url: "https://doi.org/10.5281/zenodo.24665636"
+references:
+  - type: report
+    title: "Loop or Drop? v3 Fairness Follow-Up: Layer Selection, Learning-Rate Selection, and Training-Compute Matching"
+    authors:
+      - family-names: Misree
+        given-names: Hamjeth
+        affiliation: Independent researcher
+        orcid: "https://orcid.org/0009-0008-2548-6920"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.25460377"
+    url: "https://doi.org/10.5281/zenodo.25460377"

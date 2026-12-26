@@ -1,0 +1,30 @@
+name: surgerybench_a8b7af153c10_drop
+model: HuggingFaceTB/SmolLM2-135M
+plan: 0-17, 24-29
+steps: 1000
+lr: 5.0e-05
+seq_len: 256
+batch_size: 8
+eval_batch_size: 16
+weight_decay: 0.0
+warmup: 30
+grad_clip: 1.0
+eval_every: 50
+val_blocks: 128
+sweep_loops:
+- 1
+- 2
+- 3
+- 4
+- 6
+inject: false
+surgerybench:
+  plan_id: a8b7af153c10
+  source: surgerybench
+  variant: drop
+  fairness_contract:
+    same_base_model: true
+    same_dataset_and_split: true
+    same_seed_set: true
+    same_training_budget: true
+    comparison_role: layer-removal control

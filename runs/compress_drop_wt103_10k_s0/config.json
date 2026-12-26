@@ -1,0 +1,25 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "seq_len": 256,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "lr": 5e-05,
+  "weight_decay": 0.0,
+  "warmup": 30,
+  "grad_clip": 1.0,
+  "steps": 10000,
+  "eval_every": 250,
+  "val_blocks": 128,
+  "sweep_loops": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "inject": false,
+  "name": "compress_drop_wt103_10k",
+  "plan": "0-11, 12-17, 24-29",
+  "train_data": "wikitext-103-raw-v1",
+  "seed": 0
+}

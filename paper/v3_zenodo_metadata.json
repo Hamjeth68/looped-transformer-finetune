@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Loop or Drop? v3 Fairness Follow-Up: Layer Selection, Learning-Rate Selection, and Training-Compute Matching",
+    "creators": [
+      {
+        "name": "Misree, Hamjeth",
+        "affiliation": "Independent researcher",
+        "orcid": "0009-0008-2548-6920"
+      }
+    ],
+    "description": "Preregistered fairness follow-up to Loop or Drop? This study selected the least-damaging six-layer removal block before training, selected each arm's learning rate on validation data, and compared parameter-matched and training-compute-matched controls. In the parameter-matched primary comparison, loop minus drop loss was +0.0022 nats (97.5% interval [+0.0009, +0.0034]), favoring the drop-only arm. Against the drop-only arm trained for 1.25 times as many steps, the difference was -0.0076 nats (97.5% interval [-0.0103, -0.0048]), favoring the looped arm. Both effects are inside the preregistered practical margin of plus or minus 0.02 nats. This record is a separate v3 result report, not a replacement for the original v1 paper.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "looped transformers",
+      "recurrent depth",
+      "layer pruning",
+      "preregistration",
+      "reproducibility",
+      "language models",
+      "SmolLM2"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24886037",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-other"
+      },
+      {
+        "identifier": "10.5281/zenodo.24665636",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-preprint"
+      }
+    ],
+    "version": "1.0"
+  },
+  "publication_note": "Create a new Zenodo record for the v3 report; do not overwrite or relabel the v1 paper record."
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "planned_not_executed",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "task": {
+    "dataset": "wikitext-2-raw-v1",
+    "num_layers": 30,
+    "drop_start": 18,
+    "block_size": 6,
+    "training": {
+      "steps": 1000,
+      "lr": 5e-05,
+      "seq_len": 256,
+      "batch_size": 8
+    }
+  },
+  "goal": {
+    "text": "reduce latency by 25%",
+    "metric": "latency",
+    "target_reduction": 0.25
+  },
+  "variants": [
+    "baseline",
+    "drop",
+    "loop"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    {
+      "name": "baseline",
+      "plan": "0-29",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "training": {
+        "steps": 1000,
+        "lr": 5e-05,
+        "seq_len": 256,
+        "batch_size": 8
+      },
+      "fairness_contract": {
+        "same_base_model": true,
+        "same_dataset_and_split": true,
+        "same_seed_set": true,
+        "same_training_budget": true,
+        "comparison_role": "unmodified control"
+      }
+    },
+    {
+      "name": "drop",
+      "plan": "0-17, 24-29",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "training": {
+        "steps": 1000,
+        "lr": 5e-05,
+        "seq_len": 256,
+        "batch_size": 8
+      },
+      "fairness_contract": {
+        "same_base_model": true,
+        "same_dataset_and_split": true,
+        "same_seed_set": true,
+        "same_training_budget": true,
+        "comparison_role": "layer-removal control"
+      }
+    },
+    {
+      "name": "loop",
+      "plan": "0-11, (12-17)x2, 24-29",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "training": {
+        "steps": 1000,
+        "lr": 5e-05,
+        "seq_len": 256,
+        "batch_size": 8
+      },
+      "fairness_contract": {
+        "same_base_model": true,
+        "same_dataset_and_split": true,
+        "same_seed_set": true,
+        "same_training_budget": true,
+        "comparison_role": "recurrent-depth intervention"
+      }
+    }
+  ],
+  "reporting_contract": {
+    "primary_comparison": "loop versus drop, paired by seed",
+    "required_metrics": [
+      "task_loss",
+      "latency",
+      "parameter_count",
+      "training_wall_time"
+    ],
+    "uncertainty": "report seed-level values and paired confidence intervals before a recommendation",
+    "prohibited_claim": "A plan alone does not demonstrate a latency reduction or quality preservation."
+  }
+}
